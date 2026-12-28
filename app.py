@@ -15,15 +15,12 @@ from zoneinfo import ZoneInfo
 
 import routes as R
 
-FOOT = ("<footer>Trains, buses, marshrutki, foot crossings and flights from the far side of the border · "
-        "flights and Flixbus fares live, UZ timetable curated · visas/exit rules not checked</footer>")
-
 
 def _page(q, body="", error=""):
     d = q.get("date") or (date.today() + timedelta(days=7)).isoformat()
     err = f"<div class='err'>{html.escape(error)}</div>" if error else ""
-    live_ck = "checked" if q.get("live", "1") == "1" else ""
-    mx_ck = "checked" if q.get("matrix", "0") == "1" else ""
+    live_ck = " checked" if q.get("live", "1") == "1" else ""
+    mx_ck = " checked" if q.get("matrix", "0") == "1" else ""
 
     def inp(label, name, value, typ="text", extra=""):
         return (f'<div class="f"><label for="{name}">{label}</label>'
@@ -37,19 +34,16 @@ def _page(q, body="", error=""):
         inp("start", "start", q.get("start", "00:00"), "time"),
         inp("adults", "adults", q.get("adults", "1"), "number", ' min="1" max="9"'),
     ])
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GTFO: Ukraine</title><style>{R.CSS}</style></head><body><div class="page">
-<header class="masthead"><h1 class="brand"><b>GTFO</b>: UKRAINE</h1>
-<div class="stamp">ways out<br>to the randstad</div></header>
-<form class="search" method="get" action="/run">
-<div class="fields">{fields}</div>
-<div class="row"><div class="toggles">
-<label><input type="hidden" name="live" value="0"><input type="checkbox" name="live" value="1" {live_ck}> live fares</label>
-<label><input type="hidden" name="matrix" value="0"><input type="checkbox" name="matrix" value="1" {mx_ck}> day-by-day</label>
-</div><button type="submit">Compare</button></div>
-</form>
-{err}{body}{FOOT}</div></body></html>"""
+    form_inner = (f'<form method="get" action="/run"><div class="fields">{fields}</div>'
+                  f'<div class="rowbar"><div class="toggles">'
+                  f'<label><input type="hidden" name="live" value="0">'
+                  f'<input type="checkbox" name="live" value="1"{live_ck}> live fares</label>'
+                  f'<label><input type="hidden" name="matrix" value="0">'
+                  f'<input type="checkbox" name="matrix" value="1"{mx_ck}> day-by-day</label>'
+                  f'</div><button type="submit">Compare »</button></div></form>')
+    inner = R.window("SEARCH — ONE-WAY TICKET", form_inner) + err + body
+    return R.shell("GTFO: Ukraine", "<b>GTFO</b>: UKRAINE",
+                   'ways out<br>to the randstad<br><span class="on">● ONLINE</span>', inner)
 
 
 def _resolve(g, q):
@@ -83,7 +77,7 @@ def _matrix_html(rows):
          '</tr></thead><tbody>']
     for dd, rs in rows:
         if not rs:
-            h.append(f'<tr><td>{dd.isoformat()}</td><td colspan="6">none</td></tr>')
+            h.append(f'<tr><td>{dd.strftime("%d %b")}</td><td colspan="6">none</td></tr>')
             continue
         c = min(rs, key=lambda r: (r["cost"], r["hours"]))
         f = min(rs, key=lambda r: (r["hours"], r["cost"]))
@@ -136,7 +130,7 @@ def run_query(q):
     st = datetime.combine(d, dtime(hh, mm), tzinfo=tz0)
     routes = R.pareto(R.evaluate(paths, st, tzs))
     if not routes:
-        return f"<p>no route {html.escape(origin)} → {html.escape(to_label)} within {R.MAX_LEGS} legs</p>"
+        return f"<p class='sub'>no route {html.escape(origin)} → {html.escape(to_label)} within {R.MAX_LEGS} legs</p>"
     return R.render_body(origin, to_label, routes, args, g, live, len(R.load_ground_live()))
 
 

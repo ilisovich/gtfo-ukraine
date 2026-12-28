@@ -341,87 +341,132 @@ def show_matrix(origin, to_label, paths, args, g):
 
 
 CSS = """
-:root{--bg:#0c0d0a;--panel:#14160f;--ink:#ece5d0;--mut:#8b8672;--line:#262820;--line2:#3d4033;
-  --acc:#ff5a1f;--gold:#e7c14b;
-  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--serif);-webkit-font-smoothing:antialiased}
-.page{max-width:72em;margin:0 auto;padding:2em 1.6em 4em}
-a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:2px}
-a:hover{text-decoration-color:var(--acc)}
-.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;
-  border-bottom:2px solid var(--ink);padding-bottom:.45em}
-.brand{font:400 2.1em/1.05 var(--serif);letter-spacing:-.01em;margin:0}
-.brand b{color:var(--acc);font-weight:400}
-.brand i{font-style:italic;color:var(--mut);font-size:.62em;padding:0 .15em}
-.stamp{font:10.5px/1.55 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);
-  text-align:right;white-space:nowrap}
-.sub{font:11px/1.6 var(--mono);letter-spacing:.06em;color:var(--mut);text-transform:uppercase;margin:.7em 0 1.4em}
-h2{font:400 1.05em/1.2 var(--serif);margin:2.2em 0 .45em;display:flex;align-items:baseline;gap:.6em;font-weight:400}
-h2 .num{font:10px var(--mono);letter-spacing:.14em;color:var(--acc)}
-h2 .pk{margin-left:auto;font:11px var(--mono);color:var(--mut);letter-spacing:.06em}
-table.board{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
-table.board th{font:9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);
-  font-weight:400;text-align:left;padding:0 .7em .35em 0;border-bottom:1px solid var(--line2)}
-table.board td{border-bottom:1px solid var(--line);padding:.55em .7em .55em 0;vertical-align:top}
-td.c-rank{color:var(--mut);width:2.4em}
-td.price{font-size:19px;letter-spacing:-.03em;white-space:nowrap;line-height:1.1}
-td.price span{display:block;font-size:10px;letter-spacing:.06em;color:var(--mut);margin-top:.25em}
-td.dur{white-space:nowrap}
-td.dur small{color:var(--mut);font-size:.85em}
+html{background:#06183c}
+body{margin:0;padding:16px 6px 44px;color:#111;background:#06183c;
+  background-image:radial-gradient(#1c4180 1px,transparent 1.6px),radial-gradient(#122c5c 1px,transparent 1.4px);
+  background-size:26px 26px,17px 17px;background-position:0 0,9px 11px;
+  font:11px/1.5 Verdana,Tahoma,Arial,Helvetica,sans-serif}
+a{color:#0000cc;text-decoration:underline}
+a:visited{color:#551a8b}
+a:hover{color:#cc0000}
+.page{max-width:860px;margin:0 auto;background:#fff;border:2px outset #b7c6e2;box-shadow:0 8px 26px rgba(0,0,0,.6)}
+.masthead{position:relative;padding:12px 16px 10px;border-bottom:2px solid #000;
+  background:linear-gradient(180deg,#2a5cae 0%,#0e3172 55%,#081f4c 100%)}
+.brand{font:bold 27px/1.05 Verdana,Tahoma,sans-serif;letter-spacing:.01em;margin:0;color:#fff;
+  text-shadow:2px 2px 0 #04102b}
+.brand b{color:#ffe14d}
+.brand i{font-style:normal;color:#9cc0ff;font-size:.55em;font-weight:normal;vertical-align:middle;padding:0 .25em}
+.stamp{position:absolute;right:14px;top:12px;text-align:right;font:bold 10px Verdana,sans-serif;
+  letter-spacing:.08em;text-transform:uppercase;color:#bcd3ff;line-height:1.6}
+.stamp .on{color:#7dff6a}
+.marquee{overflow:hidden;white-space:nowrap;background:#04122e;border-bottom:2px solid #000;
+  color:#ffe14d;font:bold 11px Verdana,sans-serif;padding:4px 0}
+.marquee span{display:inline-block;animation:scroll 38s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+nav{display:flex;gap:3px;background:#c9d6ea;padding:4px 10px 0;border-bottom:2px solid #8aa0c4}
+nav a{font:bold 11px Verdana,sans-serif;color:#0a2a63;text-decoration:none;padding:2px 10px 3px;
+  background:#e8eef8;border:2px outset #eef3fb;border-color:#fff #8ba2c7 #8ba2c7 #fff}
+nav a:hover{background:#fff;color:#000}
+.wrap{padding:2px 0 10px}
+h2{font:bold 13px Verdana,sans-serif;color:#0a2a63;margin:16px 14px 5px;padding:3px 8px;
+  background:linear-gradient(90deg,#dbe7f9 0%,#fff 75%);border-left:4px solid #33539e;
+  display:flex;align-items:center;gap:7px}
+h2 .num{font:bold 11px "Courier New",monospace;color:#fff;background:#33539e;padding:0 5px}
+h2 .pk{margin-left:auto;font:normal 11px Verdana,sans-serif;color:#444}
+.new{font:bold 10px Verdana,sans-serif;color:#fff;background:#cc0000;padding:0 4px;
+  animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+table.board{width:calc(100% - 28px);margin:0 14px 12px;border-collapse:collapse;font:11px Verdana,sans-serif;
+  background:#fff;border:1px solid #7d8ba6}
+table.board th{background:linear-gradient(180deg,#4b7ccc,#1d4f9c 60%,#123a7e);color:#fff;
+  font:bold 10px Verdana,sans-serif;text-transform:uppercase;letter-spacing:.05em;text-align:left;
+  padding:4px 6px;border:1px solid #0a2a63}
+table.board td{border:1px solid #b9c6dd;padding:4px 6px;vertical-align:top}
+table.board tbody tr:nth-child(even) td{background:#eef4fd}
+table.board tbody tr:hover td{background:#ffffd6}
+td.c-rank{color:#777;text-align:center;width:2.2em}
+td.price{font:bold 15px "Courier New",monospace;color:#9c1a00;white-space:nowrap}
+td.price span{display:block;font:normal 10px Verdana,sans-serif;color:#555;font-weight:normal}
+td.dur{font:bold 12px "Courier New",monospace;white-space:nowrap}
+td.dur small{font:normal 10px Verdana,sans-serif;color:#555}
 td.c-arr{white-space:nowrap}
-td.c-arr .wait{display:block;color:var(--gold);font-size:10.5px;letter-spacing:.02em}
-td.route{line-height:1.95}
+td.c-arr .wait{display:block;color:#a35a00;font-size:10px;font-weight:bold}
+td.route{line-height:2}
 .nd{white-space:nowrap}
-.m{display:inline-block;font:9px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;
-  padding:0 .35em;border:1px solid var(--line2);color:var(--mut);vertical-align:1px;margin:0 .15em;white-space:nowrap}
-.m.flight{background:var(--acc);border-color:var(--acc);color:#120a05}
-.m.foot{border-style:dotted;color:var(--ink)}
-.m.marshrutka{border-color:var(--gold);color:var(--gold)}
-.m.train{color:var(--ink)}
-.est{color:var(--gold)}
-.ticket{border:1px solid var(--line2);background:var(--panel)}
-.leg{display:grid;grid-template-columns:7.2em 1fr auto;gap:0 1.2em;padding:.8em 1em;border-bottom:1px dashed var(--line2)}
+.m{display:inline-block;font:bold 9px Verdana,sans-serif;letter-spacing:.02em;text-transform:uppercase;
+  padding:1px 4px;border:1px solid #555;background:#e6e6e6;color:#222;margin:0 2px;vertical-align:1px;
+  white-space:nowrap}
+.m.train{background:#1d4f9c;border-color:#0a2a63;color:#fff}
+.m.bus{background:#2f7d32;border-color:#1a4c1c;color:#fff}
+.m.marshrutka{background:#ffb03b;border-color:#8a5a00;color:#3a2300}
+.m.foot{background:#fff;border-style:dashed;color:#444}
+.m.flight{background:#d40000;border-color:#800000;color:#fff}
+.est{color:#a35a00;font-weight:bold}
+.win{margin:10px 14px 4px;border:2px outset #c8d2e4;background:#f4f4f0}
+.win .bar{background:linear-gradient(90deg,#0a2a63 0%,#3a6fc0 55%,#0a2a63 100%);color:#fff;
+  font:bold 11px Verdana,sans-serif;padding:3px 8px;letter-spacing:.04em;display:flex;
+  justify-content:space-between;align-items:center}
+.win .bar .btns i{font-style:normal;display:inline-block;width:14px;height:12px;line-height:12px;
+  text-align:center;background:#d4d0c8;color:#000;border:1px solid #888;font:bold 9px Tahoma,sans-serif;
+  margin-left:2px;vertical-align:middle}
+.win .in{padding:10px 12px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px 14px}
+.f label{display:block;font:bold 10px Verdana,sans-serif;color:#1c3a73;margin-bottom:2px;
+  text-transform:uppercase;letter-spacing:.04em}
+.f input{width:100%;border:2px inset #b9c3d3;background:#fff;font:12px Verdana,sans-serif;padding:2px 4px;color:#000}
+.f input:focus{outline:1px dotted #000;background:#ffffe0}
+.rowbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.toggles label{font:11px Verdana,sans-serif;color:#222;margin-right:16px;cursor:pointer}
+.toggles input{vertical-align:-1px;margin-right:3px}
+button{font:bold 11px Verdana,sans-serif;color:#000;padding:4px 16px;cursor:pointer;
+  background:linear-gradient(180deg,#fff,#cfd8e8 55%,#b9c6dc);
+  border:2px outset #e4e9f2;border-color:#fff #7d8ba6 #7d8ba6 #fff}
+button:hover{background:linear-gradient(180deg,#fff,#dbe6fb 55%,#c3d3f0)}
+button:active{border-style:inset}
+.ticket{margin:0 14px 12px;border:2px outset #c8d2e4;background:#fff}
+.ticket .bar{background:linear-gradient(90deg,#0a2a63 0%,#3a6fc0 55%,#0a2a63 100%);color:#fff;
+  font:bold 11px Verdana,sans-serif;padding:3px 8px;letter-spacing:.04em}
+.leg{display:grid;grid-template-columns:6.4em 1fr auto;gap:0 10px;padding:6px 10px;border-bottom:1px dotted #9aa8c4}
 .leg:last-child{border-bottom:0}
-.leg .t b{display:block;font:18px/1.1 var(--mono);letter-spacing:-.02em}
-.leg .t span{display:block;font:10px var(--mono);color:var(--mut);letter-spacing:.06em;margin-top:.2em}
-.leg .where{font:15px var(--serif)}
-.leg .where i{color:var(--mut);font-style:normal}
-.leg .op{font:11px var(--mono);color:var(--mut);margin-top:.2em}
-.leg .lnk{font:10.5px var(--mono);color:var(--mut);margin-top:.2em}
-.leg .p{font:17px var(--mono);white-space:nowrap;align-self:center}
-.night{font:11px var(--mono);color:var(--gold);padding:.5em 1em;border-top:1px dashed var(--line2)}
-footer{margin-top:3em;border-top:1px solid var(--line2);padding-top:.8em;
-  font:10.5px/1.7 var(--mono);letter-spacing:.04em;color:var(--mut)}
-.search{border:1px solid var(--line2);background:var(--panel);padding:1.1em 1.2em;margin:1.4em 0 0}
-.search .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:.9em 1.2em}
-.f label{display:block;font:9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:.3em}
-.f input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line2);border-radius:0;
-  color:var(--ink);font:15px var(--mono);padding:.2em 0}
-.f input:focus{outline:0;border-bottom-color:var(--acc)}
-.f input[type=date],.f input[type=time]{color-scheme:dark}
-.search .row{display:flex;justify-content:space-between;align-items:center;gap:1em;margin-top:1.1em;flex-wrap:wrap}
-.toggles{display:flex;gap:1.6em;flex-wrap:wrap}
-.toggles label{font:10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);cursor:pointer}
-.toggles input{accent-color:var(--acc);vertical-align:-1px;margin-right:.35em}
-button{background:var(--acc);color:#120a05;border:0;border-radius:0;padding:.75em 1.8em;
-  font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-button:hover{background:var(--ink)}
-.err{border-left:3px solid var(--acc);background:#2a1410;padding:.6em .9em;font:12px var(--mono);margin:1em 0}
+.leg .t b{display:block;font:bold 14px "Courier New",monospace}
+.leg .t span{display:block;font:10px Verdana,sans-serif;color:#555}
+.leg .where{font:bold 12px Verdana,sans-serif}
+.leg .where i{font-style:normal;font-weight:normal;color:#555}
+.leg .op{font:11px Verdana,sans-serif;color:#33539e}
+.leg .lnk{font:10px Verdana,sans-serif;color:#555;word-break:break-all}
+.leg .p{font:bold 14px "Courier New",monospace;color:#9c1a00;white-space:nowrap;align-self:center}
+.night{padding:4px 10px;background:#fff7cc;border-top:1px dotted #c9a227;font:bold 10px Verdana,sans-serif;color:#7a5a00}
+.err{margin:10px 14px 0;border:2px inset #e0b0b0;background:#ffecec;padding:6px 9px;
+  font:bold 11px Verdana,sans-serif;color:#900}
+.sub{margin:8px 14px 2px;font:10px Verdana,sans-serif;color:#555}
+footer{margin:18px 14px 0;padding:10px 0 14px;border-top:2px solid #9fb6d9;font:10px Verdana,sans-serif;
+  color:#555;display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;align-items:center}
+.counter{font:bold 11px "Courier New",monospace;background:#000;color:#7dff6a;letter-spacing:.14em;
+  border:2px inset #888;padding:1px 6px}
 @media (max-width:720px){
-  .page{padding:1.2em 1em 3em}
-  .brand{font-size:1.5em}
-  .stamp{font-size:9px}
+  body{padding:6px 3px 30px}
+  .brand{font-size:18px}
+  .stamp{font-size:8.5px;line-height:1.4;top:8px;right:8px}
   .c-tot,.c-legs{display:none}
-  td.route{font-size:11.5px}
-  td.price{font-size:17px}
-  .leg{grid-template-columns:5.2em 1fr auto;gap:0 .7em;padding:.7em .7em}
+  td.route{font-size:10.5px}
+  .leg{grid-template-columns:4.6em 1fr auto;gap:0 6px;padding:5px 7px}
+  h2{margin:12px 8px 4px;font-size:12px}
+  table.board,.win,.ticket,.err,footer,.sub{margin-left:8px;margin-right:8px}
+  table.board{width:calc(100% - 16px)}
+  footer{flex-direction:column;align-items:flex-start}
 }
 """
 
 MODE_LABEL = {"train": "train", "bus": "bus", "marshrutka": "marshrutka", "foot": "on foot", "flight": "fly"}
+
+MARQUEE = ("*** GTFO: UKRAINE *** trains · buses · marshrutki · on foot · planes from the far side of the "
+           "border *** UZ timetable as of 2026-12-28 · flights + Flixbus live *** best viewed at 1024×768 ***")
+NAV = ('<nav><a href="/">home</a>'
+       '<a href="https://github.com/ilisovich/gtfo-ukraine">source</a>'
+       '<a href="https://github.com/ilisovich/gtfo-ukraine#readme">help</a></nav>')
+FOOT = ('<footer><span>You are visitor No. <span class="counter">004217</span></span>'
+        '<span>Last updated 28.12.2026 · best viewed in Internet Explorer 6 at 1024×768</span>'
+        '<span>© 2006–2026 GTFO: Ukraine · hosted on borsch over Tailscale</span></footer>')
 
 
 def mode_tag(mode):
@@ -436,6 +481,21 @@ def route_html(r):
     return " ".join(out)
 
 
+def window(title, inner):
+    return (f'<div class="win"><div class="bar">{htmlmod.escape(title)}<span class="btns">'
+            f'<i>_</i><i>□</i><i>×</i></span></div><div class="in">{inner}</div></div>')
+
+
+def shell(title, brand_html, stamp_html, inner):
+    return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"<title>{htmlmod.escape(title)}</title><style>{CSS}</style></head><body><div class='page'>"
+            f"<header class='masthead'><h1 class='brand'>{brand_html}</h1>"
+            f"<div class='stamp'>{stamp_html}</div></header>"
+            f"<div class='marquee'><span>{MARQUEE}&nbsp;&nbsp;&nbsp;{MARQUEE}</span></div>{NAV}"
+            f"<div class='wrap'>{inner}</div>{FOOT}</div></body></html>")
+
+
 def render_body(origin, to_label, routes, args, g, live, n_ground):
     che = sorted(routes, key=lambda r: (r["cost"], r["hours"]))[:args.top]
     fas = sorted(routes, key=lambda r: (r["hours"], r["cost"]))[:5]
@@ -445,8 +505,10 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
     out = [f'<p class="sub">per person · total for {args.adults} in ( ) · data as of {g["as_of"]} · '
            f'flights {"live" if live else "off"} · bus overlay {n_ground} · <span class="est">~</span> typical price</p>']
 
-    def board(title, num, rows):
-        b = [f'<section><h2><span class="num">{num}</span>{htmlmod.escape(title)}</h2><table class="board"><thead><tr>'
+    def board(title, num, rows, new=False):
+        b = [f'<section><h2><span class="num">{num}</span>{htmlmod.escape(title)}'
+             + ('<span class="new">NEW!</span>' if new else '')
+             + '</h2><table class="board"><thead><tr>'
              '<th class="c-rank"></th><th>€</th><th class="c-tot">total</th><th>time</th>'
              '<th class="c-legs">legs</th><th class="c-arr">arrives</th><th>route</th></tr></thead><tbody>']
         for i, r in enumerate(rows, 1):
@@ -464,42 +526,38 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
 
     out.append(board("Cheapest", "01", che))
     if nowait:
-        out.append(board("Cheapest, no wait over 12h", "02", nowait))
+        out.append(board("Cheapest with no wait over 12h", "02", nowait, new=True))
     out.append(board("Fastest", "03", fas))
 
-    out.append(f'<section><h2><span class="num">→</span>Top pick<span class="pk">€{top["cost"]:.0f} · '
-               f'{top["hours"]:.1f}h · {len(top["legs"])} legs</span></h2><div class="ticket">')
+    tk = [f'<div class="ticket"><div class="bar">TOP PICK — €{top["cost"]:.0f} · {top["hours"]:.1f}h · '
+          f'{len(top["legs"])} legs</div>']
     for i, x in enumerate(leg_rows(top, g["tz"])):
         d, t = x["dep"].rsplit(" ", 1)
-        _, ta = x["arr"].rsplit(" ", 1)
         est = ' <span class="est">~</span>' if x["est"] else ""
-        out.append(f'<div class="leg"><div class="t"><b>{htmlmod.escape(t)}</b><span>{htmlmod.escape(d)}</span></div>'
-                   f'<div class="mid"><div class="where">{htmlmod.escape(x["from"])} <i>→</i> {htmlmod.escape(x["to"])} '
-                   f'{mode_tag(x["mode"])}</div>'
-                   f'<div class="op">{htmlmod.escape(x["operator"])} · {x["hours"]:.1f}h{est}</div>'
-                   f'<div class="lnk"><a href="{htmlmod.escape(x["link"])}">{htmlmod.escape(x["link"].split("/")[2])}</a>'
-                   + (f' · {htmlmod.escape(x["note"])}' if x["note"] else "") + '</div></div>'
-                   f'<div class="p">€{x["eur"]:.0f}</div></div>')
+        tk.append(f'<div class="leg"><div class="t"><b>{htmlmod.escape(t)}</b><span>{htmlmod.escape(d)}</span></div>'
+                  f'<div class="mid"><div class="where">{htmlmod.escape(x["from"])} <i>→</i> {htmlmod.escape(x["to"])} '
+                  f'{mode_tag(x["mode"])}</div>'
+                  f'<div class="op">{htmlmod.escape(x["operator"])} · {x["hours"]:.1f}h{est}</div>'
+                  f'<div class="lnk"><a href="{htmlmod.escape(x["link"])}">{htmlmod.escape(x["link"].split("/")[2])}</a>'
+                  + (f' · {htmlmod.escape(x["note"])}' if x["note"] else "") + '</div></div>'
+                  f'<div class="p">€{x["eur"]:.0f}</div></div>')
         if i < len(top["nights"]) and top["nights"][i]["city"] == x["to"]:
-            out.append(f'<div class="night">long wait in {htmlmod.escape(x["to"])} ~{top["nights"][i]["hours"]}h — '
-                       f'budget ~€{NIGHT_EUR}/night</div>')
-    out.append('</div></section>')
-    out.append('<footer>Connections: 1h, or 2h before a flight / after a foot crossing. Frequent services use an '
-               'average wait; UZ timetable is curated (as of the date above), flights and Flixbus fares are live and '
-               'move by the hour. Visas and exit rules are not checked. ~ marks a typical price.</footer>')
+            tk.append(f'<div class="night">long wait in {htmlmod.escape(x["to"])} ~{top["nights"][i]["hours"]}h — '
+                      f'budget ~€{NIGHT_EUR}/night</div>')
+    tk.append('</div>')
+    out.append('<section><h2><span class="num">→</span>Route details</h2>' + "\n".join(tk) + '</section>')
+    out.append('<p class="sub">Connections: 1h, or 2h before a flight / after a foot crossing. Frequent services use '
+               'an average wait; UZ timetable is curated (as of the date above), flights and Flixbus fares are live '
+               'and move by the hour. Visas and exit rules are not checked. ~ marks a typical price.</p>')
     return "\n".join(out)
 
 
 def render_html(origin, to_label, routes, args, g, live, n_ground):
-    return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
-            "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>{htmlmod.escape(origin)} → {htmlmod.escape(to_label)}</title><style>{CSS}</style></head>"
-            "<body><div class='page'>"
-            f"<header class='masthead'><h1 class='brand'>{htmlmod.escape(origin)} <i>to</i> "
-            f"{htmlmod.escape(to_label)}</h1><div class='stamp'>GTFO: Ukraine<br>depart {args.date} {args.start}"
-            f"<br>±{args.window}d flights · {args.adults} adult(s)</div></header>"
-            + render_body(origin, to_label, routes, args, g, live, n_ground)
-            + "</div></body></html>")
+    brand = (f'{htmlmod.escape(origin)} <i>to</i> {htmlmod.escape(to_label)}')
+    stamp = (f'GTFO: Ukraine<br>depart {args.date} {args.start}<br>±{args.window}d flights · '
+             f'{args.adults} adult(s)<br><span class="on">● ONLINE</span>')
+    return shell(f"{origin} → {to_label}", brand, stamp,
+                 render_body(origin, to_label, routes, args, g, live, n_ground))
 
 
 def write_html(path, origin, to_label, routes, args, g, live, n_ground):
