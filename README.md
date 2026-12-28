@@ -21,7 +21,8 @@ Flags: `--from` city or comma list; `--to` city, comma list or set name (`randst
 `--date` YYYY-MM-DD; `--start` earliest departure time on that day (HH:MM, default 00:00);
 `--window` ± days searched for flights; `--adults` N; `--max-legs` (default 6);
 `--offline` skip flight fares; `--matrix` day-by-day table; `--refresh` refresh Flixbus;
-`--top` rows; `--json`, `--html`.
+`--modes train,bus,marshrutka,foot,flight` restrict transport modes; `--max-wait H` drop routes
+with a single wait over H hours; `--top` rows; `--json`, `--html`.
 
 ## How it works
 
@@ -104,7 +105,8 @@ route, original UAH prices in the ticket, and `Слава Україні! · Г�
 ## Web UI (desktop) and Docker (homelab)
 
 `app.py` is a stdlib-only HTTP server around the same engine: a form (from, to, date,
-± days, start, adults, live flights, day-by-day) and the rendered result page.
+± days, start, adults, max legs, max wait, mode checkboxes, live fares, day-by-day) and the
+rendered result page.
 
 Desktop:
 ```bash

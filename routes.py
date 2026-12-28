@@ -439,6 +439,11 @@ td.route{line-height:2.05}
 .f input{width:100%;border:1px solid #b9c7d6;border-radius:5px;background:#fff;color:#22313f;
   font:13px Helvetica,Arial,sans-serif;padding:4px 7px;box-shadow:inset 0 1px 2px rgba(30,60,90,.12)}
 .f input:focus{outline:none;border-color:#5aa3ee;box-shadow:0 0 0 3px rgba(90,163,238,.30)}
+.modes{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:12px;
+  padding-top:10px;border-top:1px solid #e6edf5;font:12px Helvetica,Arial,sans-serif;color:#3b4a59}
+.modes .mlab{font:bold 11px Helvetica,Arial,sans-serif;color:#4a607a;text-transform:uppercase;letter-spacing:.03em}
+.modes label{cursor:pointer}
+.modes input{vertical-align:-1px;margin-right:4px}
 .rowbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .toggles label{font:12px Helvetica,Arial,sans-serif;color:#3b4a59;margin-right:18px;cursor:pointer}
 .toggles input{vertical-align:-1px;margin-right:4px}
@@ -697,8 +702,10 @@ def marshrutka_picks(routes, keep, top=5):
     return ms[:top]
 
 
-def all_routes(paths, st, tzs, top=5):
+def all_routes(paths, st, tzs, max_wait=0, top=5):
     ev = evaluate(paths, st, tzs)
+    if max_wait and max_wait > 0:
+        ev = [r for r in ev if all(n["hours"] <= max_wait for n in r["nights"])]
     keep = pareto(ev)
     return keep + marshrutka_picks(ev, keep, top)
 
@@ -799,6 +806,8 @@ def main():
     ap.add_argument("--window", type=int, default=3, help="± days around --date searched for flights (default 3)")
     ap.add_argument("--adults", type=int, default=1)
     ap.add_argument("--max-legs", type=int, default=MAX_LEGS)
+    ap.add_argument("--modes", default="", help="comma list of modes to allow: train,bus,marshrutka,foot,flight (default all)")
+    ap.add_argument("--max-wait", type=int, default=0, help="drop routes with a single wait longer than this many hours (default 0 = keep)")
     ap.add_argument("--offline", action="store_true", help="skip live flight fares")
     ap.add_argument("--refresh", action="store_true", help="refresh the Flixbus live overlay first")
     ap.add_argument("--matrix", action="store_true", help="day-by-day table across the window")
@@ -831,6 +840,7 @@ def main():
         sys.exit(f"unknown place(s): {', '.join(bad)}")
 
     edges = list(g["edges"])
+    allowed = {m.strip() for m in a.modes.split(",") if m.strip()}
     live = not a.offline
     if live:
         d = date.fromisoformat(a.date)
@@ -838,6 +848,8 @@ def main():
         print(f"fetching live flight fares {d1}..{d2} ...", file=sys.stderr)
         edges += live_flight_edges(g, d1, d2)
         print(f"  {len(edges) - len(g['edges'])} flight edges", file=sys.stderr)
+    if allowed:
+        edges = [e for e in edges if e["mode"] in allowed]
 
     hh, mm = map(int, a.start.split(":"))
     all_out = []
@@ -847,7 +859,7 @@ def main():
         if a.matrix:
             show_matrix(origin, to_label, paths, a, g)
             continue
-        routes = all_routes(paths, st, tzs)
+        routes = all_routes(paths, st, tzs, max_wait=a.max_wait)
         show(origin, to_label, routes, a, g, live, n_ground)
         for r in routes:
             all_out.append({"origin": origin, "destinations": dests, "depart": r["dep"].isoformat(),
@@ -859,7 +871,7 @@ def main():
     if a.html_out and len(origins) == 1 and not a.matrix:
         paths = find_paths(edges, origins[0], set(dests), a.max_legs)
         st = datetime.combine(date.fromisoformat(a.date), dtime(hh, mm), tzinfo=ZoneInfo(tzs[origins[0]]))
-        write_html(a.html_out, origins[0], to_label, all_routes(paths, st, tzs), a, g, live, n_ground)
+        write_html(a.html_out, origins[0], to_label, all_routes(paths, st, tzs, max_wait=a.max_wait), a, g, live, n_ground)
     print()
 
 

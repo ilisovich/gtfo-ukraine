@@ -15,6 +15,18 @@ from zoneinfo import ZoneInfo
 
 import routes as R
 
+MODES = [("train", "train"), ("bus", "bus"), ("marshrutka", "marshrutka"), ("foot", "on foot"), ("flight", "fly")]
+
+
+def _mode_checks(q):
+    rows = []
+    for key, label in MODES:
+        ck = " checked" if q.get("m_" + key, "1") == "1" else ""
+        rows.append(f'<label><input type="hidden" name="m_{key}" value="0">'
+                    f'<input type="checkbox" name="m_{key}" value="1"{ck}> {label}</label>')
+    return "".join(rows)
+
+
 
 def _page(q, body="", error=""):
     d = q.get("date") or (date.today() + timedelta(days=7)).isoformat()
@@ -33,8 +45,11 @@ def _page(q, body="", error=""):
         inp("± days", "window", q.get("window", "3"), "number", ' min="0" max="14"'),
         inp("start", "start", q.get("start", "00:00"), "time"),
         inp("adults", "adults", q.get("adults", "1"), "number", ' min="1" max="9"'),
+        inp("max legs", "maxlegs", q.get("maxlegs", "6"), "number", ' min="1" max="8"'),
+        inp("max wait h", "maxwait", q.get("maxwait", "0"), "number", ' min="0" max="72"'),
     ])
     form_inner = (f'<form method="get" action="/run"><div class="fields">{fields}</div>'
+                  f'<div class="modes"><span class="mlab">modes</span>{_mode_checks(q)}</div>'
                   f'<div class="rowbar"><div class="toggles">'
                   f'<label><input type="hidden" name="live" value="0">'
                   f'<input type="checkbox" name="live" value="1"{live_ck}> live fares</label>'
@@ -112,15 +127,24 @@ def run_query(q):
         raise ValueError("start must be HH:MM")
     live = q.get("live", "1") == "1"
     matrix = q.get("matrix", "0") == "1"
+    modes = [k for k, _ in MODES if q.get("m_" + k, "1") == "1"]
+    if not modes:
+        raise ValueError("select at least one mode of transport")
+    try:
+        maxlegs = max(1, min(int(q.get("maxlegs", 6)), 8))
+        maxwait = max(0, min(int(q.get("maxwait", 0)), 72))
+    except ValueError:
+        raise ValueError("max legs and max wait must be numbers")
 
     edges = list(g["edges"])
-    if live:
+    if live and "flight" in modes:
         d1 = (d - timedelta(days=win)).isoformat()
         d2 = (d + timedelta(days=win)).isoformat()
         edges += R.live_flight_edges(g, d1, d2)
-    paths = R.find_paths(edges, origin, set(dests), R.MAX_LEGS)
+    edges = [e for e in edges if e["mode"] in modes]
+    paths = R.find_paths(edges, origin, set(dests), maxlegs)
     args = argparse.Namespace(date=d.isoformat(), start=start, window=win, adults=adults,
-                              top=10, offline=not live, matrix=matrix, max_legs=R.MAX_LEGS)
+                              top=10, offline=not live, matrix=matrix, max_legs=maxlegs)
     tz0 = ZoneInfo(tzs[origin])
     if matrix:
         rows = []
@@ -130,9 +154,9 @@ def run_query(q):
             rows.append((dd, R.pareto(R.evaluate(paths, st, tzs))))
         return _matrix_html(rows)
     st = datetime.combine(d, dtime(hh, mm), tzinfo=tz0)
-    routes = R.all_routes(paths, st, tzs)
+    routes = R.all_routes(paths, st, tzs, max_wait=maxwait)
     if not routes:
-        return f"<p class='sub'>no route {html.escape(origin)} → {html.escape(to_label)} within {R.MAX_LEGS} legs</p>"
+        return f"<p class='sub'>no route {html.escape(origin)} → {html.escape(to_label)} with those modes within {maxlegs} legs</p>"
     return R.render_body(origin, to_label, routes, args, g, live, len(R.load_ground_live()))
 
 
