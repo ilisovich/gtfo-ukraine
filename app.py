@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Web UI for the Ukraine exit planner (stdlib only).
 
-  python3 app.py                                   # desktop: serves 127.0.0.1:8080 and opens the browser
+  python3 app.py                                        # desktop: serves 127.0.0.1:8080, opens the browser
   python3 app.py --host 0.0.0.0 --port 8080 --no-open   # server / Docker / homelab
 """
 import argparse
@@ -15,15 +15,8 @@ from zoneinfo import ZoneInfo
 
 import routes as R
 
-STYLE = R.CSS + """
-form{margin:.6em 0 1.4em}
-label{margin-right:1em;white-space:nowrap}
-input[type=text],input[type=number],input[type=date],input[type=time]{background:#232830;color:#e6e6e6;
-  border:1px solid #39404a;border-radius:4px;padding:.3em .5em;font:inherit}
-button{background:#ffb454;color:#14161a;border:0;border-radius:4px;padding:.45em 1.1em;font-weight:600;cursor:pointer}
-fieldset{border:1px solid #2a2f37;border-radius:6px;padding:.5em .8em;margin:.4em 0}
-.err{background:#3a1f1f;border-left:3px solid #e05252;padding:.5em .8em;border-radius:4px;margin:.6em 0}
-"""
+FOOT = ("<footer>Trains, buses, marshrutki, foot crossings and flights from the far side of the border · "
+        "flights and Flixbus fares live, UZ timetable curated · visas/exit rules not checked</footer>")
 
 
 def _page(q, body="", error=""):
@@ -31,22 +24,32 @@ def _page(q, body="", error=""):
     err = f"<div class='err'>{html.escape(error)}</div>" if error else ""
     live_ck = "checked" if q.get("live", "1") == "1" else ""
     mx_ck = "checked" if q.get("matrix", "0") == "1" else ""
+
+    def inp(label, name, value, typ="text", extra=""):
+        return (f'<div class="f"><label for="{name}">{label}</label>'
+                f'<input id="{name}" type="{typ}" name="{name}" value="{html.escape(str(value))}"{extra}></div>')
+
+    fields = "".join([
+        inp("from", "origin", q.get("origin", "Kyiv")),
+        inp("to", "to", q.get("to", "randstad")),
+        inp("date", "date", d, "date"),
+        inp("± days", "window", q.get("window", "3"), "number", ' min="0" max="14"'),
+        inp("start", "start", q.get("start", "00:00"), "time"),
+        inp("adults", "adults", q.get("adults", "1"), "number", ' min="1" max="9"'),
+    ])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ukraine exit planner</title><style>{STYLE}</style></head><body>
-<h1>Ukraine exit planner</h1>
-<form method="get" action="/run"><fieldset>
-<label>from <input type="text" name="origin" value="{html.escape(q.get('origin','Kyiv'))}" size="11"></label>
-<label>to <input type="text" name="to" value="{html.escape(q.get('to','randstad'))}" size="11"></label>
-<label>date <input type="date" name="date" value="{html.escape(d)}"></label>
-<label>± days <input type="number" name="window" value="{html.escape(q.get('window','3'))}" min="0" max="14" style="width:4em"></label>
-<label>start <input type="time" name="start" value="{html.escape(q.get('start','00:00'))}"></label>
-<label>adults <input type="number" name="adults" value="{html.escape(q.get('adults','1'))}" min="1" max="9" style="width:4em"></label>
-<label><input type="hidden" name="live" value="0"><input type="checkbox" name="live" value="1" {live_ck}> live flight fares</label>
+<title>GTFO: Ukraine</title><style>{R.CSS}</style></head><body><div class="page">
+<header class="masthead"><h1 class="brand"><b>GTFO</b>: UKRAINE</h1>
+<div class="stamp">ways out<br>to the randstad</div></header>
+<form class="search" method="get" action="/run">
+<div class="fields">{fields}</div>
+<div class="row"><div class="toggles">
+<label><input type="hidden" name="live" value="0"><input type="checkbox" name="live" value="1" {live_ck}> live fares</label>
 <label><input type="hidden" name="matrix" value="0"><input type="checkbox" name="matrix" value="1" {mx_ck}> day-by-day</label>
-<button type="submit">Compare</button>
-</fieldset></form>
-{err}{body}</body></html>"""
+</div><button type="submit">Compare</button></div>
+</form>
+{err}{body}{FOOT}</div></body></html>"""
 
 
 def _resolve(g, q):
@@ -75,18 +78,21 @@ def _resolve(g, q):
 
 
 def _matrix_html(rows):
-    h = ["<h2>Day-by-day</h2><table><tr><th>date</th><th>cheapest €</th><th>time</th><th>route</th>"
-         "<th>fastest €</th><th>time</th><th>route</th></tr>"]
+    h = ['<section><h2><span class="num">01</span>Day by day</h2><table class="board"><thead><tr>'
+         '<th>date</th><th colspan="2">cheapest</th><th>route</th><th colspan="2">fastest</th><th>route</th>'
+         '</tr></thead><tbody>']
     for dd, rs in rows:
         if not rs:
-            h.append(f"<tr><td>{dd.isoformat()}</td><td colspan='6'>none</td></tr>")
+            h.append(f'<tr><td>{dd.isoformat()}</td><td colspan="6">none</td></tr>')
             continue
         c = min(rs, key=lambda r: (r["cost"], r["hours"]))
         f = min(rs, key=lambda r: (r["hours"], r["cost"]))
-        h.append(f"<tr><td>{dd.isoformat()}</td><td class='n'>€{c['cost']:.0f}</td><td class='n'>{c['hours']:.1f}h</td>"
-                 f"<td class='route'>{html.escape(R.route_str(c))}</td><td class='n'>€{f['cost']:.0f}</td>"
-                 f"<td class='n'>{f['hours']:.1f}h</td><td class='route'>{html.escape(R.route_str(f))}</td></tr>")
-    h.append("</table>")
+        h.append(f'<tr><td>{dd.strftime("%d %b")}</td>'
+                 f'<td class="price">€{c["cost"]:.0f}</td><td class="dur">{c["hours"]:.0f}<small>h</small></td>'
+                 f'<td class="route">{R.route_html(c)}</td>'
+                 f'<td class="price">€{f["cost"]:.0f}</td><td class="dur">{f["hours"]:.0f}<small>h</small></td>'
+                 f'<td class="route">{R.route_html(f)}</td></tr>')
+    h.append('</tbody></table></section>')
     return "\n".join(h)
 
 
@@ -131,7 +137,7 @@ def run_query(q):
     routes = R.pareto(R.evaluate(paths, st, tzs))
     if not routes:
         return f"<p>no route {html.escape(origin)} → {html.escape(to_label)} within {R.MAX_LEGS} legs</p>"
-    return R.render_html(origin, to_label, routes, args, g, live, len(R.load_ground_live()))
+    return R.render_body(origin, to_label, routes, args, g, live, len(R.load_ground_live()))
 
 
 class Handler(BaseHTTPRequestHandler):

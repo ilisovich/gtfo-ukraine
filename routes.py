@@ -341,67 +341,165 @@ def show_matrix(origin, to_label, paths, args, g):
 
 
 CSS = """
-:root{color-scheme:dark}
-body{background:#14161a;color:#e6e6e6;font:14px/1.5 system-ui,sans-serif;max-width:86em;margin:0 auto;padding:1.2em}
-h1{font-size:1.3em;margin:.2em 0}h2{font-size:1.05em;margin:1.4em 0 .4em;color:#ffb454}
-table{border-collapse:collapse;width:100%;margin:.4em 0 1em}
-th,td{border-bottom:1px solid #2a2f37;padding:.35em .5em;text-align:left;vertical-align:top}
-th{color:#9aa4b2;font-weight:500;font-size:.85em;text-transform:uppercase;letter-spacing:.03em}
-td.n{text-align:right;white-space:nowrap}
-.route{font-family:ui-monospace,monospace;font-size:.92em}
-.est{color:#c9a227}.mut{color:#8b95a3;font-size:.85em}
-a{color:#7fb8ff;text-decoration:none}a:hover{text-decoration:underline}
+:root{--bg:#0c0d0a;--panel:#14160f;--ink:#ece5d0;--mut:#8b8672;--line:#262820;--line2:#3d4033;
+  --acc:#ff5a1f;--gold:#e7c14b;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--serif);-webkit-font-smoothing:antialiased}
+.page{max-width:72em;margin:0 auto;padding:2em 1.6em 4em}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--acc)}
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;
+  border-bottom:2px solid var(--ink);padding-bottom:.45em}
+.brand{font:400 2.1em/1.05 var(--serif);letter-spacing:-.01em;margin:0}
+.brand b{color:var(--acc);font-weight:400}
+.brand i{font-style:italic;color:var(--mut);font-size:.62em;padding:0 .15em}
+.stamp{font:10.5px/1.55 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);
+  text-align:right;white-space:nowrap}
+.sub{font:11px/1.6 var(--mono);letter-spacing:.06em;color:var(--mut);text-transform:uppercase;margin:.7em 0 1.4em}
+h2{font:400 1.05em/1.2 var(--serif);margin:2.2em 0 .45em;display:flex;align-items:baseline;gap:.6em;font-weight:400}
+h2 .num{font:10px var(--mono);letter-spacing:.14em;color:var(--acc)}
+h2 .pk{margin-left:auto;font:11px var(--mono);color:var(--mut);letter-spacing:.06em}
+table.board{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+table.board th{font:9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);
+  font-weight:400;text-align:left;padding:0 .7em .35em 0;border-bottom:1px solid var(--line2)}
+table.board td{border-bottom:1px solid var(--line);padding:.55em .7em .55em 0;vertical-align:top}
+td.c-rank{color:var(--mut);width:2.4em}
+td.price{font-size:19px;letter-spacing:-.03em;white-space:nowrap;line-height:1.1}
+td.price span{display:block;font-size:10px;letter-spacing:.06em;color:var(--mut);margin-top:.25em}
+td.dur{white-space:nowrap}
+td.dur small{color:var(--mut);font-size:.85em}
+td.c-arr{white-space:nowrap}
+td.c-arr .wait{display:block;color:var(--gold);font-size:10.5px;letter-spacing:.02em}
+td.route{line-height:1.95}
+.nd{white-space:nowrap}
+.m{display:inline-block;font:9px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:0 .35em;border:1px solid var(--line2);color:var(--mut);vertical-align:1px;margin:0 .15em;white-space:nowrap}
+.m.flight{background:var(--acc);border-color:var(--acc);color:#120a05}
+.m.foot{border-style:dotted;color:var(--ink)}
+.m.marshrutka{border-color:var(--gold);color:var(--gold)}
+.m.train{color:var(--ink)}
+.est{color:var(--gold)}
+.ticket{border:1px solid var(--line2);background:var(--panel)}
+.leg{display:grid;grid-template-columns:7.2em 1fr auto;gap:0 1.2em;padding:.8em 1em;border-bottom:1px dashed var(--line2)}
+.leg:last-child{border-bottom:0}
+.leg .t b{display:block;font:18px/1.1 var(--mono);letter-spacing:-.02em}
+.leg .t span{display:block;font:10px var(--mono);color:var(--mut);letter-spacing:.06em;margin-top:.2em}
+.leg .where{font:15px var(--serif)}
+.leg .where i{color:var(--mut);font-style:normal}
+.leg .op{font:11px var(--mono);color:var(--mut);margin-top:.2em}
+.leg .lnk{font:10.5px var(--mono);color:var(--mut);margin-top:.2em}
+.leg .p{font:17px var(--mono);white-space:nowrap;align-self:center}
+.night{font:11px var(--mono);color:var(--gold);padding:.5em 1em;border-top:1px dashed var(--line2)}
+footer{margin-top:3em;border-top:1px solid var(--line2);padding-top:.8em;
+  font:10.5px/1.7 var(--mono);letter-spacing:.04em;color:var(--mut)}
+.search{border:1px solid var(--line2);background:var(--panel);padding:1.1em 1.2em;margin:1.4em 0 0}
+.search .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:.9em 1.2em}
+.f label{display:block;font:9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:.3em}
+.f input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line2);border-radius:0;
+  color:var(--ink);font:15px var(--mono);padding:.2em 0}
+.f input:focus{outline:0;border-bottom-color:var(--acc)}
+.f input[type=date],.f input[type=time]{color-scheme:dark}
+.search .row{display:flex;justify-content:space-between;align-items:center;gap:1em;margin-top:1.1em;flex-wrap:wrap}
+.toggles{display:flex;gap:1.6em;flex-wrap:wrap}
+.toggles label{font:10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);cursor:pointer}
+.toggles input{accent-color:var(--acc);vertical-align:-1px;margin-right:.35em}
+button{background:var(--acc);color:#120a05;border:0;border-radius:0;padding:.75em 1.8em;
+  font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+button:hover{background:var(--ink)}
+.err{border-left:3px solid var(--acc);background:#2a1410;padding:.6em .9em;font:12px var(--mono);margin:1em 0}
+@media (max-width:720px){
+  .page{padding:1.2em 1em 3em}
+  .brand{font-size:1.5em}
+  .stamp{font-size:9px}
+  .c-tot,.c-legs{display:none}
+  td.route{font-size:11.5px}
+  td.price{font-size:17px}
+  .leg{grid-template-columns:5.2em 1fr auto;gap:0 .7em;padding:.7em .7em}
+}
 """
+
+MODE_LABEL = {"train": "train", "bus": "bus", "marshrutka": "marshrutka", "foot": "on foot", "flight": "fly"}
+
+
+def mode_tag(mode):
+    return f'<span class="m {htmlmod.escape(mode)}">{MODE_LABEL.get(mode, mode)}</span>'
+
+
+def route_html(r):
+    out = [f'<span class="nd">{htmlmod.escape(r["legs"][0]["from"])}</span>']
+    for e in r["legs"]:
+        out.append(mode_tag(e["mode"]))
+        out.append(f'<span class="nd">{htmlmod.escape(e["to"])}</span>')
+    return " ".join(out)
+
+
+def render_body(origin, to_label, routes, args, g, live, n_ground):
+    che = sorted(routes, key=lambda r: (r["cost"], r["hours"]))[:args.top]
+    fas = sorted(routes, key=lambda r: (r["hours"], r["cost"]))[:5]
+    nowait = sorted([r for r in routes if all(n["hours"] < 12 for n in r["nights"])],
+                    key=lambda r: (r["cost"], r["hours"]))[:5]
+    top = che[0]
+    out = [f'<p class="sub">per person · total for {args.adults} in ( ) · data as of {g["as_of"]} · '
+           f'flights {"live" if live else "off"} · bus overlay {n_ground} · <span class="est">~</span> typical price</p>']
+
+    def board(title, num, rows):
+        b = [f'<section><h2><span class="num">{num}</span>{htmlmod.escape(title)}</h2><table class="board"><thead><tr>'
+             '<th class="c-rank"></th><th>€</th><th class="c-tot">total</th><th>time</th>'
+             '<th class="c-legs">legs</th><th class="c-arr">arrives</th><th>route</th></tr></thead><tbody>']
+        for i, r in enumerate(rows, 1):
+            nt = (f'<span class="wait">+{r["nights"][0]["hours"]}h in {htmlmod.escape(r["nights"][0]["city"])}</span>'
+                  if r["nights"] else "")
+            b.append(f'<tr><td class="c-rank">{i:02d}</td>'
+                     f'<td class="price">€{r["cost"]:.0f}<span>€{r["cost"] * args.adults:.0f}</span></td>'
+                     f'<td class="c-tot">€{r["cost"] * args.adults:.0f}</td>'
+                     f'<td class="dur">{r["hours"]:.0f}<small>h</small></td>'
+                     f'<td class="c-legs">{len(r["legs"])}</td>'
+                     f'<td class="c-arr">{htmlmod.escape(_fmt(r["arr"], g["tz"], r["legs"][-1]["to"]))}{nt}</td>'
+                     f'<td class="route">{route_html(r)}</td></tr>')
+        b.append('</tbody></table></section>')
+        return "\n".join(b)
+
+    out.append(board("Cheapest", "01", che))
+    if nowait:
+        out.append(board("Cheapest, no wait over 12h", "02", nowait))
+    out.append(board("Fastest", "03", fas))
+
+    out.append(f'<section><h2><span class="num">→</span>Top pick<span class="pk">€{top["cost"]:.0f} · '
+               f'{top["hours"]:.1f}h · {len(top["legs"])} legs</span></h2><div class="ticket">')
+    for i, x in enumerate(leg_rows(top, g["tz"])):
+        d, t = x["dep"].rsplit(" ", 1)
+        _, ta = x["arr"].rsplit(" ", 1)
+        est = ' <span class="est">~</span>' if x["est"] else ""
+        out.append(f'<div class="leg"><div class="t"><b>{htmlmod.escape(t)}</b><span>{htmlmod.escape(d)}</span></div>'
+                   f'<div class="mid"><div class="where">{htmlmod.escape(x["from"])} <i>→</i> {htmlmod.escape(x["to"])} '
+                   f'{mode_tag(x["mode"])}</div>'
+                   f'<div class="op">{htmlmod.escape(x["operator"])} · {x["hours"]:.1f}h{est}</div>'
+                   f'<div class="lnk"><a href="{htmlmod.escape(x["link"])}">{htmlmod.escape(x["link"].split("/")[2])}</a>'
+                   + (f' · {htmlmod.escape(x["note"])}' if x["note"] else "") + '</div></div>'
+                   f'<div class="p">€{x["eur"]:.0f}</div></div>')
+        if i < len(top["nights"]) and top["nights"][i]["city"] == x["to"]:
+            out.append(f'<div class="night">long wait in {htmlmod.escape(x["to"])} ~{top["nights"][i]["hours"]}h — '
+                       f'budget ~€{NIGHT_EUR}/night</div>')
+    out.append('</div></section>')
+    out.append('<footer>Connections: 1h, or 2h before a flight / after a foot crossing. Frequent services use an '
+               'average wait; UZ timetable is curated (as of the date above), flights and Flixbus fares are live and '
+               'move by the hour. Visas and exit rules are not checked. ~ marks a typical price.</footer>')
+    return "\n".join(out)
 
 
 def render_html(origin, to_label, routes, args, g, live, n_ground):
-    che = sorted(routes, key=lambda r: (r["cost"], r["hours"]))[:args.top]
-    fas = sorted(routes, key=lambda r: (r["hours"], r["cost"]))[:5]
-    h = ["<!doctype html><html lang='en'><head><meta charset='utf-8'>",
-         "<meta name='viewport' content='width=device-width,initial-scale=1'>",
-         f"<title>{htmlmod.escape(origin)} → {htmlmod.escape(to_label)}</title><style>{CSS}</style></head><body>",
-         f"<h1>{htmlmod.escape(origin)} → {htmlmod.escape(to_label)}</h1>",
-         f"<p class='mut'>depart {args.date} {args.start} · flights ±{args.window}d · {args.adults} adult(s) · "
-         f"data as of {g['as_of']} · flights: {'live' if live else 'off'} · live bus overlay: {n_ground} · per person (total)</p>"]
-    for title, rows in (("Cheapest", che), ("Fastest", fas)):
-        h.append(f"<h2>{title}</h2><table><tr><th>#</th><th>€</th><th>total</th><th>time</th><th>legs</th>"
-                 f"<th>arrives</th><th>route</th></tr>")
-        for i, r in enumerate(rows, 1):
-            nt = f' +{r["nights"][0]["hours"]}h in {r["nights"][0]["city"]}' if r["nights"] else ""
-            h.append(f"<tr><td class='n'>{i}</td><td class='n'>€{r['cost']:.0f}</td>"
-                     f"<td class='n'>€{r['cost']*args.adults:.0f}</td><td class='n'>{r['hours']:.1f}h</td>"
-                     f"<td class='n'>{len(r['legs'])}</td><td class='n'>{htmlmod.escape(_fmt(r['arr'], g['tz'], r['legs'][-1]['to'])+nt)}</td>"
-                     f"<td class='route'>{htmlmod.escape(route_str(r))}</td></tr>")
-        h.append("</table>")
-    nowait = sorted([r for r in routes if all(n["hours"] < 12 for n in r["nights"])],
-                    key=lambda r: (r["cost"], r["hours"]))[:5]
-    if nowait:
-        h.append("<h2>Cheapest with no wait over 12h</h2><table><tr><th>#</th><th>€</th><th>total</th><th>time</th>"
-                 "<th>legs</th><th>arrives</th><th>route</th></tr>")
-        for i, r in enumerate(nowait, 1):
-            h.append(f"<tr><td class='n'>{i}</td><td class='n'>€{r['cost']:.0f}</td>"
-                     f"<td class='n'>€{r['cost']*args.adults:.0f}</td><td class='n'>{r['hours']:.1f}h</td>"
-                     f"<td class='n'>{len(r['legs'])}</td><td class='n'>{htmlmod.escape(_fmt(r['arr'], g['tz'], r['legs'][-1]['to']))}</td>"
-                     f"<td class='route'>{htmlmod.escape(route_str(r))}</td></tr>")
-        h.append("</table>")
-    top = che[0]
-    h.append("<h2>Top pick detail</h2><table><tr><th>leg</th><th>mode</th><th>operator</th><th>depart</th><th>arrive</th>"
-             "<th>€</th><th>note</th></tr>")
-    for x in leg_rows(top, g["tz"]):
-        est = " <span class='est'>~est</span>" if x["est"] else ""
-        h.append(f"<tr><td class='route'>{htmlmod.escape(x['from'])} → {htmlmod.escape(x['to'])}</td>"
-                 f"<td>{htmlmod.escape(x['mode'])}</td><td>{htmlmod.escape(x['operator'])}</td>"
-                 f"<td>{htmlmod.escape(x['dep'])}</td><td>{htmlmod.escape(x['arr'])}</td>"
-                 f"<td class='n'>€{x['eur']:.1f}{est}</td>"
-                 f"<td>{htmlmod.escape(x['note'])} <a href='{htmlmod.escape(x['link'])}'>book</a></td></tr>")
-    h.append("</table>")
-    if top["nights"]:
-        h.append("<p class='mut'>Nights on the way: " +
-                 ", ".join(f"{n['city']} (~{n['hours']}h wait)" for n in top["nights"]) +
-                 f" — budget ~€{NIGHT_EUR}/night, not included in the ticket total.</p>")
-    h.append("<p class='mut'>~est = typical price, not a published fare. Live flight fares move by the hour. "
-             "Frequent services use an average wait; check the departure before booking.</p></body></html>")
-    return "\n".join(h)
+    return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"<title>{htmlmod.escape(origin)} → {htmlmod.escape(to_label)}</title><style>{CSS}</style></head>"
+            "<body><div class='page'>"
+            f"<header class='masthead'><h1 class='brand'>{htmlmod.escape(origin)} <i>to</i> "
+            f"{htmlmod.escape(to_label)}</h1><div class='stamp'>GTFO: Ukraine<br>depart {args.date} {args.start}"
+            f"<br>±{args.window}d flights · {args.adults} adult(s)</div></header>"
+            + render_body(origin, to_label, routes, args, g, live, n_ground)
+            + "</div></body></html>")
 
 
 def write_html(path, origin, to_label, routes, args, g, live, n_ground):
