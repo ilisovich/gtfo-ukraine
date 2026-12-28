@@ -110,26 +110,30 @@ python3 app.py                      # serves 127.0.0.1:8080 and opens the browse
 ```
 On Windows run `pip install tzdata` once (zoneinfo has no system tz database there).
 
-Homelab (borsch):
+Homelab (borsch) — follows github.com/ilisovich/borsch: root is `/opt/homelab`, own services
+live in `/opt/homelab/services/bubu/<app>/`, exposed through Traefik (`proxy` network) and
+Tinyauth. The app code stays outside the homelab git repo:
+
 ```bash
-# 1. once, if docker is not installed yet
-sudo apt-get update && sudo apt-get install -y docker.io
+git clone https://github.com/ilisovich/gtfo-ukraine.git ~/src/gtfo-ukraine
+docker build -t gtfo-ukraine:latest ~/src/gtfo-ukraine
 
-# 2. clone and start (own services live in /opt/services/<name>: this one is ours, so bubu)
-#    deploy.sh builds the image and runs the container, bound to the Tailscale IP
-cd /opt/services/bubu
-git clone https://github.com/ilisovich/gtfo-ukraine.git gtfo-ukraine
-cd gtfo-ukraine && ./deploy.sh              # prints "up on http://100.x.y.z:8080/"
+mkdir -p /opt/homelab/services/bubu/gtfo-ukraine
+cp ~/src/gtfo-ukraine/deploy/borsch-docker-compose.yml /opt/homelab/services/bubu/gtfo-ukraine/docker-compose.yml
+cd /opt/homelab/services/bubu/gtfo-ukraine && docker compose up -d
+# -> https://gtfo.borsch.ital.systems (behind Tinyauth)
 
-# 3. open it
-#    http://borsch:8080/  (MagicDNS)  or  ssh -L 8080:127.0.0.1:8080 borsch
-# 4. update to a new commit
-cd /opt/services/bubu/gtfo-ukraine && git pull && ./deploy.sh
-# 5. logs
+# update
+cd ~/src/gtfo-ukraine && git pull && docker build -t gtfo-ukraine:latest .
+cd /opt/homelab/services/bubu/gtfo-ukraine && docker compose down && docker compose up -d
+
+# logs
 docker logs -f gtfo-ukraine
 ```
-Without Docker: `python3 app.py --host 0.0.0.0 --port 8080 --no-open` (needs `pip install tzdata`
-only if the box has no `/usr/share/zoneinfo`; Ubuntu has it).
+Add `bubu/gtfo-ukraine` to `homelab_services` in `ansible/group_vars/all.yml` if Ansible should
+start it too; commit from `/opt/homelab` as usual. Standalone fallback without Traefik:
+`./deploy.sh` in the clone (binds the Tailscale IP, port 8080). Without Docker:
+`python3 app.py --host 0.0.0.0 --port 8080 --no-open`.
 
 The image is `python:3.12-slim` + `tzdata`, copies `app.py routes.py refresh_ground.py`
 and `data/`. No auth — anyone who can reach the port can use it, which is why deploy.sh binds

@@ -1,0 +1,23 @@
+# Homelab stack for borsch — copy to /opt/homelab/services/bubu/gtfo-ukraine/docker-compose.yml
+# Build the image from the clone first:  docker build -t gtfo-ukraine:latest ~/src/gtfo-ukraine
+# Then:  cd /opt/homelab/services/bubu/gtfo-ukraine && docker compose up -d
+# URL: https://gtfo.borsch.ital.systems (Traefik proxy network, Tinyauth)
+services:
+  gtfo-ukraine:
+    image: gtfo-ukraine:latest
+    container_name: gtfo-ukraine
+    restart: unless-stopped
+    mem_limit: 128m
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gtfo.rule=Host(`gtfo.borsch.ital.systems`)"
+      - "traefik.http.routers.gtfo.entrypoints=websecure"
+      - "traefik.http.routers.gtfo.tls.certresolver=cloudflare"
+      - "traefik.http.routers.gtfo.middlewares=tinyauth@docker"
+      - "traefik.http.services.gtfo.loadbalancer.server.port=8080"
+
+networks:
+  proxy:
+    external: true
