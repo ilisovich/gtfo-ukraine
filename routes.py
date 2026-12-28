@@ -348,7 +348,7 @@ body{margin:0;padding:22px 8px 44px;color:#22313f;
   background:linear-gradient(#d9e6f3 0,#edf4fa 420px,#f7fafc 100%) fixed}
 a{color:#2f7ed8;text-decoration:none}
 a:hover{color:#ff7a1a;text-decoration:underline}
-.page{max-width:960px;margin:0 auto;background:#fff;border:1px solid #c3d1e0;border-radius:8px;
+.page{margin:0 14px;background:#fff;border:1px solid #c3d1e0;border-radius:8px;
   box-shadow:0 3px 16px rgba(30,60,90,.28);overflow:hidden}
 .flagband{height:6px;background:linear-gradient(#0057b7 0 50%,#ffd700 50% 100%)}
 .rushnyk{line-height:0;border-bottom:1px solid #e3d6c2;background:#fff}
@@ -470,7 +470,7 @@ button:active{background:linear-gradient(#e0a800,#ffe14d)}
   box-shadow:0 1px 4px rgba(30,60,90,.10)}
 .mapbox .bar{background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);color:#fff;padding:7px 12px;
   font:bold 12px Helvetica,Arial,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.35);border-bottom:1px solid #1a559f}
-.mapbox #map{height:430px;width:100%}
+.mapbox #map{height:clamp(430px, 52vh, 640px);width:100%}
 .mapbox .legend{padding:6px 10px;font:11px Helvetica,Arial,sans-serif;color:#5a6d80;background:#fff;
   border-top:1px solid #d7e1ec}
 .leaflet-container{font:12px Helvetica,Arial,sans-serif;background:#eaf2fb}
@@ -486,6 +486,11 @@ footer{margin:22px 26px 0;padding:12px 0 16px;border-top:1px solid #d7e1ec;color
 .rss{display:inline-block;font:bold 9px Helvetica,Arial,sans-serif;color:#fff;padding:1px 5px;border-radius:3px;
   background:linear-gradient(#ffb26b,#f26a0a);border:1px solid #c25a00;margin-right:4px;vertical-align:1px}
 .dead{color:#a9b6c3}
+
+table.board tbody tr.detail-row{display:none}
+table.board tbody tr.detail-row td{padding:0 10px 12px;background:#f3f8fe !important;border-top:0}
+table.board tbody tr.detail-row:hover td{background:#f3f8fe}
+table.board tbody tr.detail-row .ticket{margin:8px 0 2px;box-shadow:none}
 @media (max-width:720px){
   body{padding:8px 4px 30px}
   .page{border-radius:6px}
@@ -580,7 +585,7 @@ MAP_JS = """
     L.circleMarker([c.lat, c.lon], {radius: 4, color: '#1c3d5e', weight: 1.5, fillColor: '#fff', fillOpacity: 1})
       .bindPopup('<b>' + c.label + '</b> ' + c.en).addTo(map);
   });
-  function pick(i){
+  function pick(i, tr){
     layers.forEach(function(g, j){
       g.forEach(function(pl){
         if (j === i) { pl.setStyle({color: COL[pl._mode] || '#2f7ed8', weight: 4.5, opacity: 0.95, dashArray: DASH[pl._mode] || null}); pl.bringToFront(); }
@@ -590,9 +595,15 @@ MAP_JS = """
     var b = L.latLngBounds([]);
     layers[i].forEach(function(pl){ pl.getLatLngs().forEach(function(ll){ b.extend(ll); }); });
     if (b.isValid()) map.fitBounds(b.pad(0.15));
-    document.querySelectorAll('[data-route]').forEach(function(el){
+    document.querySelectorAll('tr.route-row').forEach(function(el){
       el.classList.toggle('sel', el.getAttribute('data-route') == i);
     });
+    document.querySelectorAll('tr.detail-row').forEach(function(d){ d.style.display = 'none'; });
+    var row = tr || document.querySelector('tr.route-row[data-route="' + i + '"]');
+    if (row) {
+      var d = row.nextElementSibling;
+      if (d && d.classList.contains('detail-row')) { d.style.display = 'table-row'; }
+    }
   }
   window.pickRoute = pick;
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function(){ pick(D.top || 0); }); }
@@ -678,18 +689,55 @@ def map_payload(routes, top_idx, g):
     return {"nodes": nodes, "routes": out, "top": top_idx}
 
 
+def marshrutka_picks(routes, keep, top=5):
+    seen = {id(r) for r in keep}
+    ms = sorted([r for r in routes if id(r) not in seen
+                 and any(e["mode"] == "marshrutka" for e in r["legs"])],
+                key=lambda r: (r["cost"], r["hours"]))
+    return ms[:top]
+
+
+def all_routes(paths, st, tzs, top=5):
+    ev = evaluate(paths, st, tzs)
+    keep = pareto(ev)
+    return keep + marshrutka_picks(ev, keep, top)
+
+
+def leg_detail(r, g):
+    out = ['<div class="ticket">']
+    for i, x in enumerate(leg_rows(r, g["tz"])):
+        d, t = x["dep"].rsplit(" ", 1)
+        est = ' <span class="est">~</span>' if x["est"] else ""
+        out.append(f'<div class="leg"><div class="t"><b>{htmlmod.escape(t)}</b><span>{htmlmod.escape(d)}</span></div>'
+                   f'<div class="mid"><div class="where">{cyr(x["from"])}{htmlmod.escape(x["from"])} <i>→</i> '
+                   f'{cyr(x["to"])}{htmlmod.escape(x["to"])} {mode_tag(x["mode"])}</div>'
+                   f'<div class="op">{htmlmod.escape(x["operator"])} · {x["hours"]:.1f}h{est}</div>'
+                   f'<div class="lnk"><a href="{htmlmod.escape(x["link"])}">{htmlmod.escape(x["link"].split("/")[2])}</a>'
+                   + (f' · {htmlmod.escape(x["note"])}' if x["note"] else "") + '</div></div>'
+                   f'<div class="p">€{x["eur"]:.0f}'
+                   + (f'<span>{x["cur"]} {x["price"]:,.0f}</span>' if x["cur"] != "EUR" else '')
+                   + '</div></div>')
+        if i < len(r["nights"]) and r["nights"][i]["city"] == x["to"]:
+            out.append(f'<div class="night">long wait in {htmlmod.escape(x["to"])} ~{r["nights"][i]["hours"]}h — '
+                       f'budget ~€{NIGHT_EUR}/night</div>')
+    out.append('</div>')
+    return "".join(out)
+
+
 def render_body(origin, to_label, routes, args, g, live, n_ground):
     che = sorted(routes, key=lambda r: (r["cost"], r["hours"]))[:args.top]
     fas = sorted(routes, key=lambda r: (r["hours"], r["cost"]))[:5]
     nowait = sorted([r for r in routes if all(n["hours"] < 12 for n in r["nights"])],
                     key=lambda r: (r["cost"], r["hours"]))[:5]
+    marsh = sorted([r for r in routes if any(e["mode"] == "marshrutka" for e in r["legs"])],
+                   key=lambda r: (r["cost"], r["hours"]))[:args.top]
     top = che[0]
     idx = {id(r): i for i, r in enumerate(routes)}
     out = [f'<p class="sub">per person · total for {args.adults} in ( ) · data as of {g["as_of"]} · '
            f'flights {"live" if live else "off"} · bus overlay {n_ground} · <span class="est">~</span> typical price</p>']
     payload = json.dumps(map_payload(routes, idx[id(top)], g), ensure_ascii=False).replace("</", "<\\/")
     out.append('<section><h2><span class="num">&#9678;</span>Map<span class="uaword">карта</span></h2>'
-               '<div class="mapbox"><div class="bar">Route map · карта маршруту — click a row below to show it</div>'
+               '<div class="mapbox"><div class="bar">Route map · карта маршруту — click a row below for the details</div>'
                '<div id="map"></div>' + MAP_LEGEND + '</div>'
                f'<script>window.MAPDATA = {payload};</script><script>{MAP_JS}</script></section>')
 
@@ -704,13 +752,15 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
             nt = (f'<span class="wait">+{r["nights"][0]["hours"]}h in {htmlmod.escape(r["nights"][0]["city"])}</span>'
                   if r["nights"] else "")
             ri = idx[id(r)]
-            b.append(f'<tr data-route="{ri}" onclick="pickRoute({ri})"><td class="c-rank">{i:02d}</td>'
+            b.append(f'<tr class="route-row" data-route="{ri}" onclick="pickRoute({ri}, this)">'
+                     f'<td class="c-rank">{i:02d}</td>'
                      f'<td class="price">€{r["cost"]:.0f}<span>€{r["cost"] * args.adults:.0f}</span></td>'
                      f'<td class="c-tot">€{r["cost"] * args.adults:.0f}</td>'
                      f'<td class="dur">{r["hours"]:.0f}<small>h</small></td>'
                      f'<td class="c-legs">{len(r["legs"])}</td>'
                      f'<td class="c-arr">{htmlmod.escape(_fmt(r["arr"], g["tz"], r["legs"][-1]["to"]))}{nt}</td>'
                      f'<td class="route">{route_html(r)}</td></tr>')
+            b.append(f'<tr class="detail-row" data-route="{ri}"><td colspan="7">{leg_detail(r, g)}</td></tr>')
         b.append('</tbody></table></section>')
         return "\n".join(b)
 
@@ -718,30 +768,12 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
     if nowait:
         out.append(board("Cheapest with no wait over 12h", "02", nowait, new=True, ua="без довгих пересадок"))
     out.append(board("Fastest", "03", fas, ua="найшвидше"))
-
-    tk = [f'<div class="ticket"><div class="bar">Top pick · обраний маршрут — €{top["cost"]:.0f} · '
-          f'{top["hours"]:.1f}h · {len(top["legs"])} legs</div>']
-    for i, x in enumerate(leg_rows(top, g["tz"])):
-        d, t = x["dep"].rsplit(" ", 1)
-        est = ' <span class="est">~</span>' if x["est"] else ""
-        tk.append(f'<div class="leg"><div class="t"><b>{htmlmod.escape(t)}</b><span>{htmlmod.escape(d)}</span></div>'
-                  f'<div class="mid"><div class="where">{cyr(x["from"])}{htmlmod.escape(x["from"])} <i>→</i> '
-                  f'{cyr(x["to"])}{htmlmod.escape(x["to"])} {mode_tag(x["mode"])}</div>'
-                  f'<div class="op">{htmlmod.escape(x["operator"])} · {x["hours"]:.1f}h{est}</div>'
-                  f'<div class="lnk"><a href="{htmlmod.escape(x["link"])}">{htmlmod.escape(x["link"].split("/")[2])}</a>'
-                  + (f' · {htmlmod.escape(x["note"])}' if x["note"] else "") + '</div></div>'
-                  f'<div class="p">€{x["eur"]:.0f}'
-                  + (f'<span>{x["cur"]} {x["price"]:,.0f}</span>' if x["cur"] != "EUR" else '')
-                  + '</div></div>')
-        if i < len(top["nights"]) and top["nights"][i]["city"] == x["to"]:
-            tk.append(f'<div class="night">long wait in {htmlmod.escape(x["to"])} ~{top["nights"][i]["hours"]}h — '
-                      f'budget ~€{NIGHT_EUR}/night</div>')
-    tk.append('</div>')
-    out.append('<section><h2><span class="num">→</span>Route details<span class="uaword">маршрут</span></h2>'
-               + "\n".join(tk) + '</section>')
-    out.append('<p class="sub">Connections: 1h, or 2h before a flight / after a foot crossing. Frequent services use '
-               'an average wait; UZ timetable is curated (as of the date above), flights and Flixbus fares are live '
-               'and move by the hour. Visas and exit rules are not checked. ~ marks a typical price.</p>')
+    if marsh:
+        out.append(board("Via marshrutka", "04", marsh, ua="маршруткою"))
+    out.append('<p class="sub">Click a row to see its legs and highlight it on the map. Connections: 1h, or 2h before a '
+               'flight / after a foot crossing. Frequent services use an average wait; UZ timetable is curated (as of '
+               'the date above), flights and Flixbus fares are live and move by the hour. Visas and exit rules are '
+               'not checked. ~ marks a typical price.</p>')
     return "\n".join(out)
 
 
@@ -815,7 +847,7 @@ def main():
         if a.matrix:
             show_matrix(origin, to_label, paths, a, g)
             continue
-        routes = pareto(evaluate(paths, st, tzs))
+        routes = all_routes(paths, st, tzs)
         show(origin, to_label, routes, a, g, live, n_ground)
         for r in routes:
             all_out.append({"origin": origin, "destinations": dests, "depart": r["dep"].isoformat(),
@@ -827,7 +859,7 @@ def main():
     if a.html_out and len(origins) == 1 and not a.matrix:
         paths = find_paths(edges, origins[0], set(dests), a.max_legs)
         st = datetime.combine(date.fromisoformat(a.date), dtime(hh, mm), tzinfo=ZoneInfo(tzs[origins[0]]))
-        write_html(a.html_out, origins[0], to_label, pareto(evaluate(paths, st, tzs)), a, g, live, n_ground)
+        write_html(a.html_out, origins[0], to_label, all_routes(paths, st, tzs), a, g, live, n_ground)
     print()
 
 

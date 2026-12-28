@@ -130,7 +130,7 @@ def run_query(q):
             rows.append((dd, R.pareto(R.evaluate(paths, st, tzs))))
         return _matrix_html(rows)
     st = datetime.combine(d, dtime(hh, mm), tzinfo=tz0)
-    routes = R.pareto(R.evaluate(paths, st, tzs))
+    routes = R.all_routes(paths, st, tzs)
     if not routes:
         return f"<p class='sub'>no route {html.escape(origin)} → {html.escape(to_label)} within {R.MAX_LEGS} legs</p>"
     return R.render_body(origin, to_label, routes, args, g, live, len(R.load_ground_live()))

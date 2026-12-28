@@ -40,8 +40,10 @@ Flags: `--from` city or comma list; `--to` city, comma list or set name (`randst
   frequent services, flight departures from the live fare data (date+time). Waits over 8h
   are flagged as long waits (hotel/sleeper ~€25/night, not added to ticket cost).
   Total time is first departure → final arrival; all times shown in local time.
-- **Ranking** = Pareto front on (€, total hours, legs). Output shows cheapest, cheapest
-  with no wait over 12h, fastest, and the day-by-day matrix with `--matrix`.
+- **Ranking** = Pareto front on (€, total hours, legs), plus the best routes through a marshrutka
+  leg (`all_routes()` = Pareto + top 5 with a marshrutka, shown as a "Via marshrutka" board).
+  Clicking a row expands its legs inline and highlights it on the map; the day-by-day matrix is
+  behind `--matrix`.
 - **Flights are live**: Ryanair fare-finder (all destinations per origin) + Wizz
   timetable (one route per POST), filtered to arrival airports AMS/EIN/BRU/CRL/DUS/NRN.
   Cheapest fare per (origin airport, arrival airport, date) in the window; cached 12h in
