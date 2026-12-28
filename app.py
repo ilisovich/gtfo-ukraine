@@ -42,8 +42,8 @@ def _page(q, body="", error=""):
                   f'<input type="checkbox" name="matrix" value="1"{mx_ck}> day-by-day</label>'
                   f'</div><button type="submit">Compare »</button></div></form>')
     inner = R.window("SEARCH — ONE-WAY TICKET", form_inner) + err + body
-    return R.shell("GTFO: Ukraine", "<b>GTFO</b>: UKRAINE",
-                   'ways out<br>to the randstad<br><span class="on">● ONLINE</span>', inner)
+    return R.shell("GTFO: Ukraine", "<b>GTFO</b>: UKRAINE<span class='beta'>beta</span>",
+                   '<div class="stamp">ways out, to the west<br><span class="on">● online</span></div>', inner)
 
 
 def _resolve(g, q):

@@ -341,132 +341,155 @@ def show_matrix(origin, to_label, paths, args, g):
 
 
 CSS = """
-html{background:#06183c}
-body{margin:0;padding:16px 6px 44px;color:#111;background:#06183c;
-  background-image:radial-gradient(#1c4180 1px,transparent 1.6px),radial-gradient(#122c5c 1px,transparent 1.4px);
-  background-size:26px 26px,17px 17px;background-position:0 0,9px 11px;
-  font:11px/1.5 Verdana,Tahoma,Arial,Helvetica,sans-serif}
-a{color:#0000cc;text-decoration:underline}
-a:visited{color:#551a8b}
-a:hover{color:#cc0000}
-.page{max-width:860px;margin:0 auto;background:#fff;border:2px outset #b7c6e2;box-shadow:0 8px 26px rgba(0,0,0,.6)}
-.masthead{position:relative;padding:12px 16px 10px;border-bottom:2px solid #000;
-  background:linear-gradient(180deg,#2a5cae 0%,#0e3172 55%,#081f4c 100%)}
-.brand{font:bold 27px/1.05 Verdana,Tahoma,sans-serif;letter-spacing:.01em;margin:0;color:#fff;
-  text-shadow:2px 2px 0 #04102b}
-.brand b{color:#ffe14d}
-.brand i{font-style:normal;color:#9cc0ff;font-size:.55em;font-weight:normal;vertical-align:middle;padding:0 .25em}
-.stamp{position:absolute;right:14px;top:12px;text-align:right;font:bold 10px Verdana,sans-serif;
-  letter-spacing:.08em;text-transform:uppercase;color:#bcd3ff;line-height:1.6}
-.stamp .on{color:#7dff6a}
-.marquee{overflow:hidden;white-space:nowrap;background:#04122e;border-bottom:2px solid #000;
-  color:#ffe14d;font:bold 11px Verdana,sans-serif;padding:4px 0}
-.marquee span{display:inline-block;animation:scroll 38s linear infinite}
+html{background:#e6eef6}
+body{margin:0;padding:22px 8px 44px;color:#22313f;
+  font:13px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:linear-gradient(#d9e6f3 0,#edf4fa 420px,#f7fafc 100%) fixed}
+a{color:#2f7ed8;text-decoration:none}
+a:hover{color:#ff7a1a;text-decoration:underline}
+.page{max-width:960px;margin:0 auto;background:#fff;border:1px solid #c3d1e0;border-radius:8px;
+  box-shadow:0 3px 16px rgba(30,60,90,.28)}
+.masthead{position:relative;padding:20px 26px 14px;border-radius:8px 8px 0 0;
+  background:linear-gradient(#fcfdff,#eaf2fb);border-bottom:1px solid #d7e1ec}
+.brand{font:bold 34px/1.05 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;
+  margin:0;color:#1c3d5e}
+.brand b{color:#ff7a1a}
+.brand i{font-style:normal;color:#93a7b9;font-weight:normal;font-size:.52em;padding:0 .3em;vertical-align:middle}
+.tagline{font:13px Helvetica,Arial,sans-serif;color:#5a6d80;margin:6px 0 0}
+.stamp{position:absolute;right:26px;top:22px;text-align:right;font:11px/1.65 Helvetica,Arial,sans-serif;
+  color:#5a6d80}
+.stamp .on{color:#2e9e44;font-weight:bold}
+.beta{display:inline-block;font:bold 10px Helvetica,Arial,sans-serif;color:#fff;padding:1px 7px;
+  border-radius:9px;background:linear-gradient(#ffb26b,#ff8a2a 50%,#f26a0a);
+  text-shadow:0 1px 1px rgba(0,0,0,.3);text-transform:lowercase;vertical-align:2px;margin-left:6px}
+.marquee{overflow:hidden;white-space:nowrap;padding:5px 0;color:#fff;
+  font:bold 11px Helvetica,Arial,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.35);
+  background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);
+  border-top:1px solid #7fb8f4;border-bottom:1px solid #17509a}
+.marquee span{display:inline-block;animation:scroll 40s linear infinite}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-nav{display:flex;gap:3px;background:#c9d6ea;padding:4px 10px 0;border-bottom:2px solid #8aa0c4}
-nav a{font:bold 11px Verdana,sans-serif;color:#0a2a63;text-decoration:none;padding:2px 10px 3px;
-  background:#e8eef8;border:2px outset #eef3fb;border-color:#fff #8ba2c7 #8ba2c7 #fff}
-nav a:hover{background:#fff;color:#000}
-.wrap{padding:2px 0 10px}
-h2{font:bold 13px Verdana,sans-serif;color:#0a2a63;margin:16px 14px 5px;padding:3px 8px;
-  background:linear-gradient(90deg,#dbe7f9 0%,#fff 75%);border-left:4px solid #33539e;
-  display:flex;align-items:center;gap:7px}
-h2 .num{font:bold 11px "Courier New",monospace;color:#fff;background:#33539e;padding:0 5px}
-h2 .pk{margin-left:auto;font:normal 11px Verdana,sans-serif;color:#444}
-.new{font:bold 10px Verdana,sans-serif;color:#fff;background:#cc0000;padding:0 4px;
-  animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-table.board{width:calc(100% - 28px);margin:0 14px 12px;border-collapse:collapse;font:11px Verdana,sans-serif;
-  background:#fff;border:1px solid #7d8ba6}
-table.board th{background:linear-gradient(180deg,#4b7ccc,#1d4f9c 60%,#123a7e);color:#fff;
-  font:bold 10px Verdana,sans-serif;text-transform:uppercase;letter-spacing:.05em;text-align:left;
-  padding:4px 6px;border:1px solid #0a2a63}
-table.board td{border:1px solid #b9c6dd;padding:4px 6px;vertical-align:top}
-table.board tbody tr:nth-child(even) td{background:#eef4fd}
-table.board tbody tr:hover td{background:#ffffd6}
-td.c-rank{color:#777;text-align:center;width:2.2em}
-td.price{font:bold 15px "Courier New",monospace;color:#9c1a00;white-space:nowrap}
-td.price span{display:block;font:normal 10px Verdana,sans-serif;color:#555;font-weight:normal}
-td.dur{font:bold 12px "Courier New",monospace;white-space:nowrap}
-td.dur small{font:normal 10px Verdana,sans-serif;color:#555}
-td.c-arr{white-space:nowrap}
-td.c-arr .wait{display:block;color:#a35a00;font-size:10px;font-weight:bold}
-td.route{line-height:2}
+nav{display:flex;gap:4px;padding:12px 26px 0;border-bottom:3px solid #2f7ed8;
+  background:linear-gradient(#e8f1fa,#f8fbfd)}
+nav a{font:bold 12px Helvetica,Arial,sans-serif;color:#2b5f9e;text-decoration:none;padding:6px 15px;
+  border-radius:6px 6px 0 0;background:linear-gradient(#f4f8fc,#dbe8f5);border:1px solid #c3d1e0;border-bottom:0}
+nav a:hover{background:linear-gradient(#fff,#eaf3fc);color:#ff7a1a;text-decoration:none}
+.wrap{padding:4px 26px 18px}
+h2{font:bold 17px/1.3 Helvetica,Arial,sans-serif;color:#1c3d5e;margin:24px 0 8px;
+  display:flex;align-items:center;gap:8px}
+h2 .num{display:inline-block;font:bold 11px Helvetica,Arial,sans-serif;color:#fff;padding:2px 7px;
+  border-radius:10px;background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);
+  border:1px solid #1a559f;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+h2 .pk{margin-left:auto;font:11px Helvetica,Arial,sans-serif;color:#6b7c8f}
+.new{display:inline-block;font:bold 10px Helvetica,Arial,sans-serif;color:#fff;padding:1px 7px;
+  border-radius:9px;background:linear-gradient(#ff9a6b,#e0421c);border:1px solid #b52c0c;
+  text-shadow:0 1px 1px rgba(0,0,0,.3);transform:rotate(-6deg);animation:blink 1.5s steps(1) infinite}
+@keyframes blink{60%{opacity:1}}
+table.board{width:100%;margin:0 0 16px;border-collapse:separate;border-spacing:0;background:#fff;
+  border:1px solid #c3d1e0;border-radius:8px;overflow:hidden;
+  box-shadow:0 1px 4px rgba(30,60,90,.10);font:12px Helvetica,Arial,sans-serif}
+table.board th{background:linear-gradient(#f2f7fc,#dce8f5);color:#3b5f84;font:bold 10.5px Helvetica,Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px;border-bottom:1px solid #c3d1e0}
+table.board td{padding:7px 8px;vertical-align:top;border-top:1px solid #e4ebf3}
+table.board tbody tr:nth-child(even) td{background:#f7fafd}
+table.board tbody tr:hover td{background:#fffbe0}
+td.c-rank{color:#9aa8b6;text-align:center;width:2.2em}
+td.price{font:bold 17px Helvetica,Arial,sans-serif;color:#e05a00;white-space:nowrap;line-height:1.1}
+td.price span{display:block;font:normal 10px Helvetica,Arial,sans-serif;color:#6b7c8f;margin-top:2px}
+td.dur{font:bold 13px Helvetica,Arial,sans-serif;white-space:nowrap}
+td.dur small{font:normal 10px Helvetica,Arial,sans-serif;color:#6b7c8f}
+td.c-arr{white-space:nowrap;font-size:11px}
+td.c-arr .wait{display:block;color:#c07800;font-size:10px;font-weight:bold}
+td.route{line-height:2.05}
 .nd{white-space:nowrap}
-.m{display:inline-block;font:bold 9px Verdana,sans-serif;letter-spacing:.02em;text-transform:uppercase;
-  padding:1px 4px;border:1px solid #555;background:#e6e6e6;color:#222;margin:0 2px;vertical-align:1px;
-  white-space:nowrap}
-.m.train{background:#1d4f9c;border-color:#0a2a63;color:#fff}
-.m.bus{background:#2f7d32;border-color:#1a4c1c;color:#fff}
-.m.marshrutka{background:#ffb03b;border-color:#8a5a00;color:#3a2300}
-.m.foot{background:#fff;border-style:dashed;color:#444}
-.m.flight{background:#d40000;border-color:#800000;color:#fff}
-.est{color:#a35a00;font-weight:bold}
-.win{margin:10px 14px 4px;border:2px outset #c8d2e4;background:#f4f4f0}
-.win .bar{background:linear-gradient(90deg,#0a2a63 0%,#3a6fc0 55%,#0a2a63 100%);color:#fff;
-  font:bold 11px Verdana,sans-serif;padding:3px 8px;letter-spacing:.04em;display:flex;
-  justify-content:space-between;align-items:center}
-.win .bar .btns i{font-style:normal;display:inline-block;width:14px;height:12px;line-height:12px;
-  text-align:center;background:#d4d0c8;color:#000;border:1px solid #888;font:bold 9px Tahoma,sans-serif;
-  margin-left:2px;vertical-align:middle}
-.win .in{padding:10px 12px}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px 14px}
-.f label{display:block;font:bold 10px Verdana,sans-serif;color:#1c3a73;margin-bottom:2px;
-  text-transform:uppercase;letter-spacing:.04em}
-.f input{width:100%;border:2px inset #b9c3d3;background:#fff;font:12px Verdana,sans-serif;padding:2px 4px;color:#000}
-.f input:focus{outline:1px dotted #000;background:#ffffe0}
-.rowbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
-.toggles label{font:11px Verdana,sans-serif;color:#222;margin-right:16px;cursor:pointer}
-.toggles input{vertical-align:-1px;margin-right:3px}
-button{font:bold 11px Verdana,sans-serif;color:#000;padding:4px 16px;cursor:pointer;
-  background:linear-gradient(180deg,#fff,#cfd8e8 55%,#b9c6dc);
-  border:2px outset #e4e9f2;border-color:#fff #7d8ba6 #7d8ba6 #fff}
-button:hover{background:linear-gradient(180deg,#fff,#dbe6fb 55%,#c3d3f0)}
-button:active{border-style:inset}
-.ticket{margin:0 14px 12px;border:2px outset #c8d2e4;background:#fff}
-.ticket .bar{background:linear-gradient(90deg,#0a2a63 0%,#3a6fc0 55%,#0a2a63 100%);color:#fff;
-  font:bold 11px Verdana,sans-serif;padding:3px 8px;letter-spacing:.04em}
-.leg{display:grid;grid-template-columns:6.4em 1fr auto;gap:0 10px;padding:6px 10px;border-bottom:1px dotted #9aa8c4}
+.m{display:inline-block;font:bold 9.5px Helvetica,Arial,sans-serif;text-transform:uppercase;
+  padding:1px 7px;border-radius:9px;border:1px solid #9fb0c0;background:linear-gradient(#f2f5f8,#dfe6ee);
+  color:#51606f;vertical-align:1px;margin:0 2px;white-space:nowrap;letter-spacing:.02em}
+.m.train{background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);border-color:#1a559f;color:#fff;
+  text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.m.bus{background:linear-gradient(#7cc47f,#3f9a44 55%,#2f7d32);border-color:#256628;color:#fff;
+  text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.m.marshrutka{background:linear-gradient(#ffd166,#f5a623 55%,#e08c00);border-color:#a86600;color:#4a2c00}
+.m.foot{background:#f7f9fb;border-style:dashed;color:#6b7c8f}
+.m.flight{background:linear-gradient(#ff8a80,#e53935 55%,#c62828);border-color:#9c1f1f;color:#fff;
+  text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.est{color:#c07800;font-weight:bold}
+.win{margin:16px 0 6px;border:1px solid #c3d1e0;border-radius:8px;background:#fff;overflow:hidden;
+  box-shadow:0 1px 4px rgba(30,60,90,.12)}
+.win .bar{background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);color:#fff;padding:7px 12px;
+  font:bold 12px Helvetica,Arial,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.35);
+  border-bottom:1px solid #1a559f}
+.win .bar .btns{display:none}
+.win .in{padding:12px 14px 14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px 14px}
+.f label{display:block;font:bold 11px Helvetica,Arial,sans-serif;color:#4a607a;margin-bottom:3px;
+  text-transform:uppercase;letter-spacing:.03em}
+.f input{width:100%;border:1px solid #b9c7d6;border-radius:5px;background:#fff;color:#22313f;
+  font:13px Helvetica,Arial,sans-serif;padding:4px 7px;box-shadow:inset 0 1px 2px rgba(30,60,90,.12)}
+.f input:focus{outline:none;border-color:#5aa3ee;box-shadow:0 0 0 3px rgba(90,163,238,.30)}
+.rowbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.toggles label{font:12px Helvetica,Arial,sans-serif;color:#3b4a59;margin-right:18px;cursor:pointer}
+.toggles input{vertical-align:-1px;margin-right:4px}
+button{font:bold 12px Helvetica,Arial,sans-serif;color:#fff;padding:8px 20px;cursor:pointer;border-radius:6px;
+  border:1px solid #c95800;text-shadow:0 1px 1px rgba(0,0,0,.35);
+  background:linear-gradient(#ffc07a,#ff9a3c 50%,#ff8421 52%,#f26d0a);
+  box-shadow:0 1px 3px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.55)}
+button:hover{filter:brightness(1.08)}
+button:active{background:linear-gradient(#e06a10,#ff9a3c)}
+.ticket{margin:0 0 14px;border:1px solid #c3d1e0;border-radius:8px;background:#fff;overflow:hidden;
+  box-shadow:0 1px 4px rgba(30,60,90,.12)}
+.ticket .bar{background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);color:#fff;padding:7px 12px;
+  font:bold 12px Helvetica,Arial,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.35);
+  border-bottom:1px solid #1a559f}
+.leg{display:grid;grid-template-columns:6.6em 1fr auto;gap:0 12px;padding:8px 12px;border-bottom:1px dotted #cfdae6}
 .leg:last-child{border-bottom:0}
-.leg .t b{display:block;font:bold 14px "Courier New",monospace}
-.leg .t span{display:block;font:10px Verdana,sans-serif;color:#555}
-.leg .where{font:bold 12px Verdana,sans-serif}
-.leg .where i{font-style:normal;font-weight:normal;color:#555}
-.leg .op{font:11px Verdana,sans-serif;color:#33539e}
-.leg .lnk{font:10px Verdana,sans-serif;color:#555;word-break:break-all}
-.leg .p{font:bold 14px "Courier New",monospace;color:#9c1a00;white-space:nowrap;align-self:center}
-.night{padding:4px 10px;background:#fff7cc;border-top:1px dotted #c9a227;font:bold 10px Verdana,sans-serif;color:#7a5a00}
-.err{margin:10px 14px 0;border:2px inset #e0b0b0;background:#ffecec;padding:6px 9px;
-  font:bold 11px Verdana,sans-serif;color:#900}
-.sub{margin:8px 14px 2px;font:10px Verdana,sans-serif;color:#555}
-footer{margin:18px 14px 0;padding:10px 0 14px;border-top:2px solid #9fb6d9;font:10px Verdana,sans-serif;
-  color:#555;display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;align-items:center}
-.counter{font:bold 11px "Courier New",monospace;background:#000;color:#7dff6a;letter-spacing:.14em;
-  border:2px inset #888;padding:1px 6px}
+.leg .t b{display:block;font:bold 16px Helvetica,Arial,sans-serif;color:#1c3d5e}
+.leg .t span{display:block;font:10px Helvetica,Arial,sans-serif;color:#6b7c8f}
+.leg .where{font:bold 13px Helvetica,Arial,sans-serif;color:#22313f}
+.leg .where i{font-style:normal;font-weight:normal;color:#8fa3b5}
+.leg .op{font:12px Helvetica,Arial,sans-serif;color:#2f7ed8}
+.leg .lnk{font:10.5px Helvetica,Arial,sans-serif;color:#6b7c8f;word-break:break-all}
+.leg .p{font:bold 16px Helvetica,Arial,sans-serif;color:#e05a00;white-space:nowrap;align-self:center}
+.night{padding:5px 12px;background:#fff6d9;border-top:1px solid #ecd28a;
+  font:bold 11px Helvetica,Arial,sans-serif;color:#8a6100}
+.err{margin:12px 0 0;border:1px solid #e0a0a0;border-radius:6px;background:#ffecec;padding:8px 11px;
+  font:bold 12px Helvetica,Arial,sans-serif;color:#a01818}
+.sub{margin:6px 0 2px;font:11px Helvetica,Arial,sans-serif;color:#6b7c8f}
+footer{margin:22px 26px 0;padding:12px 0 16px;border-top:1px solid #d7e1ec;color:#7a8b9c;
+  font:11px Helvetica,Arial,sans-serif;display:flex;justify-content:space-between;gap:8px 18px;
+  flex-wrap:wrap;align-items:center}
+.counter{font:bold 11px Helvetica,Arial,sans-serif;color:#fff;padding:1px 8px;border-radius:9px;
+  background:linear-gradient(#4a5560,#232c34);border:1px solid #1b2228;letter-spacing:.08em}
+.rss{display:inline-block;font:bold 9px Helvetica,Arial,sans-serif;color:#fff;padding:1px 5px;border-radius:3px;
+  background:linear-gradient(#ffb26b,#f26a0a);border:1px solid #c25a00;margin-right:4px;vertical-align:1px}
+.dead{color:#a9b6c3}
 @media (max-width:720px){
-  body{padding:6px 3px 30px}
-  .brand{font-size:18px}
-  .stamp{font-size:8.5px;line-height:1.4;top:8px;right:8px}
+  body{padding:8px 4px 30px}
+  .page{border-radius:6px}
+  .masthead{padding:14px 14px 10px}
+  .brand{font-size:21px}
+  .tagline{font-size:11px}
+  .stamp{position:static;text-align:left;margin-top:6px}
+  nav{padding:9px 14px 0}
+  .wrap{padding:2px 14px 12px}
+  footer{margin:16px 14px 0}
   .c-tot,.c-legs{display:none}
-  td.route{font-size:10.5px}
-  .leg{grid-template-columns:4.6em 1fr auto;gap:0 6px;padding:5px 7px}
-  h2{margin:12px 8px 4px;font-size:12px}
-  table.board,.win,.ticket,.err,footer,.sub{margin-left:8px;margin-right:8px}
-  table.board{width:calc(100% - 16px)}
-  footer{flex-direction:column;align-items:flex-start}
+  td.route{font-size:11px}
+  .leg{grid-template-columns:4.9em 1fr auto;gap:0 7px;padding:6px 8px}
+  h2{font-size:15px;margin:16px 0 6px}
 }
 """
 
 MODE_LABEL = {"train": "train", "bus": "bus", "marshrutka": "marshrutka", "foot": "on foot", "flight": "fly"}
 
-MARQUEE = ("*** GTFO: UKRAINE *** trains · buses · marshrutki · on foot · planes from the far side of the "
-           "border *** UZ timetable as of 2026-12-28 · flights + Flixbus live *** best viewed at 1024×768 ***")
-NAV = ('<nav><a href="/">home</a>'
-       '<a href="https://github.com/ilisovich/gtfo-ukraine">source</a>'
-       '<a href="https://github.com/ilisovich/gtfo-ukraine#readme">help</a></nav>')
-FOOT = ('<footer><span>You are visitor No. <span class="counter">004217</span></span>'
-        '<span>Last updated 28.12.2026 · best viewed in Internet Explorer 6 at 1024×768</span>'
-        '<span>© 2006–2026 GTFO: Ukraine · hosted on borsch over Tailscale</span></footer>')
+MARQUEE = ("GTFO: Ukraine — every way out of the country and home: trains, buses, marshrutki, on foot, "
+           "planes from the far side of the border · UZ timetable 28.12.2026 · flights + Flixbus live · ")
+NAV = ('<nav><a href="/">home</a><a href="https://github.com/ilisovich/gtfo-ukraine">project page</a>'
+       '<a href="https://github.com/ilisovich/gtfo-ukraine#readme">readme / help</a></nav>')
+FOOT = ('<footer>'
+        '<span><b class="rss">RSS</b> You are visitor <span class="counter">004217</span></span>'
+        '<span>Last updated 28.12.2026 · best viewed in Firefox 3 at 1024×768</span>'
+        '<span class="dead">Add to del.icio.us · Digg this · Technorati</span>'
+        '<span>© 2009–2026 GTFO: Ukraine · hosted on borsch</span></footer>')
 
 
 def mode_tag(mode):
@@ -486,12 +509,14 @@ def window(title, inner):
             f'<i>_</i><i>□</i><i>×</i></span></div><div class="in">{inner}</div></div>')
 
 
-def shell(title, brand_html, stamp_html, inner):
+def shell(title, brand_html, stamp_html, inner, tagline=None):
+    tagline = tagline or ("Compare every way out of Ukraine and home — train, bus, marshrutka, on foot, "
+                          "budget airline — by price, travel time and number of legs.")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"<title>{htmlmod.escape(title)}</title><style>{CSS}</style></head><body><div class='page'>"
-            f"<header class='masthead'><h1 class='brand'>{brand_html}</h1>"
-            f"<div class='stamp'>{stamp_html}</div></header>"
+            f"<header class='masthead'><h1 class='brand'>{brand_html}</h1>{stamp_html}"
+            f"<p class='tagline'>{htmlmod.escape(tagline)}</p></header>"
             f"<div class='marquee'><span>{MARQUEE}&nbsp;&nbsp;&nbsp;{MARQUEE}</span></div>{NAV}"
             f"<div class='wrap'>{inner}</div>{FOOT}</div></body></html>")
 
@@ -507,7 +532,7 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
 
     def board(title, num, rows, new=False):
         b = [f'<section><h2><span class="num">{num}</span>{htmlmod.escape(title)}'
-             + ('<span class="new">NEW!</span>' if new else '')
+             + ('<span class="new">new!</span>' if new else '')
              + '</h2><table class="board"><thead><tr>'
              '<th class="c-rank"></th><th>€</th><th class="c-tot">total</th><th>time</th>'
              '<th class="c-legs">legs</th><th class="c-arr">arrives</th><th>route</th></tr></thead><tbody>']
@@ -529,7 +554,7 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
         out.append(board("Cheapest with no wait over 12h", "02", nowait, new=True))
     out.append(board("Fastest", "03", fas))
 
-    tk = [f'<div class="ticket"><div class="bar">TOP PICK — €{top["cost"]:.0f} · {top["hours"]:.1f}h · '
+    tk = [f'<div class="ticket"><div class="bar">Top pick — €{top["cost"]:.0f} · {top["hours"]:.1f}h · '
           f'{len(top["legs"])} legs</div>']
     for i, x in enumerate(leg_rows(top, g["tz"])):
         d, t = x["dep"].rsplit(" ", 1)
@@ -553,9 +578,9 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
 
 
 def render_html(origin, to_label, routes, args, g, live, n_ground):
-    brand = (f'{htmlmod.escape(origin)} <i>to</i> {htmlmod.escape(to_label)}')
-    stamp = (f'GTFO: Ukraine<br>depart {args.date} {args.start}<br>±{args.window}d flights · '
-             f'{args.adults} adult(s)<br><span class="on">● ONLINE</span>')
+    brand = f'{htmlmod.escape(origin)} <i>to</i> {htmlmod.escape(to_label)}'
+    stamp = (f'<div class="stamp">GTFO: Ukraine<br>depart {args.date} {args.start}<br>'
+             f'±{args.window}d flights · {args.adults} adult(s)<br><span class="on">● online</span></div>')
     return shell(f"{origin} → {to_label}", brand, stamp,
                  render_body(origin, to_label, routes, args, g, live, n_ground))
 
