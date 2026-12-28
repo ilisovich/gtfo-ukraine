@@ -354,7 +354,7 @@ a{color:#7fb8ff;text-decoration:none}a:hover{text-decoration:underline}
 """
 
 
-def write_html(path, origin, to_label, routes, args, g, live, n_ground):
+def render_html(origin, to_label, routes, args, g, live, n_ground):
     che = sorted(routes, key=lambda r: (r["cost"], r["hours"]))[:args.top]
     fas = sorted(routes, key=lambda r: (r["hours"], r["cost"]))[:5]
     h = ["<!doctype html><html lang='en'><head><meta charset='utf-8'>",
@@ -401,7 +401,11 @@ def write_html(path, origin, to_label, routes, args, g, live, n_ground):
                  f" — budget ~€{NIGHT_EUR}/night, not included in the ticket total.</p>")
     h.append("<p class='mut'>~est = typical price, not a published fare. Live flight fares move by the hour. "
              "Frequent services use an average wait; check the departure before booking.</p></body></html>")
-    Path(path).write_text("\n".join(h))
+    return "\n".join(h)
+
+
+def write_html(path, origin, to_label, routes, args, g, live, n_ground):
+    Path(path).write_text(render_html(origin, to_label, routes, args, g, live, n_ground))
 
 
 def main():

@@ -86,3 +86,26 @@ Flags: `--from` city or comma list; `--to` city, comma list or set name (`randst
 - Flights: 12h cache (`data/fares_cache.json`), delete to force.
 - Flixbus: `python3 refresh_ground.py` or `routes.py --refresh`; 7-day freshness.
 - Ground data: edit `data/graph.json` (bump `as_of`), run `python3 test_routes.py`.
+
+## Web UI (desktop) and Docker (homelab)
+
+`app.py` is a stdlib-only HTTP server around the same engine: a form (from, to, date,
+± days, start, adults, live flights, day-by-day) and the rendered result page.
+
+Desktop:
+```bash
+python3 app.py                      # serves 127.0.0.1:8080 and opens the browser
+```
+On Windows run `pip install tzdata` once (zoneinfo has no system tz database there).
+
+Homelab (Docker):
+```bash
+docker build -t ukraine-exit .
+docker run -d --name ukraine-exit --restart unless-stopped -p 8080:8080 ukraine-exit
+# then http://borsch:8080 over Tailscale, or: ssh -L 8080:localhost:8080 borsch
+```
+The image is `python:3.12-slim` + `tzdata`, copies `app.py routes.py refresh_ground.py`
+and `data/`. No auth — anyone who can reach the port can use it, which is why it is
+meant for the Tailscale network only. Live fares need outbound HTTPS from the container;
+the fare/ground caches live inside it (`data/fares_cache.json`, `data/live_ground.json`).
+
