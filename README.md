@@ -115,15 +115,16 @@ Homelab (borsch):
 # 1. once, if docker is not installed yet
 sudo apt-get update && sudo apt-get install -y docker.io
 
-# 2. clone and start (deploy.sh builds the image and runs the container;
-#    it binds the port to the Tailscale IP, so it is tailnet-only)
-git clone https://github.com/ilisovich/gtfo-ukraine.git ~/gtfo-ukraine
-cd ~/gtfo-ukraine && ./deploy.sh            # prints "up on http://100.x.y.z:8080/"
+# 2. clone and start (own services live in /opt/services/<name>: this one is ours, so bubu)
+#    deploy.sh builds the image and runs the container, bound to the Tailscale IP
+cd /opt/services/bubu
+git clone https://github.com/ilisovich/gtfo-ukraine.git gtfo-ukraine
+cd gtfo-ukraine && ./deploy.sh              # prints "up on http://100.x.y.z:8080/"
 
 # 3. open it
 #    http://borsch:8080/  (MagicDNS)  or  ssh -L 8080:127.0.0.1:8080 borsch
 # 4. update to a new commit
-cd ~/gtfo-ukraine && git pull && ./deploy.sh
+cd /opt/services/bubu/gtfo-ukraine && git pull && ./deploy.sh
 # 5. logs
 docker logs -f gtfo-ukraine
 ```
