@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ukraine exit tool — locked spec</title>
+<style>
+:root{color-scheme:dark}
+body{background:#14161a;color:#e6e6e6;font:15px/1.5 system-ui,sans-serif;max-width:46em;margin:0 auto;padding:1.2em}
+h1{font-size:1.35em;margin:.2em 0 .4em}
+h2{font-size:1.1em;margin:1.5em 0 .4em;color:#ffb454;border-bottom:1px solid #333}
+ul{margin:.3em 0 .6em 1.1em;padding:0}
+li{margin:.2em 0}
+.mut{color:#9aa4b2;font-size:.9em}
+code{background:#232830;padding:.05em .3em;border-radius:3px}
+.k{background:#232830;border-left:3px solid #7bd88f;padding:.5em .8em;border-radius:4px;margin:.6em 0}
+</style></head><body>
+
+<h1>Ukraine exit tool — locked spec</h1>
+<p class="mut">28 Dec 2026. Locked = your answers. “My calls” = defaults taken under your “defaults fine” — veto any line.</p>
+
+<h2>Locked (your answers)</h2>
+<ul>
+<li><b>Purpose:</b> plan the whole trip — the way out of Ukraine, then onward to home. Airspace closure is known and accepted (no flight leg inside Ukraine).</li>
+<li><b>Shape:</b> reusable tool to compare different paths and ways out.</li>
+<li><b>Origins:</b> all main hubs; primarily Kyiv.</li>
+<li><b>Destinations:</b> several cities — <i>list to be named</i>.</li>
+<li><b>Travellers:</b> you + your partner; number of adults adjustable.</li>
+<li><b>Dates:</b> one date input plus a ± X-day window.</li>
+<li><b>Data (both):</b> (1) curated ground graph with “as of” dates, <b>and</b> (2) live sources where they work — Ryanair/Wizz flight fares called live at run time; live ground scraping (Ukrzaliznytsia / bus sites) as a best-effort layer behind the same interface, falling back to the curated data when blocked.</li>
+</ul>
+
+<h2>My calls (defaults)</h2>
+<ul>
+<li><b>Result:</b> Pareto set — cheapest, fastest, fewest transfers; top ~10 by cost + top 5 by time; full list written to JSON/HTML. No single weighted score.</li>
+<li><b>Modes:</b> train, bus, marshrutka, foot crossing, car/BlaBlaCar, plane (from a foreign airport only).</li>
+<li><b>Border crossings:</b> Shehyni/Medyka, Krakovets/Korczowa, Rava-Ruska/Hrebenne, Yahodyn/Dorohusk, Uzhhorod/Vyšné Nemecké, Chop/Záhony, Luzhanka/Beregsurány, Porubne/Siret, Palanca/Otaci, Tudora, plus rail crossings.</li>
+<li><b>Hops:</b> up to 4 legs; min connection 1h same station / 2h cross-border; overnight stop allowed (€25/night noted, not added to ticket cost).</li>
+<li><b>Allowed:</b> night trains/buses, foot crossings (flagged), 1 big suitcase, passenger only (no own car).</li>
+<li><b>Border buffer:</b> +2h road / +1h rail, shown separately from raw duration.</li>
+<li><b>Cost:</b> ticket price only; EUR primary, UAH on Ukrainian legs.</li>
+<li><b>Booking links:</b> one per leg.</li>
+<li><b>Interface:</b> <code>routes.py --from Kyiv --to Amsterdam --date 2027-01-15 --window 3 --adults 2</code> → ranked table in terminal + JSON + dark HTML page.</li>
+<li><b>Not in v1:</b> visa/entry-rule checks, Ukrainian-men-18–60 exit rule, live border queue times, price alerts, return leg, pets.</li>
+</ul>
+
+<h2>Build slices</h2>
+<ul>
+<li><b>S1 — engine + curated graph + live flight fares + CLI + self-check.</b> Data file with per-edge mode, operator, time, price, currency, link, as_of.</li>
+<li><b>S2 — live ground layer</b> (headless browser, best-effort per source, fallback to curated).</li>
+<li><b>S3 — HTML report page.</b></li>
+</ul>
+
+<h2>Open</h2>
+<ul>
+<li><b>Destination cities</b> (the “several cities”) — needed before S1 data is final.</li>
+<li>Travel date/window for the first run — needed to run, not to build.</li>
+</ul>
+
+<h2>Risks</h2>
+<ul>
+<li>Curated ground data ages; every edge carries an as_of date and the tool prints the oldest one it used.</li>
+<li>Live ground scraping can be blocked (UZ/Flixbus/eCherha already 403 from this box); flights are the reliable live part.</li>
+<li>Wartime: checkpoints and rail routes can change with days’ notice.</li>
+</ul>
+
+</body></html>

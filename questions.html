@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ukraine exit tool — questions</title>
+<style>
+:root{color-scheme:dark}
+body{background:#14161a;color:#e6e6e6;font:15px/1.5 system-ui,sans-serif;max-width:46em;margin:0 auto;padding:1.2em}
+h1{font-size:1.35em;margin:.2em 0 .4em}
+h2{font-size:1.1em;margin:1.6em 0 .4em;color:#ffb454;border-bottom:1px solid #333}
+.k{background:#232830;border-left:3px solid #ffb454;padding:.6em .8em;border-radius:4px;margin:.6em 0}
+.q{margin:.9em 0}
+.q b{color:#9ad1ff}
+ol{margin:.3em 0 .3em 1.2em;padding:0}
+li{margin:.15em 0}
+.r{color:#7bd88f;font-weight:600}
+.mut{color:#9aa4b2;font-size:.9em}
+code{background:#232830;padding:.05em .3em;border-radius:3px}
+</style></head><body>
+
+<h1>Ukraine exit tool — questionnaire</h1>
+<p class="mut">28 Dec 2026. Every question has a default (green). Reply with the ones you want to change, or just “defaults fine”.</p>
+
+<div class="k">
+<b>What I found before asking (changes the premise):</b>
+<ul>
+<li><b>No planes out of Ukraine.</b> Airspace closed to civil traffic since 24 Feb 2022 (Ukrainian NOTAM; EASA conflict-zone bulletin CZIB-2022-01R14 valid to 31 Jan 2027). “Plane” can only be the <b>second leg</b>, from an airport outside Ukraine: RZE, KRK, KTW, WAW, KSC, BUD, IAS, OTP, Chișinău…</li>
+<li><b>Live ground data is blocked from my box:</b> Ukrzaliznytsia booking API → Cloudflare 403, Flixbus public API → 400, eCherha → 403. Ryanair + Wizz fare APIs work (existing script).</li>
+<li>So ground legs = a <b>curated data file</b> (schedules, typical prices, operator links, “as of” date) that I research and update on request; flights = live fares.</li>
+</ul></div>
+
+<h2>A. The six answers that change the architecture</h2>
+
+<div class="q"><b>A1. What is this thing?</b>
+<ol>
+<li><span class="r">[REC]</span> Reusable tool: one data file + <code>routes.py --from Kyiv --to Amsterdam --date 2027-01-10</code> → ranked options; run again for another trip.</li>
+<li>One-off report for a single trip.</li>
+<li>Both — the tool is also the report generator.</li>
+</ol></div>
+
+<div class="q"><b>A2. Search from where in Ukraine?</b>
+<ol>
+<li><span class="r">[REC]</span> The city where you/partner actually are (say which) + 1–2 plausible alternates (e.g. Lviv, Uzhhorod).</li>
+<li>All main hubs: Kyiv, Lviv, Uzhhorod/Mukachevo, Odesa, Dnipro, Kharkiv.</li>
+</ol></div>
+
+<div class="q"><b>A3. Destination?</b>
+<ol>
+<li><span class="r">[REC]</span> Amsterdam / Schiphol only.</li>
+<li>Several destinations to compare (say which cities).</li>
+</ol></div>
+
+<div class="q"><b>A4. Who travels?</b>
+<ol>
+<li><span class="r">[REC]</span> Say who: you (US passport), partner (Ukrainian), both — plus any kids/pets.</li>
+<li>Should the tool apply the wartime rule that Ukrainian men 18–60 cannot cross the border? <span class="r">[default: yes if a Ukrainian man is in the party, no otherwise]</span></li>
+</ol></div>
+
+<div class="q"><b>A5. When?</b>
+<ol>
+<li><span class="r">[REC]</span> A date ≈ window of ±3 days (say the date).</li>
+<li>Exact fixed date only.</li>
+<li>Any day, cheapest wins.</li>
+</ol></div>
+
+<div class="q"><b>A6. How much live data?</b>
+<ol>
+<li><span class="r">[REC]</span> Curated ground graph (stamped “as of” date, booking links) + live flight fares from Ryanair/Wizz APIs.</li>
+<li>Scrape everything live with a headless browser (slow, breaks whenever a site changes, ToS risk) — only if you really need live bus/train departures.</li>
+<li>Links only for ground legs (no times/prices in the data).</li>
+</ol></div>
+
+<h2>B. What counts as a “way”</h2>
+
+<div class="q"><b>B1. Modes to include:</b> train, bus, marshrutka, foot crossing, car / BlaBlaCar, plane (foreign airport). <span class="r">[default: all of these; no ferries]</span></div>
+
+<div class="q"><b>B2. Border crossings:</b>
+<ol>
+<li><span class="r">[REC]</span> Main ones: Shehyni/Medyka, Krakovets/Korczowa, Rava-Ruska/Hrebenne, Yahodyn/Dorohusk, Uzhhorod/Vyšné Nemecké, Chop/Záhony, Luzhanka/Beregsurány, Porubne/Siret, Palanca/Otaci, Tudora — plus rail crossings.</li>
+<li>Every official checkpoint on the UA–PL/SK/HU/RO/MD borders (more data, many rarely used).</li>
+</ol></div>
+
+<div class="q"><b>B3. Multi-hop with overnight stop allowed?</b>
+<ol>
+<li><span class="r">[REC]</span> Yes, up to 4 legs, min connection 1h same station / 2h cross-border; overnight stop allowed (cost counted or noted).</li>
+<li>Only through-routes / same-day connections.</li>
+</ol></div>
+
+<div class="q"><b>B4. One-way only?</b> <span class="r">[default: yes, one-way]</span></div>
+
+<div class="q"><b>B5. Cost basis:</b> ticket price only, or add €/night for overnight stop? <span class="r">[default: ticket only + €25/night note when an overnight stop is needed]</span></div>
+
+<div class="q"><b>B6. Booking links per leg?</b> <span class="r">[default: yes]</span></div>
+
+<div class="q"><b>B7. Border-wait buffer:</b> add estimated crossing time (e.g. +2h road, +1h rail) to the leg duration? <span class="r">[default: yes, +2h road / +1h rail, shown separately so you see the raw time too]</span></div>
+
+<div class="q"><b>B8. Include the Ukrainian domestic leg to the border</b> (e.g. Kyiv→Lviv train, Lviv→Shehyni bus)? <span class="r">[default: yes]</span></div>
+
+<h2>C. Ranking &amp; constraints</h2>
+
+<div class="q"><b>C1. What does “best” mean?</b>
+<ol>
+<li><span class="r">[REC]</span> Show the Pareto set: cheapest, fastest, fewest transfers — top ~10 by cost + top 5 by time, full list in a file.</li>
+<li>Single score (say the weights).</li>
+</ol></div>
+
+<div class="q"><b>C2. Budget cap (EUR)?</b> <span class="r">[default: none]</span></div>
+<div class="q"><b>C3. Max total travel time?</b> <span class="r">[default: none]</span></div>
+<div class="q"><b>C4. Night trains/buses OK?</b> <span class="r">[default: yes — it’s how most of these trips work]</span></div>
+<div class="q"><b>C5. Crossing on foot OK?</b> <span class="r">[default: yes, flagged in the output]</span></div>
+<div class="q"><b>C6. Luggage:</b> <span class="r">[default: 1 big suitcase — affects plane/bus/carpool pricing]</span></div>
+<div class="q"><b>C7. Car:</b>
+<ol>
+<li><span class="r">[REC]</span> Passenger only (bus/train/BlaBlaCar).</li>
+<li>Have a car / willing to drive.</li>
+</ol></div>
+<div class="q"><b>C8. Anything to hard-avoid?</b> e.g. buses over 12h, marshrutki, early-morning departures. <span class="r">[default: nothing]</span></div>
+
+<h2>D. Interface &amp; output</h2>
+
+<div class="q"><b>D1. How do you run it?</b>
+<ol>
+<li><span class="r">[REC]</span> CLI command; prints a ranked table, writes JSON + a dark HTML page.</li>
+<li>Local HTML page with a small form (origin/dest/date → options).</li>
+<li>I just run it and send you the answer in chat.</li>
+</ol></div>
+
+<div class="q"><b>D2. Currency:</b> <span class="r">[default: EUR primary, UAH on Ukrainian legs]</span></div>
+<div class="q"><b>D3. Where it lives:</b> <span class="r">[default: /opt/data/workspace/ukraine-exit/]</span></div>
+<div class="q"><b>D4. Output form:</b> <span class="r">[default: table in chat + HTML file]</span></div>
+
+<h2>E. Left out of v1 unless you say otherwise</h2>
+<ul>
+<li>Visa / entry-rule checks (assumes you both can enter NL legally)</li>
+<li>Live border queue times (eCherha is 403 from here and anyway only for cars)</li>
+<li>Automatic price re-checks / alerts</li>
+<li>Return leg, pet export paperwork, seat availability</li>
+</ul>
+
+</body></html>

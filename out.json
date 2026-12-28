@@ -1,0 +1,471 @@
+[
+ {
+  "origin": "Kyiv",
+  "destinations": [
+   "Amsterdam"
+  ],
+  "cost_eur": 95.54,
+  "cost_total_eur": 191.07,
+  "hours": 22.9,
+  "legs": [
+   {
+    "from": "Kyiv",
+    "to": "Warsaw",
+    "mode": "bus",
+    "operator": "Ecolines / Flixbus",
+    "hours": 14.2,
+    "price": 34,
+    "cur": "EUR",
+    "eur": 34.0,
+    "time": "from €34 (Ecolines)",
+    "note": "Flixbus 13h10 from €46",
+    "est": false,
+    "link": "https://ecolines.net/"
+   },
+   {
+    "from": "Warsaw",
+    "to": "WAW",
+    "mode": "train",
+    "operator": "SKM / KM",
+    "hours": 0.4,
+    "price": 2,
+    "cur": "EUR",
+    "eur": 2.0,
+    "time": "frequent",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.nsinternational.com/"
+   },
+   {
+    "from": "WAW",
+    "to": "EIN",
+    "mode": "flight",
+    "operator": "Wizz Air",
+    "hours": 2.5,
+    "price": 149.0,
+    "cur": "PLN",
+    "eur": 33.54,
+    "time": "2027-01-18 12:05",
+    "note": "live fare, seat only, bags extra",
+    "est": false,
+    "link": "https://wizzair.com/"
+   },
+   {
+    "from": "EIN",
+    "to": "Amsterdam",
+    "mode": "train",
+    "operator": "NS / NS International",
+    "hours": 1.8,
+    "price": 26,
+    "cur": "EUR",
+    "eur": 26.0,
+    "time": "frequent",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.nsinternational.com/"
+   }
+  ]
+ },
+ {
+  "origin": "Kyiv",
+  "destinations": [
+   "Amsterdam"
+  ],
+  "cost_eur": 102.29,
+  "cost_total_eur": 204.57,
+  "hours": 20.6,
+  "legs": [
+   {
+    "from": "Kyiv",
+    "to": "Lviv",
+    "mode": "train",
+    "operator": "UZ IC+ / night",
+    "hours": 6.0,
+    "price": 700,
+    "cur": "UAH",
+    "eur": 14.6,
+    "time": "many daily",
+    "note": "typical 2nd class",
+    "est": true,
+    "link": "https://booking.uz.gov.ua/"
+   },
+   {
+    "from": "Lviv",
+    "to": "Przemyśl",
+    "mode": "train",
+    "operator": "UZ IC+ / regional",
+    "hours": 2.0,
+    "price": 774,
+    "cur": "UAH",
+    "eur": 16.15,
+    "time": "every 3h from 13.12.2026 · 03:08→05:00 etc.",
+    "note": "IC+ 2nd class 774 UAH, 1st 1,190",
+    "est": false,
+    "link": "https://booking.uz.gov.ua/"
+   },
+   {
+    "from": "Przemyśl",
+    "to": "Kraków",
+    "mode": "train",
+    "operator": "PKP",
+    "hours": 2.0,
+    "price": 9,
+    "cur": "EUR",
+    "eur": 9.0,
+    "time": "hourly (from 13.12.2026)",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.pkp.pl/"
+   },
+   {
+    "from": "Kraków",
+    "to": "KRK",
+    "mode": "train",
+    "operator": "PKP SKA",
+    "hours": 0.3,
+    "price": 3,
+    "cur": "EUR",
+    "eur": 3.0,
+    "time": "frequent",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.pkp.pl/"
+   },
+   {
+    "from": "KRK",
+    "to": "EIN",
+    "mode": "flight",
+    "operator": "Wizz Air",
+    "hours": 2.5,
+    "price": 149.0,
+    "cur": "PLN",
+    "eur": 33.54,
+    "time": "2027-01-13 10:45,12:40",
+    "note": "live fare, seat only, bags extra",
+    "est": false,
+    "link": "https://wizzair.com/"
+   },
+   {
+    "from": "EIN",
+    "to": "Amsterdam",
+    "mode": "train",
+    "operator": "NS / NS International",
+    "hours": 1.8,
+    "price": 26,
+    "cur": "EUR",
+    "eur": 26.0,
+    "time": "frequent",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.nsinternational.com/"
+   }
+  ]
+ },
+ {
+  "origin": "Kyiv",
+  "destinations": [
+   "Amsterdam"
+  ],
+  "cost_eur": 109.0,
+  "cost_total_eur": 218.0,
+  "hours": 28.2,
+  "legs": [
+   {
+    "from": "Kyiv",
+    "to": "Warsaw",
+    "mode": "bus",
+    "operator": "Ecolines / Flixbus",
+    "hours": 14.2,
+    "price": 34,
+    "cur": "EUR",
+    "eur": 34.0,
+    "time": "from €34 (Ecolines)",
+    "note": "Flixbus 13h10 from €46",
+    "est": false,
+    "link": "https://ecolines.net/"
+   },
+   {
+    "from": "Warsaw",
+    "to": "Berlin",
+    "mode": "train",
+    "operator": "DB / PKP",
+    "hours": 5.5,
+    "price": 30,
+    "cur": "EUR",
+    "eur": 30.0,
+    "time": "several daily",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.bahn.de/"
+   },
+   {
+    "from": "Berlin",
+    "to": "Amsterdam",
+    "mode": "train",
+    "operator": "DB / NS IC",
+    "hours": 6.5,
+    "price": 45,
+    "cur": "EUR",
+    "eur": 45.0,
+    "time": "every 2h",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.nsinternational.com/"
+   }
+  ]
+ },
+ {
+  "origin": "Kyiv",
+  "destinations": [
+   "Amsterdam"
+  ],
+  "cost_eur": 110.82,
+  "cost_total_eur": 221.64,
+  "hours": 21.1,
+  "legs": [
+   {
+    "from": "Kyiv",
+    "to": "Przemyśl",
+    "mode": "train",
+    "operator": "UZ 705/715 IC+, 51 night",
+    "hours": 9.5,
+    "price": 1883,
+    "cur": "UAH",
+    "eur": 39.28,
+    "time": "11:28→19:55 · 19:21→03:30 · 20:33→05:00",
+    "note": "IC+ 2nd class ~1,883 UAH, 1st ~2,964; night 51 sleeper ~2,590; sale opens 20 days ahead",
+    "est": false,
+    "link": "https://booking.uz.gov.ua/"
+   },
+   {
+    "from": "Przemyśl",
+    "to": "Kraków",
+    "mode": "train",
+    "operator": "PKP",
+    "hours": 2.0,
+    "price": 9,
+    "cur": "EUR",
+    "eur": 9.0,
+    "time": "hourly (from 13.12.2026)",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.pkp.pl/"
+   },
+   {
+    "from": "Kraków",
+    "to": "KRK",
+    "mode": "train",
+    "operator": "PKP SKA",
+    "hours": 0.3,
+    "price": 3,
+    "cur": "EUR",
+    "eur": 3.0,
+    "time": "frequent",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.pkp.pl/"
+   },
+   {
+    "from": "KRK",
+    "to": "EIN",
+    "mode": "flight",
+    "operator": "Wizz Air",
+    "hours": 2.5,
+    "price": 149.0,
+    "cur": "PLN",
+    "eur": 33.54,
+    "time": "2027-01-13 10:45,12:40",
+    "note": "live fare, seat only, bags extra",
+    "est": false,
+    "link": "https://wizzair.com/"
+   },
+   {
+    "from": "EIN",
+    "to": "Amsterdam",
+    "mode": "train",
+    "operator": "NS / NS International",
+    "hours": 1.8,
+    "price": 26,
+    "cur": "EUR",
+    "eur": 26.0,
+    "time": "frequent",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.nsinternational.com/"
+   }
+  ]
+ },
+ {
+  "origin": "Kyiv",
+  "destinations": [
+   "Amsterdam"
+  ],
+  "cost_eur": 160.22,
+  "cost_total_eur": 320.43,
+  "hours": 19.8,
+  "legs": [
+   {
+    "from": "Kyiv",
+    "to": "Chișinău",
+    "mode": "train",
+    "operator": "UZ",
+    "hours": 11.0,
+    "price": 900,
+    "cur": "UAH",
+    "eur": 18.77,
+    "time": "nightly (faster from 13.12.2026)",
+    "note": "typical",
+    "est": true,
+    "link": "https://booking.uz.gov.ua/"
+   },
+   {
+    "from": "Chișinău",
+    "to": "RMO",
+    "mode": "bus",
+    "operator": "local bus",
+    "hours": 0.5,
+    "price": 2,
+    "cur": "EUR",
+    "eur": 2.0,
+    "time": "frequent",
+    "note": "typical",
+    "est": true,
+    "link": "https://railukraine.com/en/"
+   },
+   {
+    "from": "RMO",
+    "to": "BRU",
+    "mode": "flight",
+    "operator": "Wizz Air",
+    "hours": 2.5,
+    "price": 1899.0,
+    "cur": "MDL",
+    "eur": 94.44,
+    "time": "2027-01-18 05:30",
+    "note": "live fare, seat only, bags extra",
+    "est": false,
+    "link": "https://wizzair.com/"
+   },
+   {
+    "from": "BRU",
+    "to": "Amsterdam",
+    "mode": "train",
+    "operator": "NS / NS International",
+    "hours": 1.8,
+    "price": 45,
+    "cur": "EUR",
+    "eur": 45.0,
+    "time": "frequent",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.nsinternational.com/"
+   }
+  ]
+ },
+ {
+  "origin": "Kyiv",
+  "destinations": [
+   "Amsterdam"
+  ],
+  "cost_eur": 164.39,
+  "cost_total_eur": 328.78,
+  "hours": 18.8,
+  "legs": [
+   {
+    "from": "Kyiv",
+    "to": "Chișinău",
+    "mode": "bus",
+    "operator": "various",
+    "hours": 10.0,
+    "price": 1100,
+    "cur": "UAH",
+    "eur": 22.95,
+    "time": "several daily",
+    "note": "typical",
+    "est": true,
+    "link": "https://railukraine.com/en/"
+   },
+   {
+    "from": "Chișinău",
+    "to": "RMO",
+    "mode": "bus",
+    "operator": "local bus",
+    "hours": 0.5,
+    "price": 2,
+    "cur": "EUR",
+    "eur": 2.0,
+    "time": "frequent",
+    "note": "typical",
+    "est": true,
+    "link": "https://railukraine.com/en/"
+   },
+   {
+    "from": "RMO",
+    "to": "BRU",
+    "mode": "flight",
+    "operator": "Wizz Air",
+    "hours": 2.5,
+    "price": 1899.0,
+    "cur": "MDL",
+    "eur": 94.44,
+    "time": "2027-01-18 05:30",
+    "note": "live fare, seat only, bags extra",
+    "est": false,
+    "link": "https://wizzair.com/"
+   },
+   {
+    "from": "BRU",
+    "to": "Amsterdam",
+    "mode": "train",
+    "operator": "NS / NS International",
+    "hours": 1.8,
+    "price": 45,
+    "cur": "EUR",
+    "eur": 45.0,
+    "time": "frequent",
+    "note": "typical",
+    "est": true,
+    "link": "https://www.nsinternational.com/"
+   }
+  ]
+ },
+ {
+  "origin": "Kyiv",
+  "destinations": [
+   "Amsterdam"
+  ],
+  "cost_eur": 177.62,
+  "cost_total_eur": 355.23,
+  "hours": 30.5,
+  "legs": [
+   {
+    "from": "Kyiv",
+    "to": "Vienna",
+    "mode": "train",
+    "operator": "UZ 749/347 (via Chop)",
+    "hours": 15.5,
+    "price": 4200,
+    "cur": "UAH",
+    "eur": 87.62,
+    "time": "→10:00+1",
+    "note": "typical",
+    "est": true,
+    "link": "https://booking.uz.gov.ua/"
+   },
+   {
+    "from": "Vienna",
+    "to": "Amsterdam",
+    "mode": "train",
+    "operator": "ÖBB Nightjet NJ",
+    "hours": 14.0,
+    "price": 90,
+    "cur": "EUR",
+    "eur": 90.0,
+    "time": "daily overnight",
+    "note": "from ~€60 seat, couchette/sleeper more",
+    "est": true,
+    "link": "https://www.nightjet.com/"
+   }
+  ]
+ }
+]
