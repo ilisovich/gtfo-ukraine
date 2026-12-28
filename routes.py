@@ -349,20 +349,29 @@ body{margin:0;padding:22px 8px 44px;color:#22313f;
 a{color:#2f7ed8;text-decoration:none}
 a:hover{color:#ff7a1a;text-decoration:underline}
 .page{max-width:960px;margin:0 auto;background:#fff;border:1px solid #c3d1e0;border-radius:8px;
-  box-shadow:0 3px 16px rgba(30,60,90,.28)}
-.masthead{position:relative;padding:20px 26px 14px;
-  background:linear-gradient(#fcfdff,#eaf2fb);border-bottom:1px solid #d7e1ec}
+  box-shadow:0 3px 16px rgba(30,60,90,.28);overflow:hidden}
+.flagband{height:6px;background:linear-gradient(#0057b7 0 50%,#ffd700 50% 100%)}
+.rushnyk{line-height:0;border-bottom:1px solid #e3d6c2;background:#fff}
+.rushnyk svg{display:block;width:100%;height:15px}
+.masthead{position:relative;padding:18px 26px 12px;background:linear-gradient(#fcfdff,#eaf2fb);
+  border-bottom:1px solid #d7e1ec}
 .brand{font:bold 34px/1.05 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;
-  margin:0;color:#1c3d5e}
+  margin:0;color:#1c3d5e;display:flex;align-items:center;flex-wrap:wrap;gap:0 10px}
 .brand b{color:#ff7a1a}
 .brand i{font-style:normal;color:#93a7b9;font-weight:normal;font-size:.52em;padding:0 .3em;vertical-align:middle}
+.tryzub{width:30px;height:37px;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.brand-ua{display:inline-block;font:bold .42em Helvetica,Arial,sans-serif;color:#0057b7;letter-spacing:.08em;
+  background:linear-gradient(#ffffff 0 48%,#ffd700 48% 100%);border:1px solid #0057b7;border-radius:4px;
+  padding:2px 7px;vertical-align:middle}
 .tagline{font:13px Helvetica,Arial,sans-serif;color:#5a6d80;margin:6px 0 0}
-.stamp{position:absolute;right:26px;top:22px;text-align:right;font:11px/1.65 Helvetica,Arial,sans-serif;
+.stamp{position:absolute;right:26px;top:20px;text-align:right;font:11px/1.65 Helvetica,Arial,sans-serif;
   color:#5a6d80}
 .stamp .on{color:#2e9e44;font-weight:bold}
-.beta{display:inline-block;font:bold 10px Helvetica,Arial,sans-serif;color:#fff;padding:1px 7px;
-  border-radius:9px;background:linear-gradient(#ffb26b,#ff8a2a 50%,#f26a0a);
-  text-shadow:0 1px 1px rgba(0,0,0,.3);text-transform:lowercase;vertical-align:2px;margin-left:6px}
+.flagdot{display:inline-block;width:11px;height:11px;border-radius:50%;
+  background:linear-gradient(#0057b7 50%,#ffd700 50%);border:1px solid #3b5f84;vertical-align:-1px;margin-right:4px}
+.beta{display:inline-block;font:bold 10px Helvetica,Arial,sans-serif;color:#0057b7;padding:1px 7px;
+  border-radius:9px;background:linear-gradient(#ffffff 0 48%,#ffd700 48% 100%);border:1px solid #0057b7;
+  text-transform:lowercase;vertical-align:2px;margin-left:6px}
 .marquee{overflow:hidden;white-space:nowrap;padding:5px 0;color:#fff;
   font:bold 11px Helvetica,Arial,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.35);
   background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);
@@ -381,10 +390,11 @@ h2 .num{display:inline-block;font:bold 11px Helvetica,Arial,sans-serif;color:#ff
   border-radius:10px;background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);
   border:1px solid #1a559f;text-shadow:0 1px 1px rgba(0,0,0,.3)}
 h2 .pk{margin-left:auto;font:11px Helvetica,Arial,sans-serif;color:#6b7c8f}
+.uaword{font:normal 12px Helvetica,Arial,sans-serif;color:#0057b7;background:#eaf3fc;border:1px solid #cfe0f2;
+  border-radius:10px;padding:1px 9px}
 .new{display:inline-block;font:bold 10px Helvetica,Arial,sans-serif;color:#fff;padding:1px 7px;
   border-radius:9px;background:linear-gradient(#ff9a6b,#e0421c);border:1px solid #b52c0c;
-  text-shadow:0 1px 1px rgba(0,0,0,.3);transform:rotate(-6deg);animation:blink 1.5s steps(1) infinite}
-@keyframes blink{60%{opacity:1}}
+  text-shadow:0 1px 1px rgba(0,0,0,.3);transform:rotate(-6deg)}
 table.board{width:100%;margin:0 0 16px;border-collapse:separate;border-spacing:0;background:#fff;
   border:1px solid #c3d1e0;border-radius:8px;overflow:hidden;
   box-shadow:0 1px 4px rgba(30,60,90,.10);font:12px Helvetica,Arial,sans-serif}
@@ -393,6 +403,8 @@ table.board th{background:linear-gradient(#f2f7fc,#dce8f5);color:#3b5f84;font:bo
 table.board td{padding:7px 8px;vertical-align:top;border-top:1px solid #e4ebf3}
 table.board tbody tr:nth-child(even) td{background:#f7fafd}
 table.board tbody tr:hover td{background:#fffbe0}
+table.board tbody tr[data-route]{cursor:pointer}
+table.board tbody tr.sel td{background:#dcecff !important}
 td.c-rank{color:#9aa8b6;text-align:center;width:2.2em}
 td.price{font:bold 17px Helvetica,Arial,sans-serif;color:#e05a00;white-space:nowrap;line-height:1.1}
 td.price span{display:block;font:normal 10px Helvetica,Arial,sans-serif;color:#6b7c8f;margin-top:2px}
@@ -430,12 +442,12 @@ td.route{line-height:2.05}
 .rowbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .toggles label{font:12px Helvetica,Arial,sans-serif;color:#3b4a59;margin-right:18px;cursor:pointer}
 .toggles input{vertical-align:-1px;margin-right:4px}
-button{font:bold 12px Helvetica,Arial,sans-serif;color:#fff;padding:8px 20px;cursor:pointer;border-radius:6px;
-  border:1px solid #c95800;text-shadow:0 1px 1px rgba(0,0,0,.35);
-  background:linear-gradient(#ffc07a,#ff9a3c 50%,#ff8421 52%,#f26d0a);
-  box-shadow:0 1px 3px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.55)}
-button:hover{filter:brightness(1.08)}
-button:active{background:linear-gradient(#e06a10,#ff9a3c)}
+button{font:bold 12px Helvetica,Arial,sans-serif;color:#0a2a63;padding:8px 20px;cursor:pointer;border-radius:6px;
+  border:1px solid #c9a300;text-shadow:0 1px 0 rgba(255,255,255,.5);
+  background:linear-gradient(#fff09a,#ffe14d 50%,#ffd700 52%,#f0b400);
+  box-shadow:0 1px 3px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.6)}
+button:hover{filter:brightness(1.06)}
+button:active{background:linear-gradient(#e0a800,#ffe14d)}
 .ticket{margin:0 0 14px;border:1px solid #c3d1e0;border-radius:8px;background:#fff;overflow:hidden;
   box-shadow:0 1px 4px rgba(30,60,90,.12)}
 .ticket .bar{background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);color:#fff;padding:7px 12px;
@@ -450,8 +462,19 @@ button:active{background:linear-gradient(#e06a10,#ff9a3c)}
 .leg .op{font:12px Helvetica,Arial,sans-serif;color:#2f7ed8}
 .leg .lnk{font:10.5px Helvetica,Arial,sans-serif;color:#6b7c8f;word-break:break-all}
 .leg .p{font:bold 16px Helvetica,Arial,sans-serif;color:#e05a00;white-space:nowrap;align-self:center}
+.leg .p span{display:block;font:normal 10px Helvetica,Arial,sans-serif;color:#6b7c8f;text-align:right}
+.cyr{color:#7a8b9c;font-weight:normal;font-size:.88em;margin-right:4px}
 .night{padding:5px 12px;background:#fff6d9;border-top:1px solid #ecd28a;
   font:bold 11px Helvetica,Arial,sans-serif;color:#8a6100}
+.mapbox{margin:0 0 16px;border:1px solid #c3d1e0;border-radius:8px;overflow:hidden;background:#eef4fb;
+  box-shadow:0 1px 4px rgba(30,60,90,.10)}
+.mapbox .bar{background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);color:#fff;padding:7px 12px;
+  font:bold 12px Helvetica,Arial,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.35);border-bottom:1px solid #1a559f}
+.mapbox #map{height:430px;width:100%}
+.mapbox .legend{padding:6px 10px;font:11px Helvetica,Arial,sans-serif;color:#5a6d80;background:#fff;
+  border-top:1px solid #d7e1ec}
+.leaflet-container{font:12px Helvetica,Arial,sans-serif;background:#eaf2fb}
+.leaflet-tile-pane{filter:saturate(.82) contrast(.96) brightness(1.02)}
 .err{margin:12px 0 0;border:1px solid #e0a0a0;border-radius:6px;background:#ffecec;padding:8px 11px;
   font:bold 12px Helvetica,Arial,sans-serif;color:#a01818}
 .sub{margin:6px 0 2px;font:11px Helvetica,Arial,sans-serif;color:#6b7c8f}
@@ -463,26 +486,6 @@ footer{margin:22px 26px 0;padding:12px 0 16px;border-top:1px solid #d7e1ec;color
 .rss{display:inline-block;font:bold 9px Helvetica,Arial,sans-serif;color:#fff;padding:1px 5px;border-radius:3px;
   background:linear-gradient(#ffb26b,#f26a0a);border:1px solid #c25a00;margin-right:4px;vertical-align:1px}
 .dead{color:#a9b6c3}
-
-.flagband{height:7px;background:linear-gradient(#0057b7 0 50%,#ffd700 50% 100%)}
-.flagband.btm{border-radius:0 0 8px 8px}
-.brand-ua{display:inline-block;font:bold .42em Helvetica,Arial,sans-serif;color:#0057b7;letter-spacing:.08em;
-  background:linear-gradient(#ffffff 0 48%,#ffd700 48% 100%);border:1px solid #0057b7;border-radius:4px;
-  padding:2px 7px;vertical-align:middle;margin-left:10px}
-.flagdot{display:inline-block;width:11px;height:11px;border-radius:50%;
-  background:linear-gradient(#0057b7 50%,#ffd700 50%);border:1px solid #3b5f84;vertical-align:-1px;margin-right:4px}
-.uaword{font:normal 12px Helvetica,Arial,sans-serif;color:#0057b7;background:#eaf3fc;border:1px solid #cfe0f2;
-  border-radius:10px;padding:1px 9px}
-.cyr{color:#7a8b9c;font-weight:normal;font-size:.88em;margin-right:4px}
-.leg .p span{display:block;font:normal 10px Helvetica,Arial,sans-serif;color:#6b7c8f;text-align:right}
-
-.mapbox{margin:0 0 16px;border:1px solid #c3d1e0;border-radius:8px;overflow:hidden;background:#eef4fb;
-  box-shadow:0 1px 4px rgba(30,60,90,.10)}
-.mapbox .bar{background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);color:#fff;padding:7px 12px;
-  font:bold 12px Helvetica,Arial,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.35);border-bottom:1px solid #1a559f}
-.mapbox svg{display:block;width:100%;height:auto}
-.mapbox .legend{padding:6px 10px;font:11px Helvetica,Arial,sans-serif;color:#5a6d80;background:#fff;
-  border-top:1px solid #d7e1ec}
 @media (max-width:720px){
   body{padding:8px 4px 30px}
   .page{border-radius:6px}
@@ -497,8 +500,34 @@ footer{margin:22px 26px 0;padding:12px 0 16px;border-top:1px solid #d7e1ec;color
   td.route{font-size:11px}
   .leg{grid-template-columns:4.9em 1fr auto;gap:0 7px;padding:6px 8px}
   h2{font-size:15px;margin:16px 0 6px}
+  .mapbox #map{height:300px}
 }
 """
+
+LEAFLET = ('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">'
+           '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>')
+
+TRYZUB = ('<svg class="tryzub" viewBox="0 0 34 42" aria-label="Ukrainian trident">'
+          '<path d="M2 2 H32 V24 C32 33 24 37 17 40 C10 37 2 33 2 24 Z" fill="#0057b7" stroke="#0a3a80" stroke-width="1.6"/>'
+          '<g fill="#ffd700">'
+          '<path d="M17 7 L20.4 13.6 L18.6 14.3 L18.6 25 H21.4 V29.4 L17 34 L12.6 29.4 V25 H15.4 V14.3 L13.6 13.6 Z"/>'
+          '<path d="M15.4 16.6 H8.6 V9.6 L5.4 13.2 V20 H15.4 Z"/>'
+          '<path d="M18.6 16.6 H25.4 V9.6 L28.6 13.2 V20 H18.6 Z"/>'
+          '</g></svg>')
+
+
+def rushnyk(pid):
+    return ('<div class="rushnyk"><svg preserveAspectRatio="none" aria-hidden="true">'
+            f'<defs><pattern id="{pid}" width="36" height="15" patternUnits="userSpaceOnUse">'
+            '<rect width="36" height="15" fill="#fff"/>'
+            '<path d="M9 0.8 L17.2 7.5 L9 14.2 L0.8 7.5 Z" fill="none" stroke="#c8102e" stroke-width="1.5"/>'
+            '<path d="M9 4.2 L11.8 7.5 L9 10.8 L6.2 7.5 Z" fill="#c8102e"/>'
+            '<path d="M18.6 7.5 h2.6 M19.9 6.2 v2.6" stroke="#111" stroke-width="1.2"/>'
+            '<path d="M25 3 L29.5 7.5 L25 12 L20.5 7.5 Z" fill="none" stroke="#111" stroke-width="1.2"/>'
+            '<circle cx="32.6" cy="7.5" r="1.2" fill="#c8102e"/>'
+            '</pattern></defs>'
+            f'<rect width="100%" height="15" fill="url(#{pid})"/></svg></div>')
+
 
 MODE_LABEL = {"train": "train", "bus": "bus", "marshrutka": "marshrutka", "foot": "on foot", "flight": "fly"}
 
@@ -514,6 +543,63 @@ FOOT = ('<footer>'
         '<span style="flex-basis:100%">Слава Україні! · Героям слава! · <span class="flagdot"></span>Київ → додому</span>'
         '</footer>')
 
+CYR = {"Kyiv": "Київ", "Lviv": "Львів", "Kharkiv": "Харків", "Dnipro": "Дніпро", "Odesa": "Одеса",
+       "Uzhhorod": "Ужгород", "Mukachevo": "Мукачево", "Chop": "Чоп", "Chernivtsi": "Чернівці",
+       "Shehyni": "Шегині", "Przemyśl": "Перемишль", "Warsaw": "Варшава", "Kraków": "Краків",
+       "Budapest": "Будапешт", "Košice": "Кошице", "Vienna": "Відень", "Chișinău": "Кишинів",
+       "Bucharest": "Бухарест", "Berlin": "Берлін", "Prague": "Прага", "Amsterdam": "Амстердам"}
+
+MAP_COLOR = {"train": "#2f7ed8", "bus": "#3a9a44", "marshrutka": "#f5a623", "foot": "#7a8b9c", "flight": "#e53935"}
+MAP_DASH = {"bus": "6 4", "marshrutka": "2 5", "flight": "7 5", "foot": "1 5"}
+
+MAP_LEGEND = ('<div class="legend">click any row in the tables to show that route on the map · '
+              '<span class="m train">train</span> <span class="m bus">bus</span> '
+              '<span class="m marshrutka">marshrutka</span> <span class="m foot">on foot</span> '
+              '<span class="m flight">fly</span> · grey = other options on the list · '
+              'tiles © OpenStreetMap</div>')
+
+MAP_JS = """
+(function(){
+  var D = window.MAPDATA, COL = %(color)s, DASH = %(dash)s;
+  if (!window.L || !document.getElementById('map')) return;
+  var map = L.map('map', {scrollWheelZoom: false, minZoom: 3, maxZoom: 12}).setView([52, 20], 5);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 12, attribution: '&copy; OpenStreetMap'}).addTo(map);
+  map.on('click', function(){ map.scrollWheelZoom.enable(); });
+  var layers = [];
+  D.routes.forEach(function(r, i){
+    layers.push(r.legs.map(function(leg){
+      var pl = L.polyline(leg.pts, {color: '#9fb0c2', weight: 2, opacity: 0.45});
+      pl._mode = leg.mode;
+      pl.bindPopup('<b>' + leg.from + ' &rarr; ' + leg.to + '</b><br>' + leg.mode + ' \\u00b7 ' + leg.op +
+                   '<br>' + leg.h + 'h \\u00b7 \\u20ac' + leg.eur);
+      return pl.addTo(map);
+    }));
+  });
+  Object.keys(D.nodes).forEach(function(n){
+    var c = D.nodes[n];
+    L.circleMarker([c.lat, c.lon], {radius: 4, color: '#1c3d5e', weight: 1.5, fillColor: '#fff', fillOpacity: 1})
+      .bindPopup('<b>' + c.label + '</b> ' + c.en).addTo(map);
+  });
+  function pick(i){
+    layers.forEach(function(g, j){
+      g.forEach(function(pl){
+        if (j === i) { pl.setStyle({color: COL[pl._mode] || '#2f7ed8', weight: 4.5, opacity: 0.95, dashArray: DASH[pl._mode] || null}); pl.bringToFront(); }
+        else { pl.setStyle({color: '#9fb0c2', weight: 2, opacity: 0.4, dashArray: null}); }
+      });
+    });
+    var b = L.latLngBounds([]);
+    layers[i].forEach(function(pl){ pl.getLatLngs().forEach(function(ll){ b.extend(ll); }); });
+    if (b.isValid()) map.fitBounds(b.pad(0.15));
+    document.querySelectorAll('[data-route]').forEach(function(el){
+      el.classList.toggle('sel', el.getAttribute('data-route') == i);
+    });
+  }
+  window.pickRoute = pick;
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function(){ pick(D.top || 0); }); }
+  else { pick(D.top || 0); }
+})();
+""" % {"color": json.dumps(MAP_COLOR), "dash": json.dumps(MAP_DASH)}
+
 
 def mode_tag(mode):
     return f'<span class="m {htmlmod.escape(mode)}">{MODE_LABEL.get(mode, mode)}</span>'
@@ -527,21 +613,14 @@ def route_html(r):
     return " ".join(out)
 
 
-def window(title, inner):
-    return (f'<div class="win"><div class="bar">{htmlmod.escape(title)}<span class="btns">'
-            f'<i>_</i><i>□</i><i>×</i></span></div><div class="in">{inner}</div></div>')
-
-
-CYR = {"Kyiv": "Київ", "Lviv": "Львів", "Kharkiv": "Харків", "Dnipro": "Дніпро", "Odesa": "Одеса",
-       "Uzhhorod": "Ужгород", "Mukachevo": "Мукачево", "Chop": "Чоп", "Chernivtsi": "Чернівці",
-       "Shehyni": "Шегині", "Przemyśl": "Перемишль", "Warsaw": "Варшава", "Kraków": "Краків",
-       "Budapest": "Будапешт", "Košice": "Кошице", "Vienna": "Відень", "Chișinău": "Кишинів",
-       "Bucharest": "Бухарест", "Berlin": "Берлін", "Prague": "Прага", "Amsterdam": "Амстердам"}
-
-
 def cyr(name):
     c = CYR.get(name)
     return f'<span class="cyr">{c}</span>' if c else ""
+
+
+def window(title, inner):
+    return (f'<div class="win"><div class="bar">{htmlmod.escape(title)}<span class="btns">'
+            f'<i>_</i><i>□</i><i>×</i></span></div><div class="in">{inner}</div></div>')
 
 
 def shell(title, brand_html, stamp_html, inner, tagline=None):
@@ -549,116 +628,54 @@ def shell(title, brand_html, stamp_html, inner, tagline=None):
                           "budget airline — by price, travel time and number of legs.")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>{htmlmod.escape(title)}</title><style>{CSS}</style></head><body><div class='page'>"
-            "<div class='flagband'></div>"
+            f"<title>{htmlmod.escape(title)}</title>{LEAFLET}<style>{CSS}</style></head><body><div class='page'>"
+            "<div class='flagband'></div>" + rushnyk("vy1") +
             f"<header class='masthead'><h1 class='brand'>{brand_html}</h1>{stamp_html}"
             f"<p class='tagline'>{htmlmod.escape(tagline)}</p></header>"
             f"<div class='marquee'><span>{MARQUEE}&nbsp;&nbsp;&nbsp;{MARQUEE}</span></div>{NAV}"
-            f"<div class='wrap'>{inner}</div>{FOOT}<div class='flagband btm'></div></div></body></html>")
+            f"<div class='wrap'>{inner}</div>{FOOT}" + rushnyk("vy2") + "<div class='flagband'></div>"
+            "</div></body></html>")
 
 
-MAP_STYLE = {"train": ("#2f7ed8", 3.2, ""), "bus": ("#3a9a44", 3.2, "6 4"),
-             "marshrutka": ("#f5a623", 3.2, "2 4"), "foot": ("#7a8b9c", 2.4, "1 5"),
-             "flight": ("#e53935", 2.6, "7 5")}
+def arc_points(a, b, n=24):
+    lat1, lon1 = a
+    lat2, lon2 = b
+    k = math.cos(math.radians((lat1 + lat2) / 2)) or 1
+    x1, y1, x2, y2 = lon1 * k, lat1, lon2 * k, lat2
+    dx, dy = x2 - x1, y2 - y1
+    L = math.hypot(dx, dy) or 1e-6
+    nx, ny = -dy / L, dx / L
+    if ny > 0:
+        nx, ny = -nx, -ny
+    bend = 0.18 * L
+    cx, cy = (x1 + x2) / 2 + nx * bend, (y1 + y2) / 2 + ny * bend
+    pts = []
+    for t in range(n + 1):
+        u = t / n
+        x = (1 - u) ** 2 * x1 + 2 * (1 - u) * u * cx + u ** 2 * x2
+        y = (1 - u) ** 2 * y1 + 2 * (1 - u) * u * cy + u ** 2 * y2
+        pts.append([round(y, 5), round(x / k, 5)])
+    return pts
 
 
-def map_svg(routes, top, g):
+def map_payload(routes, top_idx, g):
     co = g.get("coords") or {}
-    if not co:
-        return ""
-    used = []
+    nodes, out = {}, []
     for r in routes:
+        legs = []
         for e in r["legs"]:
+            if e["from"] not in co or e["to"] not in co:
+                continue
             for n in (e["from"], e["to"]):
-                if n in co and n not in used:
-                    used.append(n)
-    if not used:
-        return ""
-    lats = [co[n][0] for n in used]
-    lons = [co[n][1] for n in used]
-    lat0, lon0 = (min(lats) + max(lats)) / 2, (min(lons) + max(lons)) / 2
-    kx = math.cos(math.radians(lat0))
-    xs = [(co[n][1] - lon0) * kx for n in used]
-    ys = [-(co[n][0] - lat0) for n in used]
-    W, H, pad = 900, 420, 46
-    sx = (W - 2 * pad) / max(max(xs) - min(xs), 1e-6)
-    sy = (H - 2 * pad) / max(max(ys) - min(ys), 1e-6)
-    S = min(sx, sy, 240.0)
-    cx0, cy0 = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-
-    def xy(n):
-        x = (co[n][1] - lon0) * kx
-        y = -(co[n][0] - lat0)
-        return W / 2 + (x - cx0) * S, H / 2 + (y - cy0) * S
-
-    out = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="route map">',
-           f'<rect width="{W}" height="{H}" fill="#eaf2fb"/>']
-    # faint context dots for every other place in the graph
-    for n, (la, lo) in co.items():
-        if n in used:
-            continue
-        x = W / 2 + ((lo - lon0) * kx - cx0) * S
-        y = H / 2 + (-(la - lat0) - cy0) * S
-        if 6 < x < W - 6 and 6 < y < H - 6:
-            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.6" fill="#b9c9dc"/>')
-    # other Pareto options, thin grey
-    for r in routes:
-        if r is top:
-            continue
-        pts = " ".join("%.1f,%.1f" % xy(n) for n in [r["legs"][0]["from"]] + [e["to"] for e in r["legs"]]
-                       if n in co)
-        out.append(f'<polyline points="{pts}" fill="none" stroke="#b9c9dc" stroke-width="1.3"/>')
-    # the chosen route, one styled segment per leg
-    for e in top["legs"]:
-        if e["from"] not in co or e["to"] not in co:
-            continue
-        (x1, y1), (x2, y2) = xy(e["from"]), xy(e["to"])
-        col, wd, dash = MAP_STYLE.get(e["mode"], ("#2f7ed8", 3, ""))
-        da = f' stroke-dasharray="{dash}"' if dash else ""
-        if e["mode"] == "flight":
-            dx, dy = x2 - x1, y2 - y1
-            L = math.hypot(dx, dy) or 1.0
-            nx, ny = -dy / L, dx / L
-            if ny > 0:
-                nx, ny = -nx, -ny
-            k = 0.20 * L
-            cx, cy = (x1 + x2) / 2 + nx * k, (y1 + y2) / 2 + ny * k
-            out.append(f'<path d="M{x1:.1f} {y1:.1f} Q{cx:.1f} {cy:.1f} {x2:.1f} {y2:.1f}" fill="none" '
-                       f'stroke="{col}" stroke-width="{wd}"{da} stroke-linecap="round"/>')
-        else:
-            out.append(f'<path d="M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}" fill="none" stroke="{col}" '
-                       f'stroke-width="{wd}"{da} stroke-linecap="round"/>')
-    # route stops + labels (Ukrainian name where we have one), placed on the first free side
-    boxes = []
-    for n in [top["legs"][0]["from"]] + [e["to"] for e in top["legs"]]:
-        if n not in co:
-            continue
-        x, y = xy(n)
-        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.2" fill="#fff" stroke="#1c3d5e" stroke-width="1.8"/>')
-        label = CYR.get(n, n)
-        tw = len(label) * 6.6
-        placed = None
-        for dx, dy, anchor in [(9, -7, "start"), (-9, -7, "end"), (9, 14, "start"), (-9, 14, "end"),
-                               (0, -13, "middle"), (0, 20, "middle")]:
-            x1 = x + dx - (0 if anchor == "start" else tw if anchor == "end" else tw / 2)
-            rect = (x1 - 2, y + dy - 11, x1 + tw + 2, y + dy + 3)
-            if all(rect[2] < b[0] or rect[0] > b[2] or rect[3] < b[1] or rect[1] > b[3] for b in boxes):
-                placed = (dx, dy, anchor, rect)
-                break
-        if not placed:
-            placed = (9, -7, "start", (x + 7, y - 18, x + 9 + tw, y - 4))
-        dx, dy, anchor, rect = placed
-        boxes.append(rect)
-        out.append(f'<text x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}" font-family="Helvetica,Arial,sans-serif" '
-                   f'font-size="11.5" font-weight="bold" fill="#1c3d5e" stroke="#eaf2fb" stroke-width="3" '
-                   f'paint-order="stroke">{htmlmod.escape(label)}</text>')
-    out.append('</svg>')
-    return "".join(out)
-
-
-MAP_LEGEND = ('<div class="legend">solid <span class="m train">train</span> · dashed <span class="m bus">bus</span> · '
-              'dotted <span class="m marshrutka">marshrutka</span> · specks <span class="m foot">on foot</span> · '
-              'arc <span class="m flight">fly</span> · thin grey = other options on the list</div>')
+                if n not in nodes:
+                    nodes[n] = {"lat": co[n][0], "lon": co[n][1], "label": CYR.get(n, n), "en": n}
+            pts = arc_points(co[e["from"]], co[e["to"]]) if e["mode"] == "flight" else \
+                [list(co[e["from"]]), list(co[e["to"]])]
+            legs.append({"mode": e["mode"], "op": e["operator"], "pts": pts, "from": e["from"],
+                         "to": e["to"], "h": round(e["hours"] + e.get("buffer_h", 0.0), 1),
+                         "eur": round(e["_eur"], 1)})
+        out.append({"legs": legs, "cost": round(r["cost"]), "hours": round(r["hours"], 1)})
+    return {"nodes": nodes, "routes": out, "top": top_idx}
 
 
 def render_body(origin, to_label, routes, args, g, live, n_ground):
@@ -667,12 +684,14 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
     nowait = sorted([r for r in routes if all(n["hours"] < 12 for n in r["nights"])],
                     key=lambda r: (r["cost"], r["hours"]))[:5]
     top = che[0]
+    idx = {id(r): i for i, r in enumerate(routes)}
     out = [f'<p class="sub">per person · total for {args.adults} in ( ) · data as of {g["as_of"]} · '
            f'flights {"live" if live else "off"} · bus overlay {n_ground} · <span class="est">~</span> typical price</p>']
+    payload = json.dumps(map_payload(routes, idx[id(top)], g), ensure_ascii=False).replace("</", "<\\/")
     out.append('<section><h2><span class="num">&#9678;</span>Map<span class="uaword">карта</span></h2>'
-               f'<div class="mapbox"><div class="bar">Route map · карта маршруту: '
-               f'{htmlmod.escape(top["legs"][0]["from"])} → {htmlmod.escape(top["legs"][-1]["to"])}</div>'
-               + map_svg(routes, top, g) + MAP_LEGEND + '</div></section>')
+               '<div class="mapbox"><div class="bar">Route map · карта маршруту — click a row below to show it</div>'
+               '<div id="map"></div>' + MAP_LEGEND + '</div>'
+               f'<script>window.MAPDATA = {payload};</script><script>{MAP_JS}</script></section>')
 
     def board(title, num, rows, new=False, ua=""):
         b = [f'<section><h2><span class="num">{num}</span>{htmlmod.escape(title)}'
@@ -684,7 +703,8 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
         for i, r in enumerate(rows, 1):
             nt = (f'<span class="wait">+{r["nights"][0]["hours"]}h in {htmlmod.escape(r["nights"][0]["city"])}</span>'
                   if r["nights"] else "")
-            b.append(f'<tr><td class="c-rank">{i:02d}</td>'
+            ri = idx[id(r)]
+            b.append(f'<tr data-route="{ri}" onclick="pickRoute({ri})"><td class="c-rank">{i:02d}</td>'
                      f'<td class="price">€{r["cost"]:.0f}<span>€{r["cost"] * args.adults:.0f}</span></td>'
                      f'<td class="c-tot">€{r["cost"] * args.adults:.0f}</td>'
                      f'<td class="dur">{r["hours"]:.0f}<small>h</small></td>'
@@ -694,7 +714,7 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
         b.append('</tbody></table></section>')
         return "\n".join(b)
 
-    out.append(board("Cheapest", "01", che, ua="найдешевше"))
+    out.append(board("Cheapest", "01", che))
     if nowait:
         out.append(board("Cheapest with no wait over 12h", "02", nowait, new=True, ua="без довгих пересадок"))
     out.append(board("Fastest", "03", fas, ua="найшвидше"))
@@ -717,7 +737,8 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
             tk.append(f'<div class="night">long wait in {htmlmod.escape(x["to"])} ~{top["nights"][i]["hours"]}h — '
                       f'budget ~€{NIGHT_EUR}/night</div>')
     tk.append('</div>')
-    out.append('<section><h2><span class="num">→</span>Route details<span class="uaword">маршрут</span></h2>' + "\n".join(tk) + '</section>')
+    out.append('<section><h2><span class="num">→</span>Route details<span class="uaword">маршрут</span></h2>'
+               + "\n".join(tk) + '</section>')
     out.append('<p class="sub">Connections: 1h, or 2h before a flight / after a foot crossing. Frequent services use '
                'an average wait; UZ timetable is curated (as of the date above), flights and Flixbus fares are live '
                'and move by the hour. Visas and exit rules are not checked. ~ marks a typical price.</p>')
@@ -725,8 +746,9 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
 
 
 def render_html(origin, to_label, routes, args, g, live, n_ground):
-    brand = f'{htmlmod.escape(origin)} <i>to</i> {htmlmod.escape(to_label)}<span class="brand-ua">УКРАЇНА</span>'
-    stamp = (f'<div class="stamp">GTFO: Ukraine<br>depart {args.date} {args.start}<br>'
+    brand = (f'{TRYZUB}<span><b>GTFO</b>: {htmlmod.escape(origin)} <i>to</i> {htmlmod.escape(to_label)}'
+             f'<span class="brand-ua">УКРАЇНА</span></span>')
+    stamp = (f'<div class="stamp"><span class="flagdot"></span>GTFO: Ukraine<br>depart {args.date} {args.start}<br>'
              f'±{args.window}d flights · {args.adults} adult(s)<br><span class="on">● online</span></div>')
     return shell(f"{origin} → {to_label}", brand, stamp,
                  render_body(origin, to_label, routes, args, g, live, n_ground))

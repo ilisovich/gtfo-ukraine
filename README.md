@@ -51,6 +51,10 @@ Flags: `--from` city or comma list; `--to` city, comma list or set name (`randst
   duration + from-price) for the 11 routes with a `flixbus` slug into
   `data/live_ground.json`; `routes.py` overlays them on the graph while the file is
   ≤7 days old and prints how many routes were overlaid. Failures keep the curated data.
+- **Map**: every node has `coords` (lat, lon) in `graph.json`; the result page shows a Leaflet
+  map (Leaflet JS/CSS from unpkg, OSM tiles — the browser needs internet) with every Pareto
+  route drawn: the selected route in mode colours (flight legs as arcs), the rest thin grey.
+  Click a table row to switch routes and the map re-fits; stop markers have popups.
 
 ## Data sources (as of 2026-12-28)
 
@@ -89,9 +93,11 @@ Flags: `--from` city or comma list; `--to` city, comma list or set name (`randst
 
 ## UI
 
-The UI is a 2006–2009 Web 2.0 page (glossy gradients, rounded cards) with Ukrainian touches:
-flag bands top/bottom, `УКРАЇНА` tag, a bilingual ticker, `найдешевше / найшвидше` section tags,
-Cyrillic names for cities on the route, `Слава Україні!` in the footer.
+The UI is a 2006–2009 Web 2.0 page (glossy gradients, rounded cards) with Ukrainian design
+touches: a blue/yellow flag band and an SVG vyshyvanka (cross-stitch) border at the top and
+bottom of the page, a blue-and-gold tryzub shield in the masthead, a `УКРАЇНА` tag, a
+bilingual ticker, `найдешевше / найшвидше` section tags, Cyrillic names for cities on the
+route, original UAH prices in the ticket, and `Слава Україні! · Героям слава!` in the footer.
 
 ## Web UI (desktop) and Docker (homelab)
 
