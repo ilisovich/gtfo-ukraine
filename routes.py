@@ -14,6 +14,7 @@ data/live_ground.json (refresh_ground.py, 7-day freshness).
 import argparse
 import html as htmlmod
 import json
+import math
 import sys
 import time as _time
 import unicodedata
@@ -349,7 +350,7 @@ a{color:#2f7ed8;text-decoration:none}
 a:hover{color:#ff7a1a;text-decoration:underline}
 .page{max-width:960px;margin:0 auto;background:#fff;border:1px solid #c3d1e0;border-radius:8px;
   box-shadow:0 3px 16px rgba(30,60,90,.28)}
-.masthead{position:relative;padding:20px 26px 14px;border-radius:8px 8px 0 0;
+.masthead{position:relative;padding:20px 26px 14px;
   background:linear-gradient(#fcfdff,#eaf2fb);border-bottom:1px solid #d7e1ec}
 .brand{font:bold 34px/1.05 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;
   margin:0;color:#1c3d5e}
@@ -462,6 +463,26 @@ footer{margin:22px 26px 0;padding:12px 0 16px;border-top:1px solid #d7e1ec;color
 .rss{display:inline-block;font:bold 9px Helvetica,Arial,sans-serif;color:#fff;padding:1px 5px;border-radius:3px;
   background:linear-gradient(#ffb26b,#f26a0a);border:1px solid #c25a00;margin-right:4px;vertical-align:1px}
 .dead{color:#a9b6c3}
+
+.flagband{height:7px;background:linear-gradient(#0057b7 0 50%,#ffd700 50% 100%)}
+.flagband.btm{border-radius:0 0 8px 8px}
+.brand-ua{display:inline-block;font:bold .42em Helvetica,Arial,sans-serif;color:#0057b7;letter-spacing:.08em;
+  background:linear-gradient(#ffffff 0 48%,#ffd700 48% 100%);border:1px solid #0057b7;border-radius:4px;
+  padding:2px 7px;vertical-align:middle;margin-left:10px}
+.flagdot{display:inline-block;width:11px;height:11px;border-radius:50%;
+  background:linear-gradient(#0057b7 50%,#ffd700 50%);border:1px solid #3b5f84;vertical-align:-1px;margin-right:4px}
+.uaword{font:normal 12px Helvetica,Arial,sans-serif;color:#0057b7;background:#eaf3fc;border:1px solid #cfe0f2;
+  border-radius:10px;padding:1px 9px}
+.cyr{color:#7a8b9c;font-weight:normal;font-size:.88em;margin-right:4px}
+.leg .p span{display:block;font:normal 10px Helvetica,Arial,sans-serif;color:#6b7c8f;text-align:right}
+
+.mapbox{margin:0 0 16px;border:1px solid #c3d1e0;border-radius:8px;overflow:hidden;background:#eef4fb;
+  box-shadow:0 1px 4px rgba(30,60,90,.10)}
+.mapbox .bar{background:linear-gradient(#5aa3ee,#2f7ed8 55%,#1f66bf);color:#fff;padding:7px 12px;
+  font:bold 12px Helvetica,Arial,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.35);border-bottom:1px solid #1a559f}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .legend{padding:6px 10px;font:11px Helvetica,Arial,sans-serif;color:#5a6d80;background:#fff;
+  border-top:1px solid #d7e1ec}
 @media (max-width:720px){
   body{padding:8px 4px 30px}
   .page{border-radius:6px}
@@ -481,15 +502,17 @@ footer{margin:22px 26px 0;padding:12px 0 16px;border-top:1px solid #d7e1ec;color
 
 MODE_LABEL = {"train": "train", "bus": "bus", "marshrutka": "marshrutka", "foot": "on foot", "flight": "fly"}
 
-MARQUEE = ("GTFO: Ukraine — every way out of the country and home: trains, buses, marshrutki, on foot, "
-           "planes from the far side of the border · UZ timetable 28.12.2026 · flights + Flixbus live · ")
+MARQUEE = ("GTFO: Ukraine — виїзд з України додому: поїзди · автобуси · маршрутки · пішки · літаки з-за "
+           "кордону · UZ timetable 28.12.2026 · flights + Flixbus live · ")
 NAV = ('<nav><a href="/">home</a><a href="https://github.com/ilisovich/gtfo-ukraine">project page</a>'
        '<a href="https://github.com/ilisovich/gtfo-ukraine#readme">readme / help</a></nav>')
 FOOT = ('<footer>'
         '<span><b class="rss">RSS</b> You are visitor <span class="counter">004217</span></span>'
         '<span>Last updated 28.12.2026 · best viewed in Firefox 3 at 1024×768</span>'
         '<span class="dead">Add to del.icio.us · Digg this · Technorati</span>'
-        '<span>© 2009–2026 GTFO: Ukraine · hosted on borsch</span></footer>')
+        '<span>© 2009–2026 GTFO: Ukraine · hosted on borsch</span>'
+        '<span style="flex-basis:100%">Слава Україні! · Героям слава! · <span class="flagdot"></span>Київ → додому</span>'
+        '</footer>')
 
 
 def mode_tag(mode):
@@ -509,16 +532,133 @@ def window(title, inner):
             f'<i>_</i><i>□</i><i>×</i></span></div><div class="in">{inner}</div></div>')
 
 
+CYR = {"Kyiv": "Київ", "Lviv": "Львів", "Kharkiv": "Харків", "Dnipro": "Дніпро", "Odesa": "Одеса",
+       "Uzhhorod": "Ужгород", "Mukachevo": "Мукачево", "Chop": "Чоп", "Chernivtsi": "Чернівці",
+       "Shehyni": "Шегині", "Przemyśl": "Перемишль", "Warsaw": "Варшава", "Kraków": "Краків",
+       "Budapest": "Будапешт", "Košice": "Кошице", "Vienna": "Відень", "Chișinău": "Кишинів",
+       "Bucharest": "Бухарест", "Berlin": "Берлін", "Prague": "Прага", "Amsterdam": "Амстердам"}
+
+
+def cyr(name):
+    c = CYR.get(name)
+    return f'<span class="cyr">{c}</span>' if c else ""
+
+
 def shell(title, brand_html, stamp_html, inner, tagline=None):
     tagline = tagline or ("Compare every way out of Ukraine and home — train, bus, marshrutka, on foot, "
                           "budget airline — by price, travel time and number of legs.")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"<title>{htmlmod.escape(title)}</title><style>{CSS}</style></head><body><div class='page'>"
+            "<div class='flagband'></div>"
             f"<header class='masthead'><h1 class='brand'>{brand_html}</h1>{stamp_html}"
             f"<p class='tagline'>{htmlmod.escape(tagline)}</p></header>"
             f"<div class='marquee'><span>{MARQUEE}&nbsp;&nbsp;&nbsp;{MARQUEE}</span></div>{NAV}"
-            f"<div class='wrap'>{inner}</div>{FOOT}</div></body></html>")
+            f"<div class='wrap'>{inner}</div>{FOOT}<div class='flagband btm'></div></div></body></html>")
+
+
+MAP_STYLE = {"train": ("#2f7ed8", 3.2, ""), "bus": ("#3a9a44", 3.2, "6 4"),
+             "marshrutka": ("#f5a623", 3.2, "2 4"), "foot": ("#7a8b9c", 2.4, "1 5"),
+             "flight": ("#e53935", 2.6, "7 5")}
+
+
+def map_svg(routes, top, g):
+    co = g.get("coords") or {}
+    if not co:
+        return ""
+    used = []
+    for r in routes:
+        for e in r["legs"]:
+            for n in (e["from"], e["to"]):
+                if n in co and n not in used:
+                    used.append(n)
+    if not used:
+        return ""
+    lats = [co[n][0] for n in used]
+    lons = [co[n][1] for n in used]
+    lat0, lon0 = (min(lats) + max(lats)) / 2, (min(lons) + max(lons)) / 2
+    kx = math.cos(math.radians(lat0))
+    xs = [(co[n][1] - lon0) * kx for n in used]
+    ys = [-(co[n][0] - lat0) for n in used]
+    W, H, pad = 900, 420, 46
+    sx = (W - 2 * pad) / max(max(xs) - min(xs), 1e-6)
+    sy = (H - 2 * pad) / max(max(ys) - min(ys), 1e-6)
+    S = min(sx, sy, 240.0)
+    cx0, cy0 = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+
+    def xy(n):
+        x = (co[n][1] - lon0) * kx
+        y = -(co[n][0] - lat0)
+        return W / 2 + (x - cx0) * S, H / 2 + (y - cy0) * S
+
+    out = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="route map">',
+           f'<rect width="{W}" height="{H}" fill="#eaf2fb"/>']
+    # faint context dots for every other place in the graph
+    for n, (la, lo) in co.items():
+        if n in used:
+            continue
+        x = W / 2 + ((lo - lon0) * kx - cx0) * S
+        y = H / 2 + (-(la - lat0) - cy0) * S
+        if 6 < x < W - 6 and 6 < y < H - 6:
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.6" fill="#b9c9dc"/>')
+    # other Pareto options, thin grey
+    for r in routes:
+        if r is top:
+            continue
+        pts = " ".join("%.1f,%.1f" % xy(n) for n in [r["legs"][0]["from"]] + [e["to"] for e in r["legs"]]
+                       if n in co)
+        out.append(f'<polyline points="{pts}" fill="none" stroke="#b9c9dc" stroke-width="1.3"/>')
+    # the chosen route, one styled segment per leg
+    for e in top["legs"]:
+        if e["from"] not in co or e["to"] not in co:
+            continue
+        (x1, y1), (x2, y2) = xy(e["from"]), xy(e["to"])
+        col, wd, dash = MAP_STYLE.get(e["mode"], ("#2f7ed8", 3, ""))
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        if e["mode"] == "flight":
+            dx, dy = x2 - x1, y2 - y1
+            L = math.hypot(dx, dy) or 1.0
+            nx, ny = -dy / L, dx / L
+            if ny > 0:
+                nx, ny = -nx, -ny
+            k = 0.20 * L
+            cx, cy = (x1 + x2) / 2 + nx * k, (y1 + y2) / 2 + ny * k
+            out.append(f'<path d="M{x1:.1f} {y1:.1f} Q{cx:.1f} {cy:.1f} {x2:.1f} {y2:.1f}" fill="none" '
+                       f'stroke="{col}" stroke-width="{wd}"{da} stroke-linecap="round"/>')
+        else:
+            out.append(f'<path d="M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}" fill="none" stroke="{col}" '
+                       f'stroke-width="{wd}"{da} stroke-linecap="round"/>')
+    # route stops + labels (Ukrainian name where we have one), placed on the first free side
+    boxes = []
+    for n in [top["legs"][0]["from"]] + [e["to"] for e in top["legs"]]:
+        if n not in co:
+            continue
+        x, y = xy(n)
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.2" fill="#fff" stroke="#1c3d5e" stroke-width="1.8"/>')
+        label = CYR.get(n, n)
+        tw = len(label) * 6.6
+        placed = None
+        for dx, dy, anchor in [(9, -7, "start"), (-9, -7, "end"), (9, 14, "start"), (-9, 14, "end"),
+                               (0, -13, "middle"), (0, 20, "middle")]:
+            x1 = x + dx - (0 if anchor == "start" else tw if anchor == "end" else tw / 2)
+            rect = (x1 - 2, y + dy - 11, x1 + tw + 2, y + dy + 3)
+            if all(rect[2] < b[0] or rect[0] > b[2] or rect[3] < b[1] or rect[1] > b[3] for b in boxes):
+                placed = (dx, dy, anchor, rect)
+                break
+        if not placed:
+            placed = (9, -7, "start", (x + 7, y - 18, x + 9 + tw, y - 4))
+        dx, dy, anchor, rect = placed
+        boxes.append(rect)
+        out.append(f'<text x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}" font-family="Helvetica,Arial,sans-serif" '
+                   f'font-size="11.5" font-weight="bold" fill="#1c3d5e" stroke="#eaf2fb" stroke-width="3" '
+                   f'paint-order="stroke">{htmlmod.escape(label)}</text>')
+    out.append('</svg>')
+    return "".join(out)
+
+
+MAP_LEGEND = ('<div class="legend">solid <span class="m train">train</span> · dashed <span class="m bus">bus</span> · '
+              'dotted <span class="m marshrutka">marshrutka</span> · specks <span class="m foot">on foot</span> · '
+              'arc <span class="m flight">fly</span> · thin grey = other options on the list</div>')
 
 
 def render_body(origin, to_label, routes, args, g, live, n_ground):
@@ -529,9 +669,14 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
     top = che[0]
     out = [f'<p class="sub">per person · total for {args.adults} in ( ) · data as of {g["as_of"]} · '
            f'flights {"live" if live else "off"} · bus overlay {n_ground} · <span class="est">~</span> typical price</p>']
+    out.append('<section><h2><span class="num">&#9678;</span>Map<span class="uaword">карта</span></h2>'
+               f'<div class="mapbox"><div class="bar">Route map · карта маршруту: '
+               f'{htmlmod.escape(top["legs"][0]["from"])} → {htmlmod.escape(top["legs"][-1]["to"])}</div>'
+               + map_svg(routes, top, g) + MAP_LEGEND + '</div></section>')
 
-    def board(title, num, rows, new=False):
+    def board(title, num, rows, new=False, ua=""):
         b = [f'<section><h2><span class="num">{num}</span>{htmlmod.escape(title)}'
+             + (f'<span class="uaword">{ua}</span>' if ua else '')
              + ('<span class="new">new!</span>' if new else '')
              + '</h2><table class="board"><thead><tr>'
              '<th class="c-rank"></th><th>€</th><th class="c-tot">total</th><th>time</th>'
@@ -549,28 +694,30 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
         b.append('</tbody></table></section>')
         return "\n".join(b)
 
-    out.append(board("Cheapest", "01", che))
+    out.append(board("Cheapest", "01", che, ua="найдешевше"))
     if nowait:
-        out.append(board("Cheapest with no wait over 12h", "02", nowait, new=True))
-    out.append(board("Fastest", "03", fas))
+        out.append(board("Cheapest with no wait over 12h", "02", nowait, new=True, ua="без довгих пересадок"))
+    out.append(board("Fastest", "03", fas, ua="найшвидше"))
 
-    tk = [f'<div class="ticket"><div class="bar">Top pick — €{top["cost"]:.0f} · {top["hours"]:.1f}h · '
-          f'{len(top["legs"])} legs</div>']
+    tk = [f'<div class="ticket"><div class="bar">Top pick · обраний маршрут — €{top["cost"]:.0f} · '
+          f'{top["hours"]:.1f}h · {len(top["legs"])} legs</div>']
     for i, x in enumerate(leg_rows(top, g["tz"])):
         d, t = x["dep"].rsplit(" ", 1)
         est = ' <span class="est">~</span>' if x["est"] else ""
         tk.append(f'<div class="leg"><div class="t"><b>{htmlmod.escape(t)}</b><span>{htmlmod.escape(d)}</span></div>'
-                  f'<div class="mid"><div class="where">{htmlmod.escape(x["from"])} <i>→</i> {htmlmod.escape(x["to"])} '
-                  f'{mode_tag(x["mode"])}</div>'
+                  f'<div class="mid"><div class="where">{cyr(x["from"])}{htmlmod.escape(x["from"])} <i>→</i> '
+                  f'{cyr(x["to"])}{htmlmod.escape(x["to"])} {mode_tag(x["mode"])}</div>'
                   f'<div class="op">{htmlmod.escape(x["operator"])} · {x["hours"]:.1f}h{est}</div>'
                   f'<div class="lnk"><a href="{htmlmod.escape(x["link"])}">{htmlmod.escape(x["link"].split("/")[2])}</a>'
                   + (f' · {htmlmod.escape(x["note"])}' if x["note"] else "") + '</div></div>'
-                  f'<div class="p">€{x["eur"]:.0f}</div></div>')
+                  f'<div class="p">€{x["eur"]:.0f}'
+                  + (f'<span>{x["cur"]} {x["price"]:,.0f}</span>' if x["cur"] != "EUR" else '')
+                  + '</div></div>')
         if i < len(top["nights"]) and top["nights"][i]["city"] == x["to"]:
             tk.append(f'<div class="night">long wait in {htmlmod.escape(x["to"])} ~{top["nights"][i]["hours"]}h — '
                       f'budget ~€{NIGHT_EUR}/night</div>')
     tk.append('</div>')
-    out.append('<section><h2><span class="num">→</span>Route details</h2>' + "\n".join(tk) + '</section>')
+    out.append('<section><h2><span class="num">→</span>Route details<span class="uaword">маршрут</span></h2>' + "\n".join(tk) + '</section>')
     out.append('<p class="sub">Connections: 1h, or 2h before a flight / after a foot crossing. Frequent services use '
                'an average wait; UZ timetable is curated (as of the date above), flights and Flixbus fares are live '
                'and move by the hour. Visas and exit rules are not checked. ~ marks a typical price.</p>')
@@ -578,7 +725,7 @@ def render_body(origin, to_label, routes, args, g, live, n_ground):
 
 
 def render_html(origin, to_label, routes, args, g, live, n_ground):
-    brand = f'{htmlmod.escape(origin)} <i>to</i> {htmlmod.escape(to_label)}'
+    brand = f'{htmlmod.escape(origin)} <i>to</i> {htmlmod.escape(to_label)}<span class="brand-ua">УКРАЇНА</span>'
     stamp = (f'<div class="stamp">GTFO: Ukraine<br>depart {args.date} {args.start}<br>'
              f'±{args.window}d flights · {args.adults} adult(s)<br><span class="on">● online</span></div>')
     return shell(f"{origin} → {to_label}", brand, stamp,

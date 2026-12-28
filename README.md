@@ -87,6 +87,12 @@ Flags: `--from` city or comma list; `--to` city, comma list or set name (`randst
 - Flixbus: `python3 refresh_ground.py` or `routes.py --refresh`; 7-day freshness.
 - Ground data: edit `data/graph.json` (bump `as_of`), run `python3 test_routes.py`.
 
+## UI
+
+The UI is a 2006–2009 Web 2.0 page (glossy gradients, rounded cards) with Ukrainian touches:
+flag bands top/bottom, `УКРАЇНА` tag, a bilingual ticker, `найдешевше / найшвидше` section tags,
+Cyrillic names for cities on the route, `Слава Україні!` in the footer.
+
 ## Web UI (desktop) and Docker (homelab)
 
 `app.py` is a stdlib-only HTTP server around the same engine: a form (from, to, date,
