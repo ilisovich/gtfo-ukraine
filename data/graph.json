@@ -12,6 +12,69 @@
   "CZK": 0.040803
  },
  "fx_source": "NBU rates 28.12.2026 (EUR 47.9354 UAH)",
+ "tz": {
+  "Kyiv": "Europe/Kyiv",
+  "Lviv": "Europe/Kyiv",
+  "Kharkiv": "Europe/Kyiv",
+  "Dnipro": "Europe/Kyiv",
+  "Odesa": "Europe/Kyiv",
+  "Uzhhorod": "Europe/Kyiv",
+  "Mukachevo": "Europe/Kyiv",
+  "Chop": "Europe/Kyiv",
+  "Chernivtsi": "Europe/Kyiv",
+  "Shehyni": "Europe/Kyiv",
+  "Przemyśl": "Europe/Warsaw",
+  "Medyka": "Europe/Warsaw",
+  "Kraków": "Europe/Warsaw",
+  "Rzeszów": "Europe/Warsaw",
+  "Katowice": "Europe/Warsaw",
+  "Warsaw": "Europe/Warsaw",
+  "Lublin": "Europe/Warsaw",
+  "Chełm": "Europe/Warsaw",
+  "Wrocław": "Europe/Warsaw",
+  "Poznań": "Europe/Warsaw",
+  "Gdańsk": "Europe/Warsaw",
+  "RZE": "Europe/Warsaw",
+  "KRK": "Europe/Warsaw",
+  "KTW": "Europe/Warsaw",
+  "WAW": "Europe/Warsaw",
+  "WMI": "Europe/Warsaw",
+  "LUZ": "Europe/Warsaw",
+  "POZ": "Europe/Warsaw",
+  "WRO": "Europe/Warsaw",
+  "GDA": "Europe/Warsaw",
+  "Berlin": "Europe/Berlin",
+  "Leipzig": "Europe/Berlin",
+  "DUS": "Europe/Berlin",
+  "NRN": "Europe/Berlin",
+  "Prague": "Europe/Prague",
+  "PRG": "Europe/Prague",
+  "Vienna": "Europe/Vienna",
+  "Budapest": "Europe/Budapest",
+  "BUD": "Europe/Budapest",
+  "Košice": "Europe/Bratislava",
+  "KSC": "Europe/Bratislava",
+  "Bratislava": "Europe/Bratislava",
+  "BTS": "Europe/Bratislava",
+  "Vyšné Nemecké": "Europe/Bratislava",
+  "Iași": "Europe/Bucharest",
+  "Suceava": "Europe/Bucharest",
+  "Bucharest": "Europe/Bucharest",
+  "IAS": "Europe/Bucharest",
+  "SCV": "Europe/Bucharest",
+  "OTP": "Europe/Bucharest",
+  "Chișinău": "Europe/Chisinau",
+  "RMO": "Europe/Chisinau",
+  "Amsterdam": "Europe/Amsterdam",
+  "Rotterdam": "Europe/Amsterdam",
+  "The Hague": "Europe/Amsterdam",
+  "Utrecht": "Europe/Amsterdam",
+  "Eindhoven": "Europe/Amsterdam",
+  "AMS": "Europe/Amsterdam",
+  "EIN": "Europe/Amsterdam",
+  "BRU": "Europe/Brussels",
+  "CRL": "Europe/Brussels"
+ },
  "origins": [
   "Kyiv",
   "Lviv",
@@ -41,6 +104,10 @@
    "WAW",
    "WMI",
    "LUZ",
+   "POZ",
+   "WRO",
+   "GDA",
+   "PRG",
    "BUD",
    "KSC",
    "BTS",
@@ -54,7 +121,8 @@
    "EIN",
    "BRU",
    "CRL",
-   "DUS"
+   "DUS",
+   "NRN"
   ]
  },
  "edges": [
@@ -62,14 +130,19 @@
    "from": "Kyiv",
    "to": "Przemyśl",
    "mode": "train",
-   "operator": "UZ 705/715 IC+, 51 night",
+   "operator": "UZ 715/705 IC+, 51 night",
    "hours": 9.5,
    "price": 1883,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "IC+ 2nd class ~1,883 UAH, 1st ~2,964; night 51 sleeper ~2,590; sale opens 20 days ahead",
    "est": false,
-   "time": "11:28→19:55 · 19:21→03:30 · 20:33→05:00"
+   "note": "IC+ 2nd class ~1,883 UAH, 1st ~2,964; night 51 sleeper ~2,590; sale 20 days ahead",
+   "time": "11:28→19:55 · 19:21→03:30 · 20:33→05:00",
+   "dep": [
+    "11:28",
+    "19:21",
+    "20:33"
+   ]
   },
   {
    "from": "Kyiv",
@@ -80,9 +153,10 @@
    "price": 3090,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "купе ~3,090 UAH, СВ ~5,590",
    "est": false,
-   "time": "nightly, arr 05:00 / 08:08"
+   "note": "купе ~3,090 UAH, СВ ~5,590",
+   "time": "nightly, arr 05:00 / 08:08",
+   "freq_min": 240
   },
   {
    "from": "Kyiv",
@@ -93,9 +167,13 @@
    "price": 2600,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "купе 1,800–4,500 UAH depending on day",
    "est": false,
-   "time": "18:40→09:43+1"
+   "note": "купе 1,800–4,500 UAH depending on day",
+   "time": "18:40→09:43+1",
+   "dep": [
+    "18:18",
+    "18:40"
+   ]
   },
   {
    "from": "Kyiv",
@@ -106,9 +184,10 @@
    "price": 700,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical 2nd class",
    "est": true,
-   "time": "many daily"
+   "note": "typical 2nd class",
+   "time": "many daily",
+   "freq_min": 180
   },
   {
    "from": "Lviv",
@@ -119,9 +198,10 @@
    "price": 700,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "many daily"
+   "note": "typical",
+   "time": "many daily",
+   "freq_min": 180
   },
   {
    "from": "Lviv",
@@ -132,9 +212,10 @@
    "price": 774,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "IC+ 2nd class 774 UAH, 1st 1,190",
    "est": false,
-   "time": "every 3h from 13.12.2026 · 03:08→05:00 etc."
+   "note": "IC+ 2nd class 774 UAH, 1st 1,190",
+   "time": "every 3h from 13.12.2026 · 03:08→05:00 etc.",
+   "freq_min": 180
   },
   {
    "from": "Kyiv",
@@ -145,22 +226,30 @@
    "price": 1100,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "9 trains/day, fastest 11h (749)"
+   "note": "typical",
+   "time": "9 trains/day, fastest 11h (749)",
+   "freq_min": 90
   },
   {
    "from": "Chop",
    "to": "Budapest",
    "mode": "train",
-   "operator": "UZ/MAV 009К Transcarpathia",
+   "operator": "UZ/MAV 009К + day trains",
    "hours": 6.5,
    "price": 1200,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "23:33→06:00+1"
+   "note": "typical",
+   "time": "09:03 · 12:02 · 16:02 · 18:32 · 23:33",
+   "dep": [
+    "09:03",
+    "12:02",
+    "16:02",
+    "18:32",
+    "23:33"
+   ]
   },
   {
    "from": "Kyiv",
@@ -171,9 +260,10 @@
    "price": 2800,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "from ~2,800 UAH (купе)",
    "est": false,
-   "time": "→06:52+1"
+   "note": "from ~2,800 UAH (купе)",
+   "time": "→06:52+1",
+   "freq_min": 1440
   },
   {
    "from": "Kyiv",
@@ -184,9 +274,10 @@
    "price": 4200,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "→10:00+1"
+   "note": "typical",
+   "time": "→10:00+1",
+   "freq_min": 1440
   },
   {
    "from": "Kyiv",
@@ -197,9 +288,12 @@
    "price": 2400,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical; daily, cars via Iași",
    "est": true,
-   "time": "06:54→06:30+1"
+   "note": "typical; daily, cars via Iași",
+   "time": "06:54→06:30+1",
+   "dep": [
+    "06:54"
+   ]
   },
   {
    "from": "Kyiv",
@@ -210,9 +304,10 @@
    "price": 900,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "nightly (faster from 13.12.2026)"
+   "note": "typical",
+   "time": "nightly (faster from 13.12.2026)",
+   "freq_min": 1440
   },
   {
    "from": "Mukachevo",
@@ -223,9 +318,10 @@
    "price": 1100,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "19:38→06:00+1"
+   "note": "typical",
+   "time": "19:38→06:00+1",
+   "freq_min": 1440
   },
   {
    "from": "Mukachevo",
@@ -236,9 +332,13 @@
    "price": 500,
    "cur": "UAH",
    "link": "https://www.zssk.sk/",
-   "note": "typical",
    "est": true,
-   "time": "12:00→15:18 · 18:57→22:49"
+   "note": "typical",
+   "time": "12:00→15:18 · 18:57→22:49",
+   "dep": [
+    "12:00",
+    "18:57"
+   ]
   },
   {
    "from": "Košice",
@@ -249,9 +349,13 @@
    "price": 500,
    "cur": "UAH",
    "link": "https://www.zssk.sk/",
-   "note": "typical",
    "est": true,
-   "time": "05:46→11:00 · 10:46→16:07"
+   "note": "typical",
+   "time": "05:46→11:00 · 10:46→16:07",
+   "dep": [
+    "05:46",
+    "10:46"
+   ]
   },
   {
    "from": "Chop",
@@ -262,9 +366,10 @@
    "price": 480,
    "cur": "UAH",
    "link": "https://www.zssk.sk/",
-   "note": "typical",
    "est": true,
-   "time": "passes Chop ~11:30 / 18:30"
+   "note": "typical",
+   "time": "passes Chop ~11:30 / 18:30",
+   "freq_min": 1440
   },
   {
    "from": "Kharkiv",
@@ -275,9 +380,12 @@
    "price": 3200,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "22:00→16:59+1"
+   "note": "typical",
+   "time": "22:00→16:59+1",
+   "dep": [
+    "22:00"
+   ]
   },
   {
    "from": "Kharkiv",
@@ -288,9 +396,10 @@
    "price": 600,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "many daily"
+   "note": "typical",
+   "time": "many daily",
+   "freq_min": 120
   },
   {
    "from": "Kharkiv",
@@ -301,9 +410,10 @@
    "price": 900,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 360
   },
   {
    "from": "Dnipro",
@@ -314,9 +424,10 @@
    "price": 3200,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "→14:04+1"
+   "note": "typical",
+   "time": "→14:04+1",
+   "freq_min": 1440
   },
   {
    "from": "Dnipro",
@@ -327,9 +438,10 @@
    "price": 700,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "many daily"
+   "note": "typical",
+   "time": "many daily",
+   "freq_min": 120
   },
   {
    "from": "Odesa",
@@ -340,9 +452,10 @@
    "price": 2000,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "→11:20+1"
+   "note": "typical",
+   "time": "→11:20+1",
+   "freq_min": 1440
   },
   {
    "from": "Odesa",
@@ -353,9 +466,10 @@
    "price": 600,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 180
   },
   {
    "from": "Kyiv",
@@ -366,9 +480,10 @@
    "price": 700,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 240
   },
   {
    "from": "Lviv",
@@ -379,9 +494,24 @@
    "price": 400,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 240
+  },
+  {
+   "from": "Uzhhorod",
+   "to": "Lviv",
+   "mode": "train",
+   "operator": "UZ",
+   "hours": 4.5,
+   "price": 400,
+   "cur": "UAH",
+   "link": "https://booking.uz.gov.ua/",
+   "est": true,
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 240
   },
   {
    "from": "Chernivtsi",
@@ -392,9 +522,10 @@
    "price": 500,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 360
   },
   {
    "from": "Chernivtsi",
@@ -405,9 +536,10 @@
    "price": 350,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 240
   },
   {
    "from": "Kyiv",
@@ -418,9 +550,10 @@
    "price": 500,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 360
   },
   {
    "from": "Lviv",
@@ -431,22 +564,10 @@
    "price": 350,
    "cur": "UAH",
    "link": "https://booking.uz.gov.ua/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
-  },
-  {
-   "from": "Uzhhorod",
-   "to": "Lviv",
-   "mode": "train",
-   "operator": "UZ",
-   "hours": 4.5,
-   "price": 400,
-   "cur": "UAH",
-   "link": "https://booking.uz.gov.ua/",
    "note": "typical",
-   "est": true,
-   "time": "daily"
+   "time": "daily",
+   "freq_min": 240
   },
   {
    "from": "Kyiv",
@@ -457,9 +578,11 @@
    "price": 34,
    "cur": "EUR",
    "link": "https://ecolines.net/",
-   "note": "Flixbus 13h10 from €46",
    "est": false,
-   "time": "from €34 (Ecolines)"
+   "note": "Flixbus 13h10 from €46",
+   "time": "Ecolines from €34",
+   "freq_min": 240,
+   "flixbus": "kyiv-warsaw"
   },
   {
    "from": "Kyiv",
@@ -470,9 +593,11 @@
    "price": 41,
    "cur": "EUR",
    "link": "https://global.flixbus.com/",
-   "note": "from €41",
    "est": false,
-   "time": "07:35–23:55, 5/day"
+   "note": "from €41",
+   "time": "07:35–23:55, 5/day",
+   "freq_min": 180,
+   "flixbus": "kyiv-krakow"
   },
   {
    "from": "Kyiv",
@@ -483,9 +608,11 @@
    "price": 44,
    "cur": "EUR",
    "link": "https://global.flixbus.com/",
-   "note": "RegioJet 14h from 1,843 UAH",
    "est": false,
-   "time": "07:00–23:30"
+   "note": "RegioJet 14h from 1,843 UAH",
+   "time": "07:00–23:30",
+   "freq_min": 240,
+   "flixbus": "kyiv-przemysl"
   },
   {
    "from": "Kyiv",
@@ -496,9 +623,15 @@
    "price": 62,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "from 3,000 UAH",
    "est": false,
-   "time": "06:40→03:00+1"
+   "note": "from 3,000 UAH",
+   "time": "06:40→03:00+1",
+   "dep": [
+    "05:40",
+    "06:40",
+    "07:00",
+    "07:20"
+   ]
   },
   {
    "from": "Kyiv",
@@ -509,22 +642,56 @@
    "price": 1100,
    "cur": "UAH",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "several daily"
+   "note": "typical",
+   "time": "several daily",
+   "freq_min": 180,
+   "flixbus": "kyiv-chisinau"
+  },
+  {
+   "from": "Kyiv",
+   "to": "Budapest",
+   "mode": "bus",
+   "operator": "Flixbus",
+   "hours": 20.0,
+   "price": 62,
+   "cur": "EUR",
+   "link": "https://global.flixbus.com/",
+   "est": true,
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 1440,
+   "flixbus": "kyiv-budapest"
+  },
+  {
+   "from": "Kyiv",
+   "to": "Vienna",
+   "mode": "bus",
+   "operator": "Flixbus",
+   "hours": 22.0,
+   "price": 76,
+   "cur": "EUR",
+   "link": "https://global.flixbus.com/",
+   "est": true,
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 1440,
+   "flixbus": "kyiv-vienna"
   },
   {
    "from": "Lviv",
    "to": "Kraków",
    "mode": "bus",
-   "operator": "Ecolines / Pavluks",
+   "operator": "Ecolines / Flixbus",
    "hours": 7.5,
    "price": 25,
    "cur": "EUR",
    "link": "https://ecolines.net/",
-   "note": "typical",
    "est": true,
-   "time": "several daily"
+   "note": "typical",
+   "time": "several daily",
+   "freq_min": 180,
+   "flixbus": "lviv-krakow"
   },
   {
    "from": "Lviv",
@@ -535,9 +702,11 @@
    "price": 30,
    "cur": "EUR",
    "link": "https://ecolines.net/",
-   "note": "typical",
    "est": true,
-   "time": "several daily"
+   "note": "typical",
+   "time": "several daily",
+   "freq_min": 180,
+   "flixbus": "lviv-warsaw"
   },
   {
    "from": "Lviv",
@@ -548,9 +717,12 @@
    "price": 1199,
    "cur": "UAH",
    "link": "https://railukraine.com/en/",
-   "note": "from 1,199 UAH",
    "est": false,
-   "time": "08:10→11:00"
+   "note": "from 1,199 UAH",
+   "time": "08:10→11:00",
+   "dep": [
+    "08:10"
+   ]
   },
   {
    "from": "Lviv",
@@ -561,9 +733,10 @@
    "price": 500,
    "cur": "UAH",
    "link": "https://railukraine.com/en/",
-   "note": "typical; then cross on foot",
    "est": true,
-   "time": "frequent"
+   "note": "typical; then cross on foot",
+   "time": "frequent",
+   "freq_min": 120
   },
   {
    "from": "Lviv",
@@ -574,9 +747,11 @@
    "price": 600,
    "cur": "UAH",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "several daily"
+   "note": "typical",
+   "time": "several daily",
+   "freq_min": 180,
+   "flixbus": "lviv-uzhhorod"
   },
   {
    "from": "Kharkiv",
@@ -587,9 +762,13 @@
    "price": 3600,
    "cur": "UAH",
    "link": "https://railukraine.com/en/",
-   "note": "from 3,600 UAH",
    "est": false,
-   "time": "22:20→22:10+1"
+   "note": "from 3,600 UAH",
+   "time": "22:20→22:10+1",
+   "dep": [
+    "22:20",
+    "22:30"
+   ]
   },
   {
    "from": "Odesa",
@@ -600,9 +779,11 @@
    "price": 18,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "several daily"
+   "note": "typical",
+   "time": "several daily",
+   "freq_min": 120,
+   "flixbus": "odesa-chisinau"
   },
   {
    "from": "Odesa",
@@ -613,9 +794,10 @@
    "price": 30,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 240
   },
   {
    "from": "Uzhhorod",
@@ -626,9 +808,11 @@
    "price": 12,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "several daily"
+   "note": "typical",
+   "time": "several daily",
+   "freq_min": 240,
+   "flixbus": "uzhhorod-kosice"
   },
   {
    "from": "Uzhhorod",
@@ -639,9 +823,10 @@
    "price": 30,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 360
   },
   {
    "from": "Chernivtsi",
@@ -652,9 +837,10 @@
    "price": 8,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "several daily"
+   "note": "typical",
+   "time": "several daily",
+   "freq_min": 120
   },
   {
    "from": "Chernivtsi",
@@ -665,9 +851,122 @@
    "price": 15,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "daily"
+   "note": "typical",
+   "time": "daily",
+   "freq_min": 360
+  },
+  {
+   "from": "Lviv",
+   "to": "Shehyni",
+   "mode": "marshrutka",
+   "operator": "shared minibus",
+   "hours": 2.0,
+   "price": 400,
+   "cur": "UAH",
+   "link": "https://railukraine.com/en/",
+   "est": true,
+   "note": "to the Shehyni crossing",
+   "time": "frequent",
+   "freq_min": 60
+  },
+  {
+   "from": "Lviv",
+   "to": "Uzhhorod",
+   "mode": "marshrutka",
+   "operator": "shared minibus",
+   "hours": 4.0,
+   "price": 600,
+   "cur": "UAH",
+   "link": "https://railukraine.com/en/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
+  },
+  {
+   "from": "Uzhhorod",
+   "to": "Vyšné Nemecké",
+   "mode": "marshrutka",
+   "operator": "shared minibus",
+   "hours": 0.5,
+   "price": 100,
+   "cur": "UAH",
+   "link": "https://railukraine.com/en/",
+   "est": true,
+   "note": "to the SK crossing",
+   "time": "frequent",
+   "freq_min": 30
+  },
+  {
+   "from": "Uzhhorod",
+   "to": "Chop",
+   "mode": "marshrutka",
+   "operator": "shared minibus",
+   "hours": 0.5,
+   "price": 100,
+   "cur": "UAH",
+   "link": "https://railukraine.com/en/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
+  },
+  {
+   "from": "Vyšné Nemecké",
+   "to": "Košice",
+   "mode": "marshrutka",
+   "operator": "shared minibus",
+   "hours": 2.0,
+   "price": 10,
+   "cur": "EUR",
+   "link": "https://railukraine.com/en/",
+   "est": true,
+   "note": "from the SK side of the crossing",
+   "time": "several daily",
+   "freq_min": 120
+  },
+  {
+   "from": "Mukachevo",
+   "to": "Košice",
+   "mode": "marshrutka",
+   "operator": "shared minibus",
+   "hours": 3.5,
+   "price": 15,
+   "cur": "EUR",
+   "link": "https://railukraine.com/en/",
+   "est": true,
+   "note": "typical",
+   "time": "several daily",
+   "freq_min": 180
+  },
+  {
+   "from": "Chernivtsi",
+   "to": "Suceava",
+   "mode": "marshrutka",
+   "operator": "shared minibus",
+   "hours": 2.0,
+   "price": 8,
+   "cur": "EUR",
+   "link": "https://railukraine.com/en/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
+  },
+  {
+   "from": "Chișinău",
+   "to": "Iași",
+   "mode": "marshrutka",
+   "operator": "shared minibus",
+   "hours": 3.0,
+   "price": 10,
+   "cur": "EUR",
+   "link": "https://railukraine.com/en/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
   },
   {
    "from": "Shehyni",
@@ -678,10 +977,11 @@
    "price": 0,
    "cur": "EUR",
    "link": "https://dpsu.gov.ua/en/Where-and-how-you-can-cross-the-state-border-of-Ukraine",
-   "note": "only PL crossing open to pedestrians (both ways)",
    "est": false,
+   "note": "only PL crossing open to pedestrians (both ways)",
    "time": "24/7",
-   "buffer_h": 2.0
+   "buffer_h": 2.0,
+   "freq_min": 60
   },
   {
    "from": "Medyka",
@@ -692,9 +992,10 @@
    "price": 5,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
   },
   {
    "from": "Uzhhorod",
@@ -705,10 +1006,11 @@
    "price": 0,
    "cur": "EUR",
    "link": "https://dpsu.gov.ua/en/Where-and-how-you-can-cross-the-state-border-of-Ukraine",
-   "note": "pedestrians allowed since 3 Jan 2026",
    "est": false,
+   "note": "pedestrians allowed since 3 Jan 2026",
    "time": "24/7",
-   "buffer_h": 2.0
+   "buffer_h": 2.0,
+   "freq_min": 60
   },
   {
    "from": "Vyšné Nemecké",
@@ -719,9 +1021,10 @@
    "price": 8,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "several daily"
+   "note": "typical",
+   "time": "several daily",
+   "freq_min": 240
   },
   {
    "from": "Przemyśl",
@@ -732,9 +1035,10 @@
    "price": 9,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "hourly (from 13.12.2026)"
+   "note": "typical",
+   "time": "hourly (from 13.12.2026)",
+   "freq_min": 60
   },
   {
    "from": "Przemyśl",
@@ -745,9 +1049,10 @@
    "price": 5,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
   },
   {
    "from": "Przemyśl",
@@ -758,9 +1063,38 @@
    "price": 20,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "every 4h (from 13.12.2026)"
+   "note": "typical",
+   "time": "every 4h (from 13.12.2026)",
+   "freq_min": 240
+  },
+  {
+   "from": "Przemyśl",
+   "to": "Leipzig",
+   "mode": "train",
+   "operator": "direct via Kraków, Wrocław, Horka",
+   "hours": 8.5,
+   "price": 30,
+   "cur": "EUR",
+   "link": "https://www.pkp.pl/",
+   "est": true,
+   "note": "typical",
+   "time": "daily (from 13.12.2026)",
+   "freq_min": 1440
+  },
+  {
+   "from": "Leipzig",
+   "to": "Berlin",
+   "mode": "train",
+   "operator": "DB / IC",
+   "hours": 1.2,
+   "price": 20,
+   "cur": "EUR",
+   "link": "https://www.bahn.de/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
   },
   {
    "from": "Chełm",
@@ -771,9 +1105,10 @@
    "price": 4,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
   },
   {
    "from": "Chełm",
@@ -784,9 +1119,10 @@
    "price": 10,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 120
   },
   {
    "from": "Kraków",
@@ -797,9 +1133,10 @@
    "price": 8,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "Kraków",
@@ -810,9 +1147,24 @@
    "price": 25,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "hourly"
+   "note": "typical",
+   "time": "hourly",
+   "freq_min": 60
+  },
+  {
+   "from": "Kraków",
+   "to": "Wrocław",
+   "mode": "train",
+   "operator": "PKP IC",
+   "hours": 3.0,
+   "price": 15,
+   "cur": "EUR",
+   "link": "https://www.pkp.pl/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
   },
   {
    "from": "Rzeszów",
@@ -823,9 +1175,10 @@
    "price": 7,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
   },
   {
    "from": "Rzeszów",
@@ -836,9 +1189,10 @@
    "price": 18,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
   },
   {
    "from": "Lublin",
@@ -849,9 +1203,10 @@
    "price": 10,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
   },
   {
    "from": "Warsaw",
@@ -862,9 +1217,38 @@
    "price": 30,
    "cur": "EUR",
    "link": "https://www.bahn.de/",
-   "note": "typical",
    "est": true,
-   "time": "several daily"
+   "note": "typical",
+   "time": "several daily",
+   "freq_min": 120
+  },
+  {
+   "from": "Warsaw",
+   "to": "Poznań",
+   "mode": "train",
+   "operator": "PKP EIC",
+   "hours": 2.5,
+   "price": 15,
+   "cur": "EUR",
+   "link": "https://www.pkp.pl/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 60
+  },
+  {
+   "from": "Warsaw",
+   "to": "Gdańsk",
+   "mode": "train",
+   "operator": "PKP EIP",
+   "hours": 3.0,
+   "price": 22,
+   "cur": "EUR",
+   "link": "https://www.pkp.pl/",
+   "est": true,
+   "note": "typical",
+   "time": "hourly",
+   "freq_min": 60
   },
   {
    "from": "Berlin",
@@ -875,9 +1259,10 @@
    "price": 45,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "every 2h"
+   "note": "typical",
+   "time": "every 2h",
+   "freq_min": 120
   },
   {
    "from": "Budapest",
@@ -888,9 +1273,10 @@
    "price": 20,
    "cur": "EUR",
    "link": "https://jegy.mav.hu/",
-   "note": "typical",
    "est": true,
-   "time": "every 2h"
+   "note": "typical",
+   "time": "every 2h",
+   "freq_min": 120
   },
   {
    "from": "Vienna",
@@ -901,9 +1287,10 @@
    "price": 90,
    "cur": "EUR",
    "link": "https://www.nightjet.com/",
-   "note": "from ~€60 seat, couchette/sleeper more",
    "est": true,
-   "time": "daily overnight"
+   "note": "from ~€60 seat, couchette/sleeper more",
+   "time": "daily overnight",
+   "freq_min": 1440
   },
   {
    "from": "Košice",
@@ -914,178 +1301,262 @@
    "price": 18,
    "cur": "EUR",
    "link": "https://www.zssk.sk/",
-   "note": "typical",
    "est": true,
-   "time": "hourly"
+   "note": "typical",
+   "time": "hourly",
+   "freq_min": 60
+  },
+  {
+   "from": "Vienna",
+   "to": "Prague",
+   "mode": "train",
+   "operator": "ÖBB / ČD",
+   "hours": 4.0,
+   "price": 20,
+   "cur": "EUR",
+   "link": "https://www.bahn.de/",
+   "est": true,
+   "note": "typical",
+   "time": "every 2h",
+   "freq_min": 120
   },
   {
    "from": "Warsaw",
    "to": "WAW",
    "mode": "train",
-   "operator": "SKM / KM",
+   "operator": "airport link",
    "hours": 0.4,
    "price": 2,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 20
   },
   {
    "from": "Warsaw",
    "to": "WMI",
    "mode": "bus",
-   "operator": "Modlin bus",
+   "operator": "airport link",
    "hours": 0.9,
    "price": 5,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "Kraków",
    "to": "KRK",
    "mode": "train",
-   "operator": "PKP SKA",
+   "operator": "airport link",
    "hours": 0.3,
    "price": 3,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 20
   },
   {
    "from": "Rzeszów",
    "to": "RZE",
    "mode": "train",
-   "operator": "PKP / bus",
+   "operator": "airport link",
    "hours": 0.3,
    "price": 3,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "Katowice",
    "to": "KTW",
    "mode": "bus",
-   "operator": "local bus",
+   "operator": "airport link",
    "hours": 0.5,
    "price": 4,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 20
   },
   {
    "from": "Lublin",
    "to": "LUZ",
    "mode": "bus",
-   "operator": "local bus",
+   "operator": "airport link",
    "hours": 0.6,
    "price": 3,
    "cur": "EUR",
    "link": "https://www.pkp.pl/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
+  },
+  {
+   "from": "Poznań",
+   "to": "POZ",
+   "mode": "bus",
+   "operator": "airport link",
+   "hours": 0.5,
+   "price": 3,
+   "cur": "EUR",
+   "link": "https://www.pkp.pl/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
+  },
+  {
+   "from": "Wrocław",
+   "to": "WRO",
+   "mode": "bus",
+   "operator": "airport link",
+   "hours": 0.5,
+   "price": 3,
+   "cur": "EUR",
+   "link": "https://www.pkp.pl/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
+  },
+  {
+   "from": "Gdańsk",
+   "to": "GDA",
+   "mode": "train",
+   "operator": "airport link",
+   "hours": 0.5,
+   "price": 3,
+   "cur": "EUR",
+   "link": "https://www.pkp.pl/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 20
+  },
+  {
+   "from": "Prague",
+   "to": "PRG",
+   "mode": "bus",
+   "operator": "airport link",
+   "hours": 0.5,
+   "price": 2,
+   "cur": "EUR",
+   "link": "https://www.bahn.de/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 20
   },
   {
    "from": "Košice",
    "to": "KSC",
    "mode": "bus",
-   "operator": "local bus",
+   "operator": "airport link",
    "hours": 0.5,
    "price": 3,
    "cur": "EUR",
    "link": "https://www.zssk.sk/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "Bratislava",
    "to": "BTS",
    "mode": "bus",
-   "operator": "local bus",
+   "operator": "airport link",
    "hours": 0.4,
    "price": 2,
    "cur": "EUR",
    "link": "https://www.zssk.sk/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 20
   },
   {
    "from": "Budapest",
    "to": "BUD",
    "mode": "bus",
-   "operator": "100E",
+   "operator": "airport link",
    "hours": 0.5,
    "price": 3,
    "cur": "EUR",
    "link": "https://jegy.mav.hu/",
-   "note": "typical",
    "est": true,
-   "time": "every 10-20 min"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 15
   },
   {
    "from": "Iași",
    "to": "IAS",
    "mode": "bus",
-   "operator": "local bus",
+   "operator": "airport link",
    "hours": 0.3,
    "price": 1,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "Suceava",
    "to": "SCV",
    "mode": "bus",
-   "operator": "local bus",
+   "operator": "airport link",
    "hours": 0.4,
    "price": 2,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "Bucharest",
    "to": "OTP",
    "mode": "train",
-   "operator": "CFR",
+   "operator": "airport link",
    "hours": 0.5,
    "price": 2,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 20
   },
   {
    "from": "Chișinău",
    "to": "RMO",
    "mode": "bus",
-   "operator": "local bus",
+   "operator": "airport link",
    "hours": 0.5,
    "price": 2,
    "cur": "EUR",
    "link": "https://railukraine.com/en/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "AMS",
@@ -1096,9 +1567,10 @@
    "price": 6,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "AMS",
@@ -1109,9 +1581,10 @@
    "price": 16,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "AMS",
@@ -1122,9 +1595,10 @@
    "price": 14,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "AMS",
@@ -1135,9 +1609,10 @@
    "price": 12,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "AMS",
@@ -1148,9 +1623,10 @@
    "price": 25,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "EIN",
@@ -1161,9 +1637,10 @@
    "price": 5,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "EIN",
@@ -1174,9 +1651,10 @@
    "price": 26,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "EIN",
@@ -1187,9 +1665,10 @@
    "price": 25,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "EIN",
@@ -1200,9 +1679,10 @@
    "price": 27,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "EIN",
@@ -1213,9 +1693,10 @@
    "price": 22,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "BRU",
@@ -1226,9 +1707,10 @@
    "price": 45,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "BRU",
@@ -1239,9 +1721,10 @@
    "price": 35,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "BRU",
@@ -1252,9 +1735,10 @@
    "price": 38,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "BRU",
@@ -1265,9 +1749,10 @@
    "price": 42,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "BRU",
@@ -1278,9 +1763,10 @@
    "price": 25,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "CRL",
@@ -1291,9 +1777,10 @@
    "price": 50,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "CRL",
@@ -1304,9 +1791,10 @@
    "price": 45,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "CRL",
@@ -1317,9 +1805,10 @@
    "price": 45,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "CRL",
@@ -1330,9 +1819,10 @@
    "price": 50,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "CRL",
@@ -1343,9 +1833,10 @@
    "price": 40,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "DUS",
@@ -1356,9 +1847,10 @@
    "price": 35,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "DUS",
@@ -1369,9 +1861,10 @@
    "price": 28,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "DUS",
@@ -1382,9 +1875,10 @@
    "price": 25,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "DUS",
@@ -1395,9 +1889,10 @@
    "price": 45,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "DUS",
@@ -1408,9 +1903,80 @@
    "price": 45,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
+  },
+  {
+   "from": "NRN",
+   "to": "Eindhoven",
+   "mode": "train",
+   "operator": "NS / NS International",
+   "hours": 1.5,
+   "price": 25,
+   "cur": "EUR",
+   "link": "https://www.nsinternational.com/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
+  },
+  {
+   "from": "NRN",
+   "to": "Utrecht",
+   "mode": "train",
+   "operator": "NS / NS International",
+   "hours": 2.0,
+   "price": 30,
+   "cur": "EUR",
+   "link": "https://www.nsinternational.com/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
+  },
+  {
+   "from": "NRN",
+   "to": "Amsterdam",
+   "mode": "train",
+   "operator": "NS / NS International",
+   "hours": 2.5,
+   "price": 40,
+   "cur": "EUR",
+   "link": "https://www.nsinternational.com/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
+  },
+  {
+   "from": "NRN",
+   "to": "Rotterdam",
+   "mode": "train",
+   "operator": "NS / NS International",
+   "hours": 2.3,
+   "price": 40,
+   "cur": "EUR",
+   "link": "https://www.nsinternational.com/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
+  },
+  {
+   "from": "NRN",
+   "to": "The Hague",
+   "mode": "train",
+   "operator": "NS / NS International",
+   "hours": 2.6,
+   "price": 42,
+   "cur": "EUR",
+   "link": "https://www.nsinternational.com/",
+   "est": true,
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 30
   },
   {
    "from": "Amsterdam",
@@ -1421,9 +1987,10 @@
    "price": 16,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "every 15 min"
+   "note": "typical",
+   "time": "every 15 min",
+   "freq_min": 15
   },
   {
    "from": "Amsterdam",
@@ -1434,9 +2001,10 @@
    "price": 14,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "every 15 min"
+   "note": "typical",
+   "time": "every 15 min",
+   "freq_min": 15
   },
   {
    "from": "Amsterdam",
@@ -1447,9 +2015,10 @@
    "price": 12,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "every 15 min"
+   "note": "typical",
+   "time": "every 15 min",
+   "freq_min": 15
   },
   {
    "from": "Amsterdam",
@@ -1460,9 +2029,10 @@
    "price": 22,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "every 15 min"
+   "note": "typical",
+   "time": "every 15 min",
+   "freq_min": 15
   },
   {
    "from": "Rotterdam",
@@ -1473,9 +2043,10 @@
    "price": 6,
    "cur": "EUR",
    "link": "https://www.nsinternational.com/",
-   "note": "typical",
    "est": true,
-   "time": "frequent"
+   "note": "typical",
+   "time": "frequent",
+   "freq_min": 15
   }
  ]
 }

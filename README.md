@@ -1,67 +1,88 @@
 # Ukraine exit planner
 
-Compares ways out of Ukraine to a destination (default: Amsterdam / Randstad).
-Trains, buses, marshrutki/local buses, on-foot border crossings, car and flights
-from foreign airports — ranked by cost, time and number of legs.
+Schedule-aware comparison of ways out of Ukraine to a destination (default: Amsterdam / Randstad).
+Trains, buses, marshrutki (shared minibuses), on-foot border crossings, car and flights from
+foreign airports — ranked by cost, total time and number of legs.
 
 ## Use
 
 ```bash
 python3 routes.py --from Kyiv --to Amsterdam --date 2027-01-15 --window 3 --adults 2
 python3 routes.py --from Kyiv --to randstad                 # all 5 Randstad cities
+python3 routes.py --from Kyiv --to Amsterdam --matrix       # day-by-day table over the window
 python3 routes.py --from Kyiv --to Amsterdam --offline      # no live flight fetch
+python3 routes.py --from Kyiv --to Amsterdam --refresh      # re-fetch Flixbus live fares first
 python3 routes.py --from "Kyiv,Lviv" --to Amsterdam --html out.html --json out.json
+python3 refresh_ground.py                                   # refresh Flixbus overlay only
 python3 test_routes.py                                      # self-check
 ```
 
 Flags: `--from` city or comma list; `--to` city, comma list or set name (`randstad`);
-`--date` YYYY-MM-DD; `--window` ± days searched for flights; `--adults` N;
-`--max-legs` (default 6); `--offline` skip flight fares; `--top` rows; `--json`, `--html`.
+`--date` YYYY-MM-DD; `--start` earliest departure time on that day (HH:MM, default 00:00);
+`--window` ± days searched for flights; `--adults` N; `--max-legs` (default 6);
+`--offline` skip flight fares; `--matrix` day-by-day table; `--refresh` refresh Flixbus;
+`--top` rows; `--json`, `--html`.
 
 ## How it works
 
-- `data/graph.json` — curated graph. Each edge: `from`, `to`, `mode`
-  (train/bus/foot/flight/…), `operator`, `hours`, `price` + `cur`, `link`, optional
-  `time` (real departure/arrival where known), `buffer_h` (border-queue allowance),
-  `est: true` if the price is a typical figure rather than a published fare.
+- `data/graph.json` — curated graph, 134 edges, 61 nodes, with a timezone per node.
+  Each edge: `from`, `to`, `mode` (train / bus / marshrutka / foot / flight),
+  `operator`, `hours`, `price` + `cur`, `link`, optional `time` (label of real
+  departures), `buffer_h` (border-queue allowance), `est: true` if the price is typical
+  rather than a published fare, and either `dep` (list of local HH:MM departures) or
+  `freq_min` (average minutes between services).
   - `origins`: Kyiv, Lviv, Kharkiv, Dnipro, Odesa, Uzhhorod, Mukachevo, Chop, Chernivtsi
   - `destination_sets.randstad`: Amsterdam, Rotterdam, The Hague, Utrecht, Eindhoven
-  - `fx`: NBU rates 28.12.2026 (EUR = 47.9354 UAH), everything is summed in EUR
+  - `fx`: NBU rates 28.12.2026 (EUR = 47.9354 UAH); everything summed in EUR
+- **Schedule-aware simulation.** For each path the tool walks the legs in order: next
+  departure at or after arrival + connection (1h; 2h before a flight or after a foot/car
+  crossing), fixed departures where the timetable is known, average wait `freq_min/2` on
+  frequent services, flight departures from the live fare data (date+time). Waits over 8h
+  are flagged as long waits (hotel/sleeper ~€25/night, not added to ticket cost).
+  Total time is first departure → final arrival; all times shown in local time.
+- **Ranking** = Pareto front on (€, total hours, legs). Output shows cheapest, cheapest
+  with no wait over 12h, fastest, and the day-by-day matrix with `--matrix`.
 - **Flights are live**: Ryanair fare-finder (all destinations per origin) + Wizz
-  timetable (one route per POST), filtered to arrival airports AMS/EIN/BRU/CRL/DUS.
-  Cheapest fare per (origin airport, arrival airport) in the date window; cached 12h
-  in `data/fares_cache.json`. 13 departure airports: RZE, KRK, KTW, WAW, WMI, LUZ,
-  BUD, KSC, BTS, IAS, SCV, OTP, RMO.
-- **Ranking** = Pareto front on (€, total hours, legs): nothing that is worse on all
-  three is shown; the ten cheapest and five fastest of that front are printed.
+  timetable (one route per POST), filtered to arrival airports AMS/EIN/BRU/CRL/DUS/NRN.
+  Cheapest fare per (origin airport, arrival airport, date) in the window; cached 12h in
+  `data/fares_cache.json`. 17 departure airports: RZE, KRK, KTW, WAW, WMI, LUZ, POZ, WRO,
+  GDA, PRG, BUD, KSC, BTS, IAS, SCV, OTP, RMO.
+- **Buses are live-overlaid**: `refresh_ground.py` parses Flixbus route pages (min
+  duration + from-price) for the 11 routes with a `flixbus` slug into
+  `data/live_ground.json`; `routes.py` overlays them on the graph while the file is
+  ≤7 days old and prints how many routes were overlaid. Failures keep the curated data.
 
 ## Data sources (as of 2026-12-28)
 
 - UZ timetables and prices: uz.gov.ua timetable pages, railukraine.com (checked
-  22.12.2026), InTime fare summary; new schedule from 13.12.2026 (Lviv–Przemyśl every
-  3h, Przemyśl–Kraków hourly, Przemyśl–Warsaw every 4h, Košice–Chop–Mukachevo doubled).
-- Buses: Flixbus / Ecolines route pages, railukraine bus listings.
-- Borders: dpsu.gov.ua checkpoint list, visitukraine.today 2026 status, EU/Slovak
-  pages. As of late Dec 2026 only **Shehyni↔Medyka** takes pedestrians into Poland;
-  Uzhhorod↔Vyšné Nemecké (SK) has taken pedestrians since 3 Jan 2026; Yahodyn takes no
-  pedestrians. Check live queues before travelling.
+  22.12.2026), InTime fare summary; schedule from 13.12.2026 (Lviv–Przemyśl every 3h,
+  Przemyśl–Kraków hourly, Przemyśl–Warsaw every 4h, Przemyśl–Leipzig direct,
+  Košice–Chop–Mukachevo doubled, Chop–Budapest 4 daytime trains).
+- Buses: Flixbus route pages (live), Ecolines, railukraine bus listings.
+- Marshrutki: shared-minibus legs to/from the Shehyni, Vyšné Nemecké and Chop crossings,
+  Lviv–Uzhhorod, Mukachevo–Košice, Chernivtsi–Suceava, Chișinău–Iași (typical times/prices).
+- Borders: dpsu.gov.ua checkpoint list, visitukraine.today 2026 status. Late Dec 2026 only
+  **Shehyni↔Medyka** takes pedestrians into Poland; Uzhhorod↔Vyšné Nemecké (SK) since
+  3 Jan 2026; Yahodyn takes no pedestrians. Check live queues before travelling.
 - FX: NBU 28.12.2026.
 
 ## Known limits (deliberate shortcuts)
 
-- **No clock times in the search.** Each edge has a duration; connections are flat
-  (1h layover, 2h before a flight or after a foot/car crossing). Real timetables can
-  force an overnight stop, and the chosen flight date/time (printed per leg) may not
-  connect to the ground legs on the same day — check before booking.
+- Frequent services use an average wait (`freq_min/2`) — no real departure times. Real
+  departures are used where `dep` is set (Kyiv–Przemyśl, Kyiv–Warsaw, Kyiv–Bucharest,
+  Kharkiv–Przemyśl, Chop–Budapest, Košice–Mukachevo, etc.) and for flights.
+- The live fare fetch keeps the cheapest fare per airport pair per date; other dates may
+  have other fares. A cheap flight days later shows up as a long wait, which is why the
+  "no wait over 12h" list exists.
 - One flight block time for all routes (2.5h).
-- `est: true` prices are typical figures, not quotes. `~` marks them in the output.
-- No visa/entry rules, no Ukrainian men 18–60 exit rule, no live border queues,
-  no return leg, no pets.
+- `est: true` / `~` prices are typical figures, not quotes.
+- UZ booking API is Cloudflare-blocked to scripts, so train times/prices are curated, not
+  live; only Flixbus + flight fares are live.
+- No visa/entry rules, no Ukrainian men 18–60 exit rule, no live border queues, no
+  return leg, no pets.
 
 ## Refresh
 
-- Flights refresh themselves whenever the 12h cache expires (or delete
-  `data/fares_cache.json`).
+- Flights: 12h cache (`data/fares_cache.json`), delete to force.
+- Flixbus: `python3 refresh_ground.py` or `routes.py --refresh`; 7-day freshness.
 - Ground data: edit `data/graph.json` (bump `as_of`), run `python3 test_routes.py`.
-  The test asserts every origin reaches every Randstad city, every flight airport is
-  reachable from Kyiv, and the Pareto search behaves on a toy graph.

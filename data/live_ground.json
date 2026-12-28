@@ -1,0 +1,71 @@
+{
+ "fetched": "2026-12-28",
+ "routes": {
+  "kyiv-warsaw": {
+   "hours": 13.17,
+   "price": 46.37,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-kyiv-warsaw"
+  },
+  "kyiv-krakow": {
+   "hours": 16.33,
+   "price": 41.38,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-kyiv-krakow"
+  },
+  "kyiv-przemysl": {
+   "hours": 14.33,
+   "price": 46.38,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-kyiv-przemysl"
+  },
+  "kyiv-chisinau": {
+   "hours": 11.67,
+   "price": 27.38,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-kyiv-chisinau"
+  },
+  "kyiv-budapest": {
+   "hours": 21.18,
+   "price": 62.38,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-kyiv-budapest"
+  },
+  "kyiv-vienna": {
+   "hours": 25.0,
+   "price": 76.38,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-kyiv-vienna"
+  },
+  "lviv-krakow": {
+   "hours": 6.08,
+   "price": 30.88,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-lviv-krakow"
+  },
+  "lviv-warsaw": {
+   "hours": 10.92,
+   "price": 30.38,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-lviv-warsaw"
+  },
+  "lviv-uzhhorod": {
+   "hours": 4.67,
+   "price": 12.38,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-lviv-uzhhorod"
+  },
+  "odesa-chisinau": {
+   "hours": 4.83,
+   "price": 23.38,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-odesa-chisinau"
+  },
+  "uzhhorod-kosice": {
+   "hours": 3.83,
+   "price": 23.38,
+   "cur": "EUR",
+   "url": "https://global.flixbus.com/bus-routes/bus-uzhhorod-kosice"
+  }
+ }
+}
